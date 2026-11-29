@@ -38,6 +38,7 @@ Légende : **[Officiel]** = dit par la plateforme ou un de ses dirigeants. **[Pr
 8. **[Pratique]** Coche l'étiquette IA si elle est proposée (voir `comptes/reglages.md`).
 
 ### YouTube Shorts
+0. **[Pratique]** Tags : YouTube dit lui-même qu'ils jouent un rôle mineur ; ils servent surtout pour les mots mal orthographiés. Colle ceux du bloc de la vidéo dans le champ « Tags » (visible en cliquant sur « Plus » dans les détails), et ne passe pas plus de dix secondes dessus. Le titre et la description comptent bien plus.
 1. **[Officiel]** Le chiffre clé est dans YouTube Studio : « Regardée / balayée ». C'est la part de gens qui restent au lieu de passer.
 2. **[Officiel]** Depuis le 1er octobre 2026, YouTube favorise les Shorts originaux et réduit la portée des chaînes qui republient surtout les vidéos des autres. Publier ta propre vidéo sur trois réseaux n'est pas visé par cette annonce, d'après sa formulation rapportée par la presse.
 3. **[Pratique]** Le titre compte plus qu'ailleurs : mot-clé au début, moins de 60 caractères. Les Shorts sont trouvés par la recherche pendant des mois.
@@ -114,6 +115,7 @@ Envoie-la à quelqu'un qui ressort toujours avec une barre chocolatée.
 
 **YouTube Shorts**
 - Titre : `Achat à la caisse : pourquoi tu craques toujours`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `caisse supermarché, achat impulsif, bonbons à la caisse, file d'attente, courses, supermarché, astuce supermarché, dépenser moins en courses, consommation, pièges de l'argent`
 ```
 Chewing-gums et barres chocolatées à hauteur de ta main : ce que tu achètes à la caisse dépend de ce qu'on y a posé.
 Des supermarchés britanniques les ont retirés : 17 % d'achats en moins pour ces produits (étude d'observation).
@@ -149,6 +151,7 @@ Envoie-la à quelqu'un qui ne résiste pas à une étiquette de promo.
 
 **YouTube Shorts**
 - Titre : `Prix barré : pourquoi tu crois faire une affaire`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `prix barré, soldes, fausse promotion, effet d'ancrage, prix de référence, réduction, règle des 30 jours, astuce soldes, consommation, pièges de l'argent`
 ```
 Prix barré en soldes ou en promo : le premier chiffre que tu vois devient ton point de départ. C'est l'effet d'ancrage.
 En France, depuis 2022, le prix barré doit être le plus bas pratiqué par le vendeur pendant les 30 jours d'avant.
@@ -184,6 +187,7 @@ Envoie-la à quelqu'un qui a encore un abonnement oublié.
 
 **YouTube Shorts**
 - Titre : `Essai gratuit : pourquoi tu oublies de résilier`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `essai gratuit, résilier abonnement, abonnement oublié, renouvellement automatique, inertie, abonnements, résiliation, appli payante, consommation, pièges de l'argent`
 ```
 Essai gratuit puis abonnement payant : quand tout continue tout seul, c'est à toi de faire l'effort de résilier. Ça s'appelle l'inertie.
 Un journal européen a testé les deux réglages sur environ deux millions de lecteurs.
@@ -219,6 +223,7 @@ Envoie-la à la personne qui fait les courses chez toi.
 
 **YouTube Shorts**
 - Titre : `Réduflation : le paquet rétrécit, pas le prix`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `réduflation, shrinkflation, paquet plus petit, prix au kilo, inflation cachée, supermarché, étiquette prix au kilo, astuce courses, consommation, pièges de l'argent`
 ```
 Réduflation (shrinkflation) : même prix, moins de produit dans le paquet. Le repère qui reste : le prix au kilo.
 Depuis juillet 2024, en France, les grandes surfaces doivent le signaler en rayon, pendant deux mois seulement.
@@ -254,6 +259,7 @@ Envoie-la à la personne avec qui tu vas au resto.
 
 **YouTube Shorts**
 - Titre : `Menu au restaurant : le piège du menu du milieu`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `menu restaurant, effet de compromis, choix du milieu, carte de restaurant, prix au restaurant, aversion aux extrêmes, psychologie des prix, astuce restaurant, consommation, pièges de l'argent`
 ```
 Menu au restaurant : une option gagne des clients dès qu'elle se retrouve au milieu. C'est l'effet de compromis.
 Le menu le plus cher n'a pas besoin d'être vendu : il suffit qu'il soit sur la carte.
@@ -289,6 +295,7 @@ Envoie-la à quelqu'un qui commande toujours « avant qu'il n'y en ait plus ».
 
 **YouTube Shorts**
 - Titre : `Plus que 2 en stock : le piège de la rareté`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `plus que 2 en stock, stock limité, fausse urgence, effet de rareté, achat en ligne, site marchand, pratique commerciale trompeuse, astuce achat en ligne, consommation, pièges de l'argent`
 ```
 « Plus que 2 en stock » : ce qui manque te paraît meilleur, et tu te dis qu'il faut faire vite. C'est l'effet de rareté.
 En France, annoncer un faux stock est une pratique commerciale trompeuse. Interdite.
@@ -324,6 +331,7 @@ Envoie-la à quelqu'un qui dit toujours « c'était neuf euros ».
 
 **YouTube Shorts**
 - Titre : `Prix à 9,99 € : pourquoi il te paraît moins cher`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `prix psychologique, 9 99, prix en 99, pourquoi 9 99, effet du chiffre de gauche, étiquette de prix, astuce prix magasin, psychologie des prix, consommation, pièges de l'argent`
 ```
 Prix à 9,99 € : ton cerveau lit de gauche à droite et classe le prix dès le premier chiffre. C'est l'effet du chiffre de gauche.
 Il ne marche que si le premier chiffre change : entre 4 € et 3,99 €, pas entre 3,60 € et 3,59 €.
@@ -359,6 +367,7 @@ Envoie-la à quelqu'un qui paie tout par carte.
 
 **YouTube Shorts**
 - Titre : `Carte ou espèces : pourquoi tu paies plus par carte`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `payer par carte, carte ou espèces, paiement par carte, douleur de payer, dépenser moins, argent liquide, carte bancaire, psychologie de l'argent, consommation, pièges de l'argent`
 ```
 Carte bancaire ou espèces : moins tu vois l'argent partir, moins tu le sens. Ça s'appelle la douleur de payer.
 Dans une enchère de 2001, ceux qui payaient par carte ont proposé plus du double. En 2024, une analyse de 71 études conclut que l'effet est réel, mais petit.
@@ -394,6 +403,7 @@ Envoie-la à quelqu'un qui dit « ce n'est que 4,99 € par mois ».
 
 **YouTube Shorts**
 - Titre : `Abonnement par mois ou par an : le piège du 4,99 €`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `abonnement mensuel ou annuel, prix par mois, prix par an, abonnements, combien coûte un abonnement, découpage du prix, psychologie des prix, budget, consommation, pièges de l'argent`
 ```
 Abonnement à 4,99 € par mois ou 60 € par an : 12 centimes d'écart, et pourtant l'un passe mieux que l'autre.
 Une dépense découpée en petits morceaux est mieux acceptée. Ça marche sur les petites sommes, celles des abonnements.
@@ -429,6 +439,7 @@ Envoie-la à quelqu'un qui ajoute toujours un article pour avoir la livraison.
 
 **YouTube Shorts**
 - Titre : `Livraison gratuite : le piège du « plus que 4 € »`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `livraison gratuite, frais de livraison, seuil de livraison gratuite, achat en ligne, panier en ligne, effet du prix zéro, gratuit, astuce achat en ligne, consommation, pièges de l'argent`
 ```
 Livraison gratuite dès un certain montant : ton cerveau ne traite pas « gratuit » comme un prix normal. C'est l'effet du prix zéro.
 D'autres études l'ont nuancé depuis : il dépend du contexte.
@@ -464,6 +475,7 @@ Envoie-la à quelqu'un qui travaille dans la restauration.
 
 **YouTube Shorts**
 - Titre : `Carte de restaurant sans le signe € : le piège`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `carte de restaurant, prix sans signe euro, menu restaurant, prix au restaurant, psychologie des prix, addition restaurant, astuce restaurant, dépenser moins au restaurant, consommation, pièges de l'argent`
 ```
 Carte de restaurant sans le signe euro : dans une étude de 2009, les clients ont dépensé environ 8 % de plus avec le nombre tout seul.
 Attention : un seul restaurant, un seul service. Les auteurs disent que ça ne marche peut-être pas partout.
@@ -500,6 +512,7 @@ Envoie-la à quelqu'un qui entre pour du pain et ressort avec un chariot plein.
 
 **YouTube Shorts**
 - Titre : `Grand chariot de courses : pourquoi tu achètes plus`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `chariot de supermarché, grand chariot, courses, supermarché, dépenser moins en courses, astuce supermarché, achat impulsif, budget courses, consommation, pièges de l'argent`
 ```
 Chariot de supermarché : avec un chariot plus grand, les clients prennent plus de produits, dépensent plus et restent plus longtemps (résultat de congrès, 2024, pas encore confirmé).
 Une synthèse de 72 études va dans le même sens : assiette, paquet ou portion plus grands, on consomme plus.
@@ -535,6 +548,7 @@ Envoie-la à la personne qui paie le pop-corn.
 
 **YouTube Shorts**
 - Titre : `Pop-corn au cinéma : le piège de la taille moyenne`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `pop-corn cinéma, effet de leurre, taille moyenne, prix cinéma, petit moyen grand, psychologie des prix, astuce cinéma, choix de taille, consommation, pièges de l'argent`
 ```
 Pop-corn au cinéma : une taille moyenne presque au prix de la grande fait passer la grande pour une affaire. Ça s'appelle un leurre.
 L'effet marche surtout quand tu compares des chiffres : des prix, des tailles.
@@ -570,6 +584,7 @@ Envoie-la à quelqu'un qui a le portefeuille plein de cartes de fidélité.
 
 **YouTube Shorts**
 - Titre : `Carte de fidélité : le piège des 2 tampons offerts`
+- Tags (champ « Tags » de YouTube, à coller tel quel) : `carte de fidélité, tampons carte de fidélité, programme de fidélité, effet de progrès offert, café, fidélisation, psychologie du consommateur, astuce conso, consommation, pièges de l'argent`
 ```
 Carte de fidélité : huit cases vides, ou dix cases dont deux déjà tamponnées, c'est le même effort. Mais la carte entamée est terminée plus souvent.
 Ça s'appelle l'effet de progrès offert.
