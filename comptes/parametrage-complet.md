@@ -22,157 +22,166 @@ whatsapp, telegram, wa.me, t.me, investir, investissement, investis, crypto, bit
 
 ## 1. INSTAGRAM (appli, Profil > ☰ en haut à droite)
 
-### 1.1 Modifier le profil (bouton sur ta page de profil)
-| Champ | Valeur |
-|---|---|
-| Photo | `comptes/photo-de-profil.png` |
-| Nom | `Les pièges de l'argent | Conso & arnaques` |
-| Nom d'utilisateur | `piegesdelargent` |
-| Pronoms | vide |
-| Bio | le texte ci-dessus |
-| Liens | aucun pour l'instant |
-| Bannières / Musique | rien |
-| Genre | « Je préfère ne pas répondre » |
-| Afficher les badges Threads | désactivé |
-| Catégorie | Éducation |
-| Afficher la catégorie | désactivé |
-| Coordonnées (e-mail, téléphone, adresse) | e-mail du projet seulement, ou vide |
-| Afficher les coordonnées | désactivé |
-| Boutons d'action | aucun |
+Les noms ci-dessous sont ceux de ton appli (vérifiés sur tes captures du 29/11/2026). La colonne « État » dit ce qui est déjà bon chez toi.
 
-### 1.2 Centre de comptes
+### 1.1 Profil (bouton « Modifier le profil »)
+| Champ | Valeur | État |
+|---|---|---|
+| Photo | `comptes/photo-de-profil.png` (nouvelles couleurs) | fait |
+| Nom | `Les pièges de l'argent \| Conso & arnaques` | fait |
+| Nom d'utilisateur | `piegesdelargent` | fait |
+| Bio | le texte en tête de ce fichier | fait |
+| Pronoms, liens, bannières, musique | rien | — |
+| Catégorie | Éducation, non affichée | à vérifier |
+| Coordonnées et boutons d'action | rien | — |
+
+### 1.2 Écran « Assurez le succès de votre compte professionnel »
+Tout y est facultatif. N'ouvre ni « Développez votre audience » (invite tes contacts), ni « Publicités », ni « Meta One » (abonnement payant après l'essai). Ferme avec la croix.
+
+### 1.3 Centre de comptes
 | Onglet | Réglage |
 |---|---|
-| Profils | seulement ce compte ; ne relie pas ton compte personnel |
-| Mot de passe et sécurité > Authentification à deux facteurs | activée (appli d'authentification de préférence) |
-| Mot de passe et sécurité > Alertes de connexion | activées (e-mail et appli) |
+| Profils | ce compte seul, pas ton compte personnel |
+| Mot de passe et sécurité > Authentification à deux facteurs | **activée** (appli d'authentification de préférence) |
+| Mot de passe et sécurité > Alertes de connexion | activées |
 | Mot de passe et sécurité > Bilan de sécurité | à lancer une fois |
-| Informations personnelles | e-mail du projet, date de naissance réelle (reste privée) |
-| Préférences publicitaires | laisser par défaut |
-| Partage entre profils | désactivé, sauf si tu crées une page Facebook du projet |
+| Informations personnelles | e-mail du projet, date de naissance réelle |
+| Partage entre profils | désactivé |
 
-### 1.3 Type de compte et outils
-| Réglage | Valeur |
-|---|---|
-| Passer à un compte professionnel | **Créateur** |
-| Catégorie | Éducation |
-| Contenu de marque | rien à activer |
-| Réponses enregistrées, questions fréquentes | rien pour l'instant |
-| Limite d'âge minimum | aucune |
-| Statut de monétisation | à consulter seulement |
+### 1.4 Type de compte et outils
+| Réglage | Valeur | État |
+|---|---|---|
+| Type de compte | **Créateur** (pas Entreprise) | fait |
+| Contenu de marque, réponses enregistrées, limite d'âge | rien | — |
 
-### 1.4 Notifications
-| Réglage | Valeur |
+### 1.5 Notifications
+| Écran | Valeur |
 |---|---|
-| Publications, stories et commentaires | J'aime : désactivé ; Commentaires : « De tout le monde » |
-| Abonnements et abonnés | Nouveaux abonnés : activé |
-| Messages | Demandes de message : activé |
-| Reels | désactivé, sauf « Remix » |
-| De la part d'Instagram | désactivé |
+| Publications, stories et commentaires | « J'aime » : non ; Commentaires : « De tout le monde » ; premières publications et stories : non |
+| Abonnements et followers | Nouveaux followers : oui ; le reste : non |
+| Messages | Invitations par message : oui ; le reste : au choix |
+| En direct et Reels | **Oui** : Audio d'origine, Remix, Reels doublés publiés, Reels doublés supprimés. **Non** : Vidéos en direct, Reels récemment importés, Suggestions de reels pour vous, Ajout perso, Réponses à une invite, Reels créés pour vous |
+| De la part d'Instagram | tout sur non |
 | Notifications par e-mail | seulement « Sécurité » et « Assistance » |
 
-### 1.5 Confidentialité du compte
+### 1.6 Confidentialité du compte
 | Réglage | Valeur |
 |---|---|
 | Compte privé | **désactivé** |
-| Amis proches, Publications croisées | rien |
-| Comptes bloqués, Masquer la story | rien |
+| Amis proches, publications croisées, comptes bloqués | rien |
 
-### 1.6 Comment les autres interagissent avec toi
-| Onglet | Réglage |
+### 1.7 Messages et réponses aux stories
+| Écran | Réglage | Valeur | État |
+|---|---|---|---|
+| Invitations par message | Autoriser l'accès aux messages (outils connectés) | désactivé | fait |
+| | Qui peut vous envoyer des invitations | Tout le monde | fait |
+| | Qui peut vous ajouter à des discussions de groupe | **Personnes que vous suivez ou à qui vous avez déjà envoyé un message** | à changer |
+| | Masquer les invitations par message indésirables | **activé** | à changer |
+| Réponses aux stories | Qui peut répondre | Tout le monde | fait |
+| Afficher le statut en ligne | | désactivé | fait |
+| Afficher les confirmations de lecture | | **désactivé** | à changer |
+| Protection contre la nudité | | activé (conseillé) | à changer si tu veux |
+| Aperçus | Afficher les aperçus | activé | fait |
+
+### 1.8 Identifications, mentions, commentaires, partage
+| Écran | Valeur |
 |---|---|
-| Messages et réponses aux stories > Contrôles des messages | demandes des abonnés et des autres : « Demandes de message » ; groupes : « Seulement les personnes que tu suis » |
-| Messages > Afficher le statut d'activité | désactivé |
-| Messages > Confirmations de lecture | désactivées |
 | Identifications et mentions | identifications : « Tout le monde » avec **approbation manuelle activée** ; mentions : « Tout le monde » |
 | Commentaires | autoriser de « Tout le monde » ; commentaires de GIF : désactivés |
 | Partage et réutilisation | partage en story et en message : activé ; Remix des reels : activé ; téléchargement des reels : activé |
-| Comptes restreints, Limiter les interactions | rien (à utiliser en cas de vague de spam) |
-| Mots masqués | « Masquer les commentaires » : activé ; « Filtrage avancé » : activé ; « Masquer les demandes de message » : activé ; mots personnalisés : colle la liste |
-| Suivre et inviter des amis | rien |
+| Comptes restreints, Limiter les interactions | rien (à garder pour une vague de spam) |
+| Mots masqués | « Masquer les commentaires » : activé ; « Filtrage avancé des commentaires » : activé ; « Masquer les invitations par message » : activé ; mots personnalisés : colle la liste en tête de ce fichier |
+| Suivre et inviter des amis | rien, n'importe pas tes contacts |
 
-### 1.7 Ce que tu vois
+### 1.9 Ce que tu vois
 | Réglage | Valeur |
 |---|---|
 | Contenu suggéré > Contenu sensible | « Moins » |
 | Contenu politique | « Limiter » |
-| Nombre de J'aime et de partages | laisser visible |
+| Nombre de « J'aime » et de partages | laisser visible |
 
-### 1.8 Ton appli et tes médias
-| Réglage | Valeur |
-|---|---|
-| Qualité des médias > Importer à la qualité la plus élevée | **activé** (désactivé par défaut) |
-| Qualité des médias > Utiliser moins de données mobiles | désactivé |
-| Archivage et téléchargement > Enregistrer les reels publiés | au choix |
-| Accessibilité > Sous-titres | désactivés (les sous-titres sont déjà dans l'image) |
-| Langue | Français |
-| Autorisations des sites web et applis | rien de connecté |
+### 1.10 Ton appli et tes médias
+| Écran | Réglage | Valeur | État |
+|---|---|---|---|
+| Autorisations de l'appareil | Caméra, Micro, Notifications, Photos | autorisés | fait |
+| | Contacts | **refuser** (Réglages de l'iPhone > Instagram) | à changer |
+| | Services de localisation | **jamais** (Réglages de l'iPhone > Instagram) | à changer |
+| Archivage et téléchargements | tout | tel quel | fait |
+| Accessibilité | Activer les sous-titres | désactivé (ils sont déjà dans l'image) | fait |
+| Langue et traduction | Langue | Français | fait |
+| | Traduire la voix / le texte des reels | sans effet sur tes vidéos (concerne ce que tu regardes) | — |
+| Qualité du contenu multimédia | Utiliser moins de données mobiles | désactivé | fait |
+| | **Importer dans la qualité optimale** | **activé** — le plus important de toute la liste | à changer |
+| | Désactiver l'affichage HDR | désactivé | fait |
+| Autorisations pour le site Web et l'appli | Applications et sites Web | aucune appli inconnue connectée | à vérifier |
 
-### 1.9 À chaque reel
+### 1.11 À chaque reel (écran de publication)
 | Champ | Valeur |
 |---|---|
-| Légende | texte de `comptes/descriptions.md` |
-| Couverture | une image nette du début de la vidéo |
-| Identifier des personnes, lieu, audio | rien |
+| Légende | texte de `comptes/optimisation-par-video.md` |
+| Couverture | « Modifier la couverture » > importer `comptes/miniatures/<n°>.jpg`, puis recentrer l'aperçu de la grille |
+| Identifier des personnes, lieu, audio, produits | rien |
 | Étiquette IA | activée si proposée |
 | Partager aussi sur Facebook | activé si proposé |
-| Plus d'options > Programmer | date et heure (12 h ou 19 h) |
-| Plus d'options > Masquer le nombre de J'aime | désactivé |
-| Plus d'options > Autoriser les commentaires | activé |
+| Plus d'options > Programmer ce reel | date et heure (12 h ou 19 h) |
+| Plus d'options > Traduction / doublage automatique de ta voix | **désactivé** si proposé |
+| Plus d'options > Masquer le nombre de « J'aime » | désactivé |
+| Plus d'options > Commentaires | activés |
 | Plus d'options > Importer en haute qualité | activé |
 
 ---
 
 ## 2. TIKTOK (appli, Profil > ☰ > Paramètres et confidentialité)
 
-### 2.1 Modifier le profil (bouton sur ta page de profil)
+Je n'ai pas encore vu tes écrans TikTok : les noms viennent de ce que je connais de l'appli et peuvent différer. Envoie-moi tes captures, comme pour Instagram, et je te dirai ligne par ligne quoi changer.
+
+### 2.1 Profil (bouton « Modifier le profil »)
 | Champ | Valeur |
 |---|---|
 | Photo | `comptes/photo-de-profil.png` |
 | Nom | `Les pièges de l'argent` |
 | Nom d'utilisateur | `piegesdelargent` |
-| Pronoms | vide |
-| Bio | le texte ci-dessus |
-| Liens, Instagram, YouTube | relie ton Instagram et ta chaîne YouTube du projet |
-| Organisme à but non lucratif, Catégorie | rien |
+| Bio | le texte en tête de ce fichier |
+| Pronoms, organisme à but non lucratif | vide |
+| Instagram, YouTube | relie les deux comptes du projet |
+
+Ancien compte réutilisé : passe en privé ou supprime toute ancienne vidéo hors sujet avant de publier.
 
 ### 2.2 Compte
 | Onglet | Réglage |
 |---|---|
 | Informations du compte | e-mail du projet, téléphone, mot de passe unique, date de naissance réelle, région France |
-| Type de compte | **personnel** (ne passe pas en Entreprise) |
-| Mot de passe | unique à ce compte |
-| Télécharger tes données, Désactiver ou supprimer | rien |
+| Type de compte | **personnel** (ne passe pas en Entreprise : tu perdrais l'accès au programme de rémunération et à une partie des sons) |
+| Télécharger tes données, désactiver ou supprimer | rien |
 
 ### 2.3 Confidentialité
 | Réglage | Valeur |
 |---|---|
 | Compte privé | **désactivé** |
 | Statut d'activité | désactivé |
-| Suggérer ton compte aux autres | contacts : désactivé ; amis Facebook : désactivé ; personnes avec connexions communes : activé ; personnes qui ouvrent tes liens : activé |
-| Synchroniser les contacts et les amis Facebook | désactivé |
-| Partage de la localisation | désactivé |
-| Commentaires | « Tout le monde » ; filtrer tous les commentaires : désactivé ; filtrer les indésirables et offensants : activé ; filtrer les mots-clés : activé, colle la liste |
+| Suggérer ton compte aux autres | contacts : **désactivé** ; amis Facebook : **désactivé** ; personnes avec des connexions communes : activé ; personnes qui ouvrent ou t'envoient des liens : activé |
+| Synchroniser les contacts et les amis Facebook | **désactivé**, et « Supprimer les contacts synchronisés » si le bouton existe |
+| Services de localisation | désactivé |
+| Commentaires | « Tout le monde » ; filtrer tous les commentaires : désactivé ; filtrer les commentaires indésirables et offensants : activé ; filtrer les mots-clés : activé, colle la liste |
 | Mentions et identifications | « Tout le monde » |
-| Messages directs | « Amis » uniquement |
+| Messages directs | « Amis » uniquement (limite les faux conseillers) |
 | Story | « Tout le monde » |
 | Duo | « Tout le monde » |
 | Collage | « Tout le monde » |
 | Stickers | « Tout le monde » |
 | Téléchargements | activés |
-| Liste des abonnements | « Moi uniquement » |
+| Liste des abonnements | « Moi uniquement » (tes anciens abonnements n'ont rien à voir avec le projet) |
 | Vidéos aimées | « Moi uniquement » |
-| Vues de publication, Vues de profil | désactivées |
-| Comptes bloqués | rien |
+| Vues de publication, vues de profil | désactivées |
+| Personnalisation des publicités, utilisation des données hors TikTok | désactivées si proposées |
 
 ### 2.4 Sécurité et autorisations
 | Réglage | Valeur |
 |---|---|
-| Validation en deux étapes | activée (SMS et e-mail, ou appli d'authentification) |
-| Alertes de sécurité | à vérifier une fois |
-| Gérer les appareils | seulement ton téléphone et ton ordinateur |
+| Validation en deux étapes | **activée** (deux méthodes : SMS et e-mail, ou appli d'authentification) |
+| Alertes de sécurité | à lire une fois |
+| Gérer les appareils | seulement ton téléphone et ton PC ; retire le reste |
 | Gérer les autorisations des applis | rien de connecté |
-| Enregistrer les informations de connexion | activé sur ton téléphone seulement |
 
 ### 2.5 Notifications
 | Réglage | Valeur |
@@ -182,7 +191,7 @@ whatsapp, telegram, wa.me, t.me, investir, investissement, investis, crypto, bit
 | Nouveaux abonnés | activé |
 | Mentions et identifications | activé |
 | Messages directs | activé |
-| Suggestions de vidéos, LIVE, autres | désactivé |
+| Suggestions de vidéos, LIVE, personnes que tu pourrais connaître | désactivé |
 
 ### 2.6 Contenu et affichage
 | Réglage | Valeur |
@@ -190,9 +199,8 @@ whatsapp, telegram, wa.me, t.me, investir, investissement, investis, crypto, bit
 | Langue de l'appli | Français |
 | Préférences de contenu > Langues des vidéos | Français |
 | Préférences de contenu > Mode restreint | désactivé |
-| Publicités | laisser par défaut |
 | Lecture > Sous-titres automatiques | désactivés |
-| Économiseur de données | désactivé (il baisse la qualité à l'envoi) |
+| Économiseur de données | **désactivé** (il baisse la qualité à l'envoi) |
 | Temps d'écran, Connexion famille | rien |
 
 ### 2.7 TikTok Studio (outils de créateur)
@@ -200,20 +208,20 @@ whatsapp, telegram, wa.me, t.me, investir, investissement, investis, crypto, bit
 |---|---|
 | Statistiques | active-les si l'appli le demande |
 | Programme de récompenses | plus tard (il faut des abonnés et des vues) |
-| Paramètres de publication par défaut | commentaires, Duo, Collage : activés |
+| Réglages de publication par défaut | commentaires, Duo, Collage : activés ; importation en haute qualité : activée |
 
 ### 2.8 À chaque publication (écran « Publier »)
 | Champ | Valeur |
 |---|---|
-| Description | texte de `comptes/descriptions.md` |
-| Couverture | une image nette du début |
+| Description | texte de `comptes/optimisation-par-video.md` |
+| Couverture | « Modifier la couverture » > importer `comptes/miniatures/<n°>.jpg` si l'appli le propose, sinon choisir l'image de la vidéo à l'instant indiqué |
 | Lieu, produits, liens | rien |
 | Qui peut voir cette vidéo | « Tout le monde » |
 | Autoriser les commentaires, Duo, Collage | activés |
 | Plus d'options > Contenu généré par IA | **activé** |
 | Plus d'options > Importation en haute qualité | activé si proposé |
 | Plus d'options > Divulgation de contenu commercial | désactivé |
-| Programmer | sur ordinateur, si l'option existe ; sinon publie à 12 h et 19 h |
+| Programmer | sur ordinateur (tiktok.com), ou sur mobile si l'option apparaît ; sinon publier à 12 h et 19 h |
 
 ---
 
