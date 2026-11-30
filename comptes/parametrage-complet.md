@@ -20,111 +20,118 @@ whatsapp, telegram, wa.me, t.me, investir, investissement, investis, crypto, bit
 
 ---
 
-## 1. INSTAGRAM (appli, Profil > ☰ en haut à droite)
+## 1. INSTAGRAM (appli, Profil > ☰ > « Paramètres et activité »)
 
-Les noms ci-dessous sont ceux de ton appli (vérifiés sur tes captures du 29/11/2026). La colonne « État » dit ce qui est déjà bon chez toi.
+Cette partie suit l'ordre exact de ton menu « Paramètres et activité » (captures du 30/11/2026). ✔ = déjà bon chez toi, d'après tes captures. « Non vu » = je n'ai pas vu l'intérieur de cet écran : les noms des lignes peuvent différer un peu.
 
-### 1.1 Profil (bouton « Modifier le profil »)
-| Champ | Valeur | État |
-|---|---|---|
-| Photo | `comptes/photo-de-profil.png` (nouvelles couleurs) | fait |
-| Nom | `Les pièges de l'argent \| Conso & arnaques` | fait |
-| Nom d'utilisateur | `piegesdelargent` | fait |
-| Bio | le texte en tête de ce fichier | fait |
-| Pronoms, liens, bannières, musique | rien | — |
-| Catégorie | Éducation, non affichée | à vérifier |
-| Coordonnées et boutons d'action | rien | — |
-
-### 1.2 Écran « Assurez le succès de votre compte professionnel »
-Tout y est facultatif. N'ouvre ni « Développez votre audience » (invite tes contacts), ni « Publicités », ni « Meta One » (abonnement payant après l'essai). Ferme avec la croix.
-
-### 1.3 Centre de comptes
-| Onglet | Réglage |
+### Avant le menu : ton profil (bouton « Modifier le profil »)
+| Champ | Valeur |
 |---|---|
-| Profils | ce compte seul, pas ton compte personnel |
-| Mot de passe et sécurité > Authentification à deux facteurs | **activée** (appli d'authentification de préférence) |
-| Mot de passe et sécurité > Alertes de connexion | activées |
-| Mot de passe et sécurité > Bilan de sécurité | à lancer une fois |
-| Informations personnelles | e-mail du projet, date de naissance réelle |
-| Partage entre profils | désactivé |
+| Photo | `comptes/photo-de-profil.png` ✔ |
+| Nom | `Les pièges de l'argent \| Conso & arnaques` ✔ |
+| Nom d'utilisateur | `piegesdelargent` ✔ |
+| Bio | le texte en tête de ce fichier ✔ |
+| Pronoms, liens, bannières, musique, coordonnées, boutons d'action | rien |
 
-### 1.4 Type de compte et outils
-| Réglage | Valeur | État |
-|---|---|---|
-| Type de compte | **Créateur** (pas Entreprise) | fait |
-| Contenu de marque, réponses enregistrées, limite d'âge | rien | — |
-
-### 1.5 Notifications
-| Écran | Valeur |
+### Votre compte
+| Ligne | Quoi faire |
 |---|---|
-| Publications, stories et commentaires | « J'aime » : non ; Commentaires : « De tout le monde » ; premières publications et stories : non |
-| Abonnements et followers | Nouveaux followers : oui ; le reste : non |
-| Messages | Invitations par message : oui ; le reste : au choix |
-| En direct et Reels | **Oui** : Audio d'origine, Remix, Reels doublés publiés, Reels doublés supprimés. **Non** : Vidéos en direct, Reels récemment importés, Suggestions de reels pour vous, Ajout perso, Réponses à une invite, Reels créés pour vous |
-| De la part d'Instagram | tout sur non |
-| Notifications par e-mail | seulement « Sécurité » et « Assistance » |
+| **Compte Meta** > Mot de passe et sécurité | Authentification à deux facteurs : **activer** (appli d'authentification de préférence). Alertes de connexion : activées. Lancer une fois le « Bilan de sécurité ». (Non vu) |
+| Compte Meta > Informations personnelles | e-mail du projet, date de naissance réelle |
+| Compte Meta > Profils / comptes | ce compte seul : ne relie pas ton Instagram ou ton Facebook personnel |
+| Compte Meta > Préférences publicitaires, abonnement sans publicités | ne rien souscrire |
 
-### 1.6 Confidentialité du compte
-| Réglage | Valeur |
+### Utilisation personnelle d'Instagram
+| Ligne | Quoi faire |
 |---|---|
-| Compte privé | **désactivé** |
-| Amis proches, publications croisées, comptes bloqués | rien |
+| Enregistré, Archive, Votre activité | rien |
+| **Notifications** > Publications, stories et commentaires | « J'aime » : non ; Commentaires : « De tout le monde » |
+| Notifications > Abonnements et followers | Nouveaux followers : oui ; le reste : non |
+| Notifications > Messages | Invitations par message : oui |
+| Notifications > En direct et Reels | **Oui** : Audio d'origine, Remix, Reels doublés publiés, Reels doublés supprimés. **Non** : Vidéos en direct, Reels récemment importés, Suggestions de reels pour vous, Ajout perso, Réponses à une invite, Reels créés pour vous |
+| Notifications > De la part d'Instagram, notifications par e-mail | tout sur non, sauf sécurité et assistance |
+| Gestion du temps | rien |
+| Instagram pour iPad | rien |
 
-### 1.7 Messages et réponses aux stories
-| Écran | Réglage | Valeur | État |
-|---|---|---|---|
-| Invitations par message | Autoriser l'accès aux messages (outils connectés) | désactivé | fait |
-| | Qui peut vous envoyer des invitations | Tout le monde | fait |
-| | Qui peut vous ajouter à des discussions de groupe | **Personnes que vous suivez ou à qui vous avez déjà envoyé un message** | à changer |
-| | Masquer les invitations par message indésirables | **activé** | à changer |
-| Réponses aux stories | Qui peut répondre | Tout le monde | fait |
-| Afficher le statut en ligne | | désactivé | fait |
-| Afficher les confirmations de lecture | | **désactivé** | à changer |
-| Protection contre la nudité | | activé (conseillé) | à changer si tu veux |
-| Aperçus | Afficher les aperçus | activé | fait |
-
-### 1.8 Identifications, mentions, commentaires, partage
-| Écran | Valeur |
+### Abonnements
+| Ligne | Quoi faire |
 |---|---|
-| Identifications et mentions | identifications : « Tout le monde » avec **approbation manuelle activée** ; mentions : « Tout le monde » |
-| Commentaires | autoriser de « Tout le monde » ; commentaires de GIF : désactivés |
-| Partage et réutilisation | partage en story et en message : activé ; Remix des reels : activé ; téléchargement des reels : activé |
-| Comptes restreints, Limiter les interactions | rien (à garder pour une vague de spam) |
-| Mots masqués | « Masquer les commentaires » : activé ; « Filtrage avancé des commentaires » : activé ; « Masquer les invitations par message » : activé ; mots personnalisés : colle la liste en tête de ce fichier |
-| Suivre et inviter des amis | rien, n'importe pas tes contacts |
+| Meta One | **ne pas s'abonner** ✔ (payant après l'essai) |
+| Instagram Plus | **ne pas s'abonner** ✔ |
 
-### 1.9 Ce que tu vois
-| Réglage | Valeur |
+### Vos statistiques et outils
+| Ligne | Quoi faire |
 |---|---|
-| Contenu suggéré > Contenu sensible | « Moins » |
-| Contenu politique | « Limiter » |
-| Nombre de « J'aime » et de partages | laisser visible |
+| Tableau de bord professionnel | rien à régler ; c'est là que tu liras tes chiffres après tes premières vidéos |
+| **Type de profil et outils** | vérifier que le type est **Créateur** (pas Entreprise) et la catégorie **Éducation**, non affichée sur le profil. (Non vu) |
+| Paiements des publicités | **ne rien renseigner**, aucune carte bancaire |
 
-### 1.10 Ton appli et tes médias
-| Écran | Réglage | Valeur | État |
-|---|---|---|---|
-| Autorisations de l'appareil | Caméra, Micro, Notifications, Photos | autorisés | fait |
-| | Contacts | **refuser** (Réglages de l'iPhone > Instagram) | à changer |
-| | Services de localisation | **jamais** (Réglages de l'iPhone > Instagram) | à changer |
-| Archivage et téléchargements | tout | tel quel | fait |
-| Accessibilité | Activer les sous-titres | désactivé (ils sont déjà dans l'image) | fait |
-| Langue et traduction | Langue | Français | fait |
-| | Traduire la voix / le texte des reels | sans effet sur tes vidéos (concerne ce que tu regardes) | — |
-| Qualité du contenu multimédia | Utiliser moins de données mobiles | désactivé | fait |
-| | **Importer dans la qualité optimale** | **activé** — le plus important de toute la liste | à changer |
-| | Désactiver l'affichage HDR | désactivé | fait |
-| Autorisations pour le site Web et l'appli | Applications et sites Web | aucune appli inconnue connectée | à vérifier |
+### Qui peut voir votre contenu
+| Ligne | Quoi faire |
+|---|---|
+| Confidentialité du profil | **Public** ✔ |
+| Ami(e)s proches | rien (0) ✔ |
+| **Crosspostage** | désactivé pour l'instant (rien vers Facebook ni Threads automatiquement). À activer plus tard seulement si tu crées une page Facebook du projet. (Non vu) |
+| Bloqué | rien (0) ✔ |
+| **Stories, vidéos en direct et localisation** | ne masquer la story à personne ; partage de la localisation : **désactivé** ; autoriser le partage de ta story en message : oui. (Non vu) |
+| **Activité dans le fil Ami(e)s** | **désactiver** : sinon tes « J'aime » et commentaires sur les reels des autres s'affichent chez tes abonnés. (Non vu) |
 
-### 1.11 À chaque reel (écran de publication)
+### Moyens d'interagir avec vous
+| Ligne | Quoi faire |
+|---|---|
+| **Messages et réponses aux stories** > Invitations par message | « Autoriser l'accès aux messages » : désactivé ✔ ; qui peut envoyer des invitations : Tout le monde ✔ ; discussions de groupe : **« Personnes que vous suivez ou à qui vous avez déjà envoyé un message »** ; « Masquer les invitations par message indésirables » : **activé** |
+| > Réponses aux stories | Tout le monde ✔ |
+| > Afficher le statut en ligne | désactivé ✔ |
+| > Afficher les confirmations de lecture | **désactivé** |
+| > Protection contre la nudité | activé (conseillé) |
+| > Aperçus | activé ✔ |
+| **Tags et mentions** | qui peut t'identifier : Tout le monde, avec **approbation manuelle des tags activée** ; qui peut te mentionner : Tout le monde. (Non vu) |
+| **Commentaires** | autoriser les commentaires de : Tout le monde ; commentaires de GIF : désactivés. (Non vu) |
+| **Partage et réutilisation** | partage de tes reels en story et en message : activé ; Remix : activé ; téléchargement de tes reels : activé. (Non vu) |
+| Comptes restreints | rien (0) ✔ |
+| Limiter les interactions | Désactivé ✔ (à activer seulement en cas de vague de spam) |
+| **Mots masqués** | « Masquer les commentaires » : activé ; « Filtrage avancé des commentaires » : activé ; « Masquer les invitations par message » : activé ; « Gérer les mots et expressions personnalisés » : **colle la liste en tête de ce fichier**, puis active le masquage pour les commentaires et pour les invitations. (Non vu) |
+| Suivre et inviter des ami(e)s | **ne rien faire** : n'importe pas tes contacts |
+
+### Ce qui est visible
+| Ligne | Quoi faire |
+|---|---|
+| Favoris, En sourdine | rien (0) ✔ |
+| **Préférences de contenu** | contenu sensible : « Moins » ; contenu politique : « Limiter ». Sert à garder ton fil dans ta thématique. (Non vu) |
+| Nombre de mentions J'aime et de partages | laisser visible (ne pas masquer) |
+
+### Votre application et vos contenus multimédias
+| Ligne | Quoi faire |
+|---|---|
+| **Autorisations de l'appareil** | Caméra, Micro, Notifications, Photos : autorisés ✔. **Contacts : refuser. Services de localisation : jamais.** (Ces deux-là se changent dans Réglages de l'iPhone > Instagram.) |
+| Archivage et téléchargements | tel quel ✔ |
+| Accessibilité | « Activer les sous-titres » : désactivé ✔ |
+| Langue et traduction | Français ✔ ; « Traduire la voix » ne concerne que les reels que tu regardes |
+| **Qualité du contenu multimédia** | « Utiliser moins de données mobiles » : désactivé ✔ ; **« Importer dans la qualité optimale » : ACTIVER** (le réglage le plus important de toute la liste) ; HDR : tel quel ✔ |
+| Autorisations pour le site Web et l'application | « Applications et sites Web » : aucune appli inconnue connectée ; Spotify non relié ✔ |
+
+### Le reste du menu
+| Ligne | Quoi faire |
+|---|---|
+| Centre familial > Supervision parentale | rien |
+| Collectes de dons, Commandes et paiements | rien, aucune carte bancaire |
+| Aide, Assistant de support Meta AI, Centre de confidentialité, À propos | rien |
+| **Statut de profil** | à ouvrir une fois par mois : il doit indiquer qu'aucune restriction ne touche ton compte et que tes contenus peuvent être recommandés |
+| Meta AI | rien |
+| **Threads** | facultatif : ne pas créer de profil Threads pour l'instant, ça fait un réseau de plus à tenir |
+| **Edits** | **ne pas s'en servir** : tes vidéos sont déjà montées, n'ajoute ni effet ni musique |
+| Ajouter un profil | rien |
+
+### À chaque reel (écran de publication)
 | Champ | Valeur |
 |---|---|
 | Légende | texte de `comptes/optimisation-par-video.md` |
 | Couverture | « Modifier la couverture » > importer `comptes/miniatures/<n°>.jpg`, puis recentrer l'aperçu de la grille |
 | Identifier des personnes, lieu, audio, produits | rien |
 | Étiquette IA | activée si proposée |
-| Partager aussi sur Facebook | activé si proposé |
+| Partager aussi sur Facebook / Threads | désactivé pour l'instant |
 | Plus d'options > Programmer ce reel | date et heure (12 h ou 19 h) |
-| Plus d'options > Traduction / doublage automatique de ta voix | **désactivé** si proposé |
+| Plus d'options > Traduction ou doublage automatique de ta voix | **désactivé** si proposé |
 | Plus d'options > Masquer le nombre de « J'aime » | désactivé |
 | Plus d'options > Commentaires | activés |
 | Plus d'options > Importer en haute qualité | activé |
