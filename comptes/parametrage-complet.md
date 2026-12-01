@@ -341,7 +341,7 @@ Rien à faire.
 | Vidéo associée, écran de fin, fiches | rien |
 | Visibilité | « Programmer », 12 h ou 19 h |
 
-Note sur la case « Contenu modifié ou synthétique » : elle vise les contenus réalistes. Nos vidéos sont des animations clairement non réalistes et la voix n'imite personne : d'après l'aide de YouTube, la déclaration n'est alors pas obligatoire. C'est mon interprétation ; si tu préfères la prudence, coche « Oui ».
+Case « Utilisation de l'IA » (écran vu le 01/12/2026 sur l'appli) : **Non**. Les quatre cas listés par YouTube (faire dire ou faire quelque chose à une personne réelle, modifier un événement ou un lieu réel, scène réaliste qui n'a pas eu lieu, musique générée comme élément principal) ne concernent pas nos animations : personnages sans visage, voix qui n'imite personne, musique composée en code. C'est mon interprétation de ces critères ; en cas de doute, « Oui » ajoute seulement un libellé.
 
 ---
 
