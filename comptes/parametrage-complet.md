@@ -128,13 +128,15 @@ Cette partie suit l'ordre exact de ton menu « Paramètres et activité » (capt
 | Légende | texte de `comptes/optimisation-par-video.md` |
 | Couverture | « Modifier la couverture » > importer `comptes/miniatures/<n°>.jpg`, puis recentrer l'aperçu de la grille |
 | Identifier des personnes, lieu, audio, produits | rien |
-| Étiquette IA | activée si proposée |
+| Ajouter une mention IA | **désactivée** : Instagram la rend obligatoire pour les photos et vidéos *réalistes* créées avec l'IA, ce qui n'est pas notre cas (écran vu le 01/12/2026) |
 | Partager aussi sur Facebook / Threads | désactivé pour l'instant |
-| Plus d'options > Programmer ce reel | date et heure (12 h ou 19 h) |
-| Plus d'options > Traduction ou doublage automatique de ta voix | **désactivé** si proposé |
+| Programmation | n'apparaît pas dans « Plus d'options » sur l'appli du propriétaire (écrans vus le 01/12/2026) : à chercher sur l'écran qui suit « Suivant » ; sinon publier à la main à 12 h ou 19 h |
+| Plus d'options > Traduire le reel | **désactivé** |
+| Plus d'options > Empêcher la réutilisation comme modèle | désactivé |
+| Plus d'options > Autoriser le téléchargement de vos reels | activé |
 | Plus d'options > Masquer le nombre de « J'aime » | désactivé |
 | Plus d'options > Commentaires | activés |
-| Plus d'options > Importer en haute qualité | activé |
+| Plus d'options > Importer dans la qualité optimale | **activé** |
 
 ---
 
