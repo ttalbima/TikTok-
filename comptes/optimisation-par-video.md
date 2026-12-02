@@ -111,6 +111,7 @@ Envoie-la à quelqu'un qui ressort toujours avec une barre chocolatée.
 #supermarché #courses #achatimpulsif #consommation #argent
 ```
 - Texte de couverture : `TU CRAQUES À LA CAISSE ?`
+- Commentaire à épingler : `C'est quoi, ton dernier achat pas prévu à la caisse ?`
 - Story de partage : `Toi aussi, tu craques à la caisse ?`
 
 **YouTube Shorts**
@@ -147,6 +148,7 @@ Envoie-la à quelqu'un qui ne résiste pas à une étiquette de promo.
 #prixbarré #soldes #promo #consommation #argent
 ```
 - Texte de couverture : `REGARDE CE PRIX BARRÉ`
+- Commentaire à épingler : `Ton dernier achat en promo : tu l'aurais pris sans le prix barré ?`
 - Story de partage : `Cache le prix barré avec ton pouce.`
 
 **YouTube Shorts**
@@ -183,6 +185,7 @@ Envoie-la à quelqu'un qui a encore un abonnement oublié.
 #abonnement #essaigratuit #résiliation #consommation #argent
 ```
 - Texte de couverture : `TU OUBLIES DE RÉSILIER ?`
+- Commentaire à épingler : `Quel abonnement tu paies encore sans l'utiliser ?`
 - Story de partage : `Tu as résilié ton dernier essai gratuit ?`
 
 **YouTube Shorts**
@@ -219,6 +222,7 @@ Envoie-la à la personne qui fait les courses chez toi.
 #réduflation #shrinkflation #supermarché #courses #consommation
 ```
 - Texte de couverture : `REGARDE BIEN CE PAQUET`
+- Commentaire à épingler : `Quel type de produit a rétréci chez toi sans que le prix bouge ? (sans citer de marque)`
 - Story de partage : `Ne lis pas le gros chiffre. Lis le petit.`
 
 **YouTube Shorts**
@@ -255,6 +259,7 @@ Envoie-la à la personne avec qui tu vas au resto.
 #restaurant #menu #psychologie #consommation #argent
 ```
 - Texte de couverture : `TU CROIS CHOISIR TON MENU`
+- Commentaire à épingler : `14, 19 ou 29 € : tu prends lequel ?`
 - Story de partage : `Au resto, tu prends celui du milieu ?`
 
 **YouTube Shorts**
@@ -291,6 +296,7 @@ Envoie-la à quelqu'un qui commande toujours « avant qu'il n'y en ait plus ».
 #achatenligne #ecommerce #rareté #consommation #argent
 ```
 - Texte de couverture : `PLUS QUE 2 EN STOCK ?`
+- Commentaire à épingler : `Tu as déjà acheté plus vite à cause d'un « plus que 2 en stock » ?`
 - Story de partage : `Sans cette ligne, tu l'aurais voulu ?`
 
 **YouTube Shorts**
@@ -327,6 +333,7 @@ Envoie-la à quelqu'un qui dit toujours « c'était neuf euros ».
 #prix #psychologie #courses #consommation #argent
 ```
 - Texte de couverture : `9,99 € : MOINS CHER ?`
+- Commentaire à épingler : `3,99 € ou 4 € : honnêtement, tu sens une différence ?`
 - Story de partage : `9,99 € : tu lis 9 ou 10 ?`
 
 **YouTube Shorts**
@@ -363,6 +370,7 @@ Envoie-la à quelqu'un qui paie tout par carte.
 #cartebancaire #paiement #espèces #consommation #argent
 ```
 - Texte de couverture : `PAR CARTE, TU PAIES PLUS`
+- Commentaire à épingler : `Tu paies plutôt par carte ou en espèces ? Dis-moi pourquoi.`
 - Story de partage : `Carte ou espèces : tu sens la différence ?`
 
 **YouTube Shorts**
@@ -399,6 +407,7 @@ Envoie-la à quelqu'un qui dit « ce n'est que 4,99 € par mois ».
 #abonnement #prix #psychologie #consommation #argent
 ```
 - Texte de couverture : `4,99 € PAR MOIS OU 60 € PAR AN ?`
+- Commentaire à épingler : `Tu as combien d'abonnements payés « par mois » ?`
 - Story de partage : `« Par mois » ? Multiplie par douze.`
 
 **YouTube Shorts**
@@ -435,6 +444,7 @@ Envoie-la à quelqu'un qui ajoute toujours un article pour avoir la livraison.
 #livraisongratuite #achatenligne #panier #consommation #argent
 ```
 - Texte de couverture : `PLUS QUE 4 € : LE PIÈGE`
+- Commentaire à épingler : `C'est quoi, le dernier article que tu as ajouté juste pour la livraison gratuite ?`
 - Story de partage : `Tu ajoutes un article pour la livraison ?`
 
 **YouTube Shorts**
@@ -471,6 +481,7 @@ Envoie-la à quelqu'un qui travaille dans la restauration.
 #restaurant #menu #prix #consommation #argent
 ```
 - Texte de couverture : `SANS LE SIGNE €, TU DÉPENSES +`
+- Commentaire à épingler : `Sur la dernière carte de resto que tu as lue : signe euro, ou juste un nombre ?`
 - Story de partage : `Sur ta dernière carte : « 20 » ou « 20 € » ?`
 
 **YouTube Shorts**
@@ -508,6 +519,7 @@ Envoie-la à quelqu'un qui entre pour du pain et ressort avec un chariot plein.
 #supermarché #courses #chariot #consommation #argent
 ```
 - Texte de couverture : `GRAND CHARIOT, TU ACHÈTES PLUS`
+- Commentaire à épingler : `Pour « trois courses », tu prends un chariot ou un panier ?`
 - Story de partage : `Regarde la taille de ton chariot avant d'entrer.`
 
 **YouTube Shorts**
@@ -544,6 +556,7 @@ Envoie-la à la personne qui paie le pop-corn.
 #cinéma #popcorn #prix #consommation #argent
 ```
 - Texte de couverture : `3 TAILLES, UN SEUL PIÈGE`
+- Commentaire à épingler : `Petit à 4 €, moyen à 7,50 €, grand à 8 € : tu prends lequel ?`
 - Story de partage : `Devant trois tailles, cherche celle qui ne sert à rien.`
 
 **YouTube Shorts**
@@ -580,6 +593,7 @@ Envoie-la à quelqu'un qui a le portefeuille plein de cartes de fidélité.
 #cartedefidélité #fidélité #café #consommation #argent
 ```
 - Texte de couverture : `2 TAMPONS OFFERTS ?`
+- Commentaire à épingler : `Carte A (8 cases vides) ou carte B (10 cases, 2 déjà tamponnées) : laquelle tu finis ?`
 - Story de partage : `Combien de cartes entamées dans ton portefeuille ?`
 
 **YouTube Shorts**
