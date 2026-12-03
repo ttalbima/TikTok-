@@ -340,7 +340,8 @@ Rien à faire.
 | Limite d'âge | aucune |
 | Communication commerciale | décochée |
 | Contenu modifié ou synthétique | voir la note ci-dessous |
-| Vidéo associée, écran de fin, fiches | rien |
+| Vidéo similaire (vidéo associée) | **la vidéo publiée juste avant** sur la chaîne : un lien vers elle s'affiche sur le Short et garde le spectateur chez toi (écran vu le 03/12/2026) |
+| Écran de fin, fiches | rien |
 | Visibilité | « Programmer », 12 h ou 19 h |
 
 Case « Utilisation de l'IA » (écran vu le 01/12/2026 sur l'appli) : **Non**. Les quatre cas listés par YouTube (faire dire ou faire quelque chose à une personne réelle, modifier un événement ou un lieu réel, scène réaliste qui n'a pas eu lieu, musique générée comme élément principal) ne concernent pas nos animations : personnages sans visage, voix qui n'imite personne, musique composée en code. C'est mon interprétation de ces critères ; en cas de doute, « Oui » ajoute seulement un libellé.

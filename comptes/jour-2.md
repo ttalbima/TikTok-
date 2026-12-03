@@ -5,7 +5,7 @@ Deux vidéos : **006 à 12 h**, **014 à 19 h**. Deux fichiers par vidéo : `…
 ## Réglages (identiques au jour 1)
 - **TikTok** : Tout le monde · commentaires et réutilisation activés · « Contenu généré par IA » activé · vérification des droits du son activée · importations de haute qualité activées · filigrane et « Contrôles du public » désactivés · aucune localisation.
 - **Instagram** : couverture importée depuis la pellicule · « Renommer l'audio » : `Les pièges de l'argent` · mention IA désactivée · « Importer dans la qualité optimale » activé · « Partager aussi sur » désactivé · rien d'autre.
-- **YouTube** : miniature importée · playlist `Les pièges de l'argent` · « Non, pas conçue pour les enfants » · Utilisation de l'IA : Non · catégorie Éducation · langue Français · Visibilité > Programmer.
+- **YouTube** : miniature importée · playlist `Les pièges de l'argent` · « Non, pas conçue pour les enfants » · Utilisation de l'IA : Non · catégorie Éducation · langue Français · Vidéo similaire : la vidéo publiée juste avant (006 → « Prix barré » ; 014 → « Essai gratuit ») · Visibilité > Programmer.
 - **Après chaque mise en ligne, sur les trois réseaux** : écrire le commentaire indiqué et l'épingler ; répondre aux commentaires de la première heure.
 
 ### Jour 2 — 12 h · 006 — L'essai gratuit
