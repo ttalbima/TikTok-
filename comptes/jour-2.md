@@ -1,6 +1,6 @@
 # Jour 2 — tout ce qu'il faut pour publier
 
-Deux vidéos : **006 à 12 h**, **014 à 19 h**. Deux fichiers par vidéo : `…-tiktok-shorts.mp4` pour TikTok et YouTube Shorts, `…-reels.mp4` pour Instagram (contenu et sous-titres placés hors des boutons de chaque appli). Même couverture sur les trois réseaux.
+Deux vidéos : **006 à 12 h**, **014 à 19 h**. Deux fichiers par vidéo : `…-tiktok-shorts.mp4` pour TikTok et YouTube Shorts, `…-reels.mp4` pour Instagram (contenu et sous-titres placés hors des boutons de chaque appli). Deux couvertures par vidéo aussi : `comptes/miniatures/tiktok-shorts/<n°>.jpg` (TikTok et YouTube Shorts) et `comptes/miniatures/reels/<n°>.jpg` (Instagram, tient dans la grille 3:4 et dans l'ancienne grille carrée).
 
 ## Réglages (identiques au jour 1)
 - **TikTok** : Tout le monde · commentaires et réutilisation activés · « Contenu généré par IA » activé · vérification des droits du son activée · importations de haute qualité activées · filigrane et « Contrôles du public » désactivés · aucune localisation.
@@ -11,7 +11,7 @@ Deux vidéos : **006 à 12 h**, **014 à 19 h**. Deux fichiers par vidéo : `…
 ### Jour 2 — 12 h · 006 — L'essai gratuit
 
 **Fichiers :** TikTok et Shorts : `videos/006-l-essai-gratuit/livraison/006-l-essai-gratuit-v5-tiktok-shorts.mp4` · Reels : `videos/006-l-essai-gratuit/livraison/006-l-essai-gratuit-v5-reels.mp4`
-**Couverture (les trois réseaux) :** `comptes/miniatures/instagram/006-reel.jpg`
+**Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/006.jpg` · Reels : `comptes/miniatures/reels/006.jpg`
 
 **TikTok**
 ```
@@ -48,7 +48,7 @@ Sources : document de travail « Sophisticated Consumers with Inertia » ; Ameri
 ### Jour 2 — 19 h · 014 — Le paquet qui rétrécit
 
 **Fichiers :** TikTok et Shorts : `videos/014-le-paquet-qui-retrecit/livraison/014-le-paquet-qui-retrecit-v4-tiktok-shorts.mp4` · Reels : `videos/014-le-paquet-qui-retrecit/livraison/014-le-paquet-qui-retrecit-v4-reels.mp4`
-**Couverture (les trois réseaux) :** `comptes/miniatures/instagram/014-reel.jpg`
+**Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/014.jpg` · Reels : `comptes/miniatures/reels/014.jpg`
 
 **TikTok**
 ```
