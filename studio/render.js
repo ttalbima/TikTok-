@@ -10,7 +10,11 @@ const path = require('path');
 
 const dir = path.resolve(process.argv[2]);
 const cmd = process.argv[3] || 'meta';
-const build = path.join(dir, 'build');
+// Cadrage par réseau (facultatif) : CADRE="nom:échelle:dx:dy:ySousTitres", ex. CADRE="tiktok-shorts:0.85:-45:-40:1330".
+// Le contenu des plans et les sous-titres sont réduits et décalés pour rester hors des boutons de l'appli ;
+// les fonds restent plein écran. Sortie dans build-<nom>/ : le rendu d'origine (build/) n'est pas touché.
+const CADRE = process.env.CADRE ? (a => ({ nom: a[0], s: +a[1], dx: +a[2], dy: +a[3], ys: +a[4] }))(process.env.CADRE.split(':')) : null;
+const build = path.join(dir, CADRE ? 'build-' + CADRE.nom : 'build');
 fs.mkdirSync(path.join(build, 'scenes'), { recursive: true });
 const FPS = 30;
 
@@ -22,6 +26,16 @@ async function open() {
   await page.addScriptTag({ path: path.join(dir, 'plans.js') });
   const data = JSON.parse(fs.readFileSync(path.join(dir, 'mots.json'), 'utf8'));
   const meta = await page.evaluate(async d => { V.grain(); const m = V.setup(d); await document.fonts.ready; renderAt(0); return m; }, data);
+  if (CADRE) await page.evaluate(c => {
+    document.querySelectorAll('.shot > .cam').forEach(cam => {
+      const w = document.createElement('div');
+      w.style.cssText = `position:absolute;inset:0;transform-origin:50% 42%;transform:translate(${c.dx}px,${c.dy}px) scale(${c.s})`;
+      cam.parentNode.insertBefore(w, cam); w.appendChild(cam);
+    });
+    const sub = document.getElementById('subs');
+    sub.style.transformOrigin = '540px 1425px';
+    sub.style.transform = `translate(${c.dx}px,${c.ys - 1425}px) scale(${c.s})`;
+  }, CADRE);
   await page.evaluate(() => Promise.all([document.fonts.load('200px Anton'), document.fonts.load('800 60px InterX'), document.fonts.load('900 60px InterX')]));
   fs.writeFileSync(path.join(build, 'meta.json'), JSON.stringify(meta, null, 1));
   return { browser, page, meta };
