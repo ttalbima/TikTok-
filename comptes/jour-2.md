@@ -19,7 +19,7 @@ Essai gratuit, abonnement, résiliation : pourquoi tu oublies toujours de résil
 #abonnement #essaigratuit #résiliation #consommation #argent
 ```
 - Texte de couverture : `TU OUBLIES DE RÉSILIER ?`
-- Commentaire à épingler : `Quel abonnement tu paies encore sans l'utiliser ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Quel abonnement tu paies encore sans l'utiliser ?`
 
 **Instagram**
 ```
@@ -56,7 +56,7 @@ Réduflation (shrinkflation) : le paquet rétrécit, le prix ne bouge pas. Le vr
 #réduflation #shrinkflation #supermarché #courses #consommation
 ```
 - Texte de couverture : `REGARDE BIEN CE PAQUET`
-- Commentaire à épingler : `Quel type de produit a rétréci chez toi sans que le prix bouge ? (sans citer de marque)`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Quel type de produit a rétréci chez toi sans que le prix bouge ? (sans citer de marque)`
 
 **Instagram**
 ```

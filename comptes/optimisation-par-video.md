@@ -101,7 +101,7 @@ Achat impulsif à la caisse du supermarché : pourquoi tu craques sur les chewin
 #supermarché #courses #achatimpulsif #consommation #argent
 ```
 - Texte de couverture : `TU CRAQUES À LA CAISSE ?`
-- Commentaire à épingler : `C'est quoi, ton dernier achat pas prévu à la caisse ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `C'est quoi, ton dernier achat pas prévu à la caisse ?`
 
 **Instagram**
 ```
@@ -138,7 +138,7 @@ Prix barré, soldes, promo : pourquoi 120 € barrés te font voir une affaire �
 #prixbarré #soldes #promo #consommation #argent
 ```
 - Texte de couverture : `REGARDE CE PRIX BARRÉ`
-- Commentaire à épingler : `Ton dernier achat en promo : tu l'aurais pris sans le prix barré ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Ton dernier achat en promo : tu l'aurais pris sans le prix barré ?`
 
 **Instagram**
 ```
@@ -175,7 +175,7 @@ Essai gratuit, abonnement, résiliation : pourquoi tu oublies toujours de résil
 #abonnement #essaigratuit #résiliation #consommation #argent
 ```
 - Texte de couverture : `TU OUBLIES DE RÉSILIER ?`
-- Commentaire à épingler : `Quel abonnement tu paies encore sans l'utiliser ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Quel abonnement tu paies encore sans l'utiliser ?`
 
 **Instagram**
 ```
@@ -212,7 +212,7 @@ Réduflation (shrinkflation) : le paquet rétrécit, le prix ne bouge pas. Le vr
 #réduflation #shrinkflation #supermarché #courses #consommation
 ```
 - Texte de couverture : `REGARDE BIEN CE PAQUET`
-- Commentaire à épingler : `Quel type de produit a rétréci chez toi sans que le prix bouge ? (sans citer de marque)`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Quel type de produit a rétréci chez toi sans que le prix bouge ? (sans citer de marque)`
 
 **Instagram**
 ```
@@ -249,7 +249,7 @@ Menu au restaurant : pourquoi tu prends presque toujours celui du milieu. Ça s'
 #restaurant #menu #psychologie #consommation #argent
 ```
 - Texte de couverture : `TU CROIS CHOISIR TON MENU`
-- Commentaire à épingler : `14, 19 ou 29 € : tu prends lequel ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `14, 19 ou 29 € : tu prends lequel ?`
 
 **Instagram**
 ```
@@ -286,7 +286,7 @@ Sources : Journal of Consumer Research, 1989 ; Journal of Marketing Research, 19
 #achatenligne #ecommerce #rareté #consommation #argent
 ```
 - Texte de couverture : `PLUS QUE 2 EN STOCK ?`
-- Commentaire à épingler : `Tu as déjà acheté plus vite à cause d'un « plus que 2 en stock » ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Tu as déjà acheté plus vite à cause d'un « plus que 2 en stock » ?`
 
 **Instagram**
 ```
@@ -323,7 +323,7 @@ Prix en 9,99 € : pourquoi il te paraît moins cher. Ton cerveau le range dans 
 #prix #psychologie #courses #consommation #argent
 ```
 - Texte de couverture : `9,99 € : MOINS CHER ?`
-- Commentaire à épingler : `3,99 € ou 4 € : honnêtement, tu sens une différence ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `3,99 € ou 4 € : honnêtement, tu sens une différence ?`
 
 **Instagram**
 ```
@@ -360,7 +360,7 @@ Carte bancaire ou espèces : pourquoi tu acceptes de payer plus par carte. Tu po
 #cartebancaire #paiement #espèces #consommation #argent
 ```
 - Texte de couverture : `PAR CARTE, TU PAIES PLUS`
-- Commentaire à épingler : `Tu paies plutôt par carte ou en espèces ? Dis-moi pourquoi.`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Tu paies plutôt par carte ou en espèces ? Dis-moi pourquoi.`
 
 **Instagram**
 ```
@@ -397,7 +397,7 @@ Abonnement à 4,99 € par mois ou 60 € par an : c'est le même prix, à 12 ce
 #abonnement #prix #psychologie #consommation #argent
 ```
 - Texte de couverture : `4,99 € PAR MOIS OU 60 € PAR AN ?`
-- Commentaire à épingler : `Tu as combien d'abonnements payés « par mois » ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Tu as combien d'abonnements payés « par mois » ?`
 
 **Instagram**
 ```
@@ -434,7 +434,7 @@ Livraison gratuite dès un certain montant : pourquoi « plus que 4 € » te fa
 #livraisongratuite #achatenligne #panier #consommation #argent
 ```
 - Texte de couverture : `PLUS QUE 4 € : LE PIÈGE`
-- Commentaire à épingler : `C'est quoi, le dernier article que tu as ajouté juste pour la livraison gratuite ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `C'est quoi, le dernier article que tu as ajouté juste pour la livraison gratuite ?`
 
 **Instagram**
 ```
@@ -471,7 +471,7 @@ Carte de restaurant sans le signe euro : pourquoi tu dépenses plus quand le pri
 #restaurant #menu #prix #consommation #argent
 ```
 - Texte de couverture : `SANS LE SIGNE €, TU DÉPENSES +`
-- Commentaire à épingler : `Sur la dernière carte de resto que tu as lue : signe euro, ou juste un nombre ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Sur la dernière carte de resto que tu as lue : signe euro, ou juste un nombre ?`
 
 **Instagram**
 ```
@@ -509,7 +509,7 @@ Chariot de supermarché : pourquoi un grand chariot te fait acheter plus pendant
 #supermarché #courses #chariot #consommation #argent
 ```
 - Texte de couverture : `GRAND CHARIOT, TU ACHÈTES PLUS`
-- Commentaire à épingler : `Pour « trois courses », tu prends un chariot ou un panier ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Pour « trois courses », tu prends un chariot ou un panier ?`
 
 **Instagram**
 ```
@@ -546,7 +546,7 @@ Pop-corn au cinéma : petit, moyen ou grand ? Pourquoi la taille moyenne est là
 #cinéma #popcorn #prix #consommation #argent
 ```
 - Texte de couverture : `3 TAILLES, UN SEUL PIÈGE`
-- Commentaire à épingler : `Petit à 4 €, moyen à 7,50 €, grand à 8 € : tu prends lequel ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Petit à 4 €, moyen à 7,50 €, grand à 8 € : tu prends lequel ?`
 
 **Instagram**
 ```
@@ -583,7 +583,7 @@ Carte de fidélité avec deux tampons déjà offerts : pourquoi tu reviens plus 
 #cartedefidélité #fidélité #café #consommation #argent
 ```
 - Texte de couverture : `2 TAMPONS OFFERTS ?`
-- Commentaire à épingler : `Carte A (8 cases vides) ou carte B (10 cases, 2 déjà tamponnées) : laquelle tu finis ?`
+- Commentaire (facultatif sur TikTok : la légende s'affiche déjà en tête des commentaires et pose la question) : `Carte A (8 cases vides) ou carte B (10 cases, 2 déjà tamponnées) : laquelle tu finis ?`
 
 **Instagram**
 ```
