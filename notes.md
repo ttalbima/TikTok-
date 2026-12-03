@@ -149,3 +149,5 @@
 - Réglages : TikTok et Shorts `tiktok-shorts:0.85:-45:-40:1330` ; Reels `reels:0.92:-20:0:1400`.
 - Zones de boutons retenues (guides tiers qui ne s'accordent pas, aucune valeur officielle relue) : TikTok et Shorts : haut 150 px, bas à partir de y = 1480, colonne droite x > 900 entre y = 800 et 1560 ; Reels : haut 220 px, bas à partir de y = 1480, colonne droite x > 975 entre y = 1000 et 1560.
 - Fait pour 006 et 014 (jour 2). Planches de contrôle avec les zones en rouge : `comptes/controle-cadrage/`. À faire pour les autres vidéos seulement quand le propriétaire les demande.
+
+- 03/12/2026 : les 12 vidéos des jours 2 à 7 (toutes sauf 010 et 004, déjà publiées) existent en deux cadrages (`-tiktok-shorts.mp4`, `-reels.mp4`), avec planches dans `comptes/controle-cadrage/` et miniatures dans `comptes/miniatures/tiktok-shorts/` et `reels/`. Son repris tel quel des versions livrées.
