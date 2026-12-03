@@ -142,3 +142,10 @@
 - Deux agents en même temps ont atteint la limite d'utilisation du compte Claude (013 et 014 coupés, repris ensuite avec SendMessage sans perte). Préférer un seul agent de fabrication à la fois.
 - Défauts connus, non corrigés (en attente de l'avis du propriétaire) : rythme moyen de 1,44 à 1,7 s par plan au lieu de 1,3 (voix rapide + minimum de 1 s par plan) ; quelques titres en avance de 0,3 à 0,5 s sur le mot ; croix ou loupe qui masque un mot (010 plan 40, 013 plans 34 et 42, 014 plan 46) ; aliments en vert citron dans 009, 011, 013 ; écarts possibles entre voix et script à vérifier à l'écoute (010 « Compte tes pas », 014 « n'a pas bougé », 015 « vingt » vers 51,8 s, 011 « Baisser »).
 - `controle_structure.py` ne sait pas lire les scripts à balises d'émotion sans `blocs.json` : à adapter avant la prochaine série. Les sous-titres du sommaire `comptes/optimisation-par-video.md` reprennent encore les anciennes accroches pour plusieurs vidéos : à refaire par `croissance` une fois les vidéos validées.
+
+## Deux cadrages par réseau (demande du propriétaire, 03/12/2026)
+- Le propriétaire veut deux fichiers par vidéo : un pour TikTok et YouTube Shorts, un pour Instagram Reels, sans rien de caché par les boutons des applis.
+- Fait sans toucher aux plans : `CADRE="nom:échelle:dx:dy:ySousTitres" node studio/render.js <dossier> all` réduit et décale le contenu et les sous-titres, fonds plein écran, sortie dans `build-<nom>/`. Le son est repris tel quel du mp4 déjà livré (`ffmpeg -map 0:v -map 1:a -c copy`).
+- Réglages : TikTok et Shorts `tiktok-shorts:0.85:-45:-40:1330` ; Reels `reels:0.92:-20:0:1400`.
+- Zones de boutons retenues (guides tiers qui ne s'accordent pas, aucune valeur officielle relue) : TikTok et Shorts : haut 150 px, bas à partir de y = 1480, colonne droite x > 900 entre y = 800 et 1560 ; Reels : haut 220 px, bas à partir de y = 1480, colonne droite x > 975 entre y = 1000 et 1560.
+- Fait pour 006 et 014 (jour 2). Planches de contrôle avec les zones en rouge : `comptes/controle-cadrage/`. À faire pour les autres vidéos seulement quand le propriétaire les demande.
