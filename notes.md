@@ -155,3 +155,5 @@
 - 04/12/2026 : essai « personnages qui jouent la scène » (`studio/acteurs.js`, `O.acteur`) sur les 28 premières secondes de la 009 : `videos/009-carte-ou-especes/essai-acte/`. En attente de l avis du propriétaire ; la bulle commentateur (`studio/perso.js`) n a pas été retenue.
 
 - 04/12/2026 : le propriétaire a validé le style « scènes jouées par des personnages » (`studio/acteurs.js`, `O.acteur`) et veut qu on voie bien les actions (écriture : feuille en gros plan + stylo + table). 009 v8 et 001 v11 refaites ainsi, voix inchangée, son recalculé par `audio.py`. Plans précédents gardés : `plans-v7.js` (009), `plans-v10.js` (001). Fonds des plans avec personnages : lilas, blanc froid, turquoise seulement. Manques du moteur relevés : accessoires de tête, objets tenus (étiquette, catalogue, loupe, pièce), pose assise.
+
+- 05/12/2026 : essai 3D demandé par le propriétaire (three.js 0.147, rendu logiciel dans Chromium, environ 0,85 s par image) : `studio/3d/` (scene.js, surcouche.js, rendu.js), sortie `videos/009-carte-ou-especes/essai-3d/009-essai-3d.mp4` (9 s, accroche de la 009). Personnage façon figurine, pas photoréaliste. En attente de son avis.
