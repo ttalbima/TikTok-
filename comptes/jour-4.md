@@ -10,7 +10,7 @@ Deux vidéos : **001 à 12 h**, **009 à 19 h**. Deux fichiers par vidéo : `…
 
 ### Jour 4 — 12 h · 001 — Le 9,99 €
 
-**Fichiers :** TikTok et Shorts : `videos/001-pourquoi-tu-9-99/livraison/001-pourquoi-tu-9-99-v10-tiktok-shorts.mp4` · Reels : `videos/001-pourquoi-tu-9-99/livraison/001-pourquoi-tu-9-99-v10-reels.mp4`
+**Fichiers :** TikTok et Shorts : `videos/001-pourquoi-tu-9-99/livraison/001-pourquoi-tu-9-99-v11-tiktok-shorts.mp4` · Reels : `videos/001-pourquoi-tu-9-99/livraison/001-pourquoi-tu-9-99-v11-reels.mp4`
 **Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/001.jpg` · Reels : `comptes/miniatures/reels/001.jpg`
 
 **TikTok**
@@ -47,7 +47,7 @@ Sources : Journal of Consumer Research, 2005 ; Quantitative Marketing and Econom
 
 ### Jour 4 — 19 h · 009 — Carte ou espèces
 
-**Fichiers :** TikTok et Shorts : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v7-tiktok-shorts.mp4` · Reels : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v7-reels.mp4`
+**Fichiers :** TikTok et Shorts : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v8-tiktok-shorts.mp4` · Reels : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v8-reels.mp4`
 **Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/009.jpg` · Reels : `comptes/miniatures/reels/009.jpg`
 
 **TikTok**

@@ -153,3 +153,5 @@
 - 03/12/2026 : les 12 vidéos des jours 2 à 7 (toutes sauf 010 et 004, déjà publiées) existent en deux cadrages (`-tiktok-shorts.mp4`, `-reels.mp4`), avec planches dans `comptes/controle-cadrage/` et miniatures dans `comptes/miniatures/tiktok-shorts/` et `reels/`. Son repris tel quel des versions livrées.
 
 - 04/12/2026 : essai « personnages qui jouent la scène » (`studio/acteurs.js`, `O.acteur`) sur les 28 premières secondes de la 009 : `videos/009-carte-ou-especes/essai-acte/`. En attente de l avis du propriétaire ; la bulle commentateur (`studio/perso.js`) n a pas été retenue.
+
+- 04/12/2026 : le propriétaire a validé le style « scènes jouées par des personnages » (`studio/acteurs.js`, `O.acteur`) et veut qu on voie bien les actions (écriture : feuille en gros plan + stylo + table). 009 v8 et 001 v11 refaites ainsi, voix inchangée, son recalculé par `audio.py`. Plans précédents gardés : `plans-v7.js` (009), `plans-v10.js` (001). Fonds des plans avec personnages : lilas, blanc froid, turquoise seulement. Manques du moteur relevés : accessoires de tête, objets tenus (étiquette, catalogue, loupe, pièce), pose assise.
