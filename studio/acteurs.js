@@ -22,7 +22,7 @@
     joie: { aG: 150, aD: 150, fG: 18, fD: 18, bc: 1, bo: .9, sl: 8, eo: 1.1, sh: 8 },
     surpris: { aG: 36, aD: 36, fG: 80, fD: 80, eo: 1.5, sl: 13, bc: 0, bo: 1, pen: -6, sh: 13, tete: -4, hy: -4 },
     hausse: { aG: 26, aD: 26, fG: 88, fD: 88, sl: 9, sa: 4, bc: -.25, tete: 10, sh: 22 },
-    douleur: { aD: 26, fD: -152, aG: 18, fG: -24, eo: .2, sa: 10, sl: -3, bc: -.9, bo: .4, pen: -9, tete: -9, hy: 18, sh: 10, tr: 1 },
+    douleur: { aD: 26, fD: -152, aG: 18, fG: -24, eo: .2, sa: 10, sl: -3, bc: -.9, bo: .4, pen: -9, tete: -9, hy: 8, sh: 10, tr: 1 },
     pense: { aD: 20, fD: -168, aG: 30, fG: -104, tete: 9, sl: 6, sa: 2, bc: -.05, gx: -5, gy: -6, pen: -2 },
     croise: { aD: 28, fD: -116, aG: 28, fG: -116, bc: .1, sl: -2, tete: -4 },
     ecrit: { aD: 34, fD: -112, aG: 30, fG: -80, tete: -7, gy: 7, bc: .15, eo: .8, pen: 5 },
@@ -33,7 +33,7 @@
     regardeG: { gx: -8, tete: -6, sl: 4, bc: .3, pen: -3 },
     penche: { pen: 13, tete: 5, gx: 8, sl: 6, aG: 16, aD: 16, bc: .2, bo: .25 },
     pencheG: { pen: -13, tete: -5, gx: -8, sl: 6, aG: 16, aD: 16, bc: .2, bo: .25 },
-    decu: { aG: 4, aD: 4, fG: 2, fD: 2, sa: 9, sl: -3, bc: -.75, tete: -12, gy: 6, hy: 12, sh: -8, pen: 3 },
+    decu: { aG: 4, aD: 4, fG: 2, fD: 2, sa: 9, sl: -3, bc: -.75, tete: -12, gy: 6, hy: 5, sh: -8, pen: 3 },
     fier: { aG: 34, fG: -128, aD: 34, fD: -128, bc: .9, sl: 3, tete: -6, pen: -4, eo: .9 },
   };
   // ressort (fréquence en Hz, amortissement) et retard par famille : le visage part en premier, l'avant-bras en dernier
