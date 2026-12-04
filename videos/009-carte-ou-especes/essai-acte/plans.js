@@ -78,97 +78,99 @@
   const ET3 = { peau: '#C68B6A', haut: '#7A5CFF', bas: '#1B1260', cheveux: '#1B1260', coiffure: 'court' };
   const sol = (y, bg) => E(540, y, O.rect(1300, 14, bg === 'green' ? 'rgba(255,255,255,.28)' : 'rgba(42,30,140,.16)', 7), { a: 'none', cut: false });
 
-  /* 1 — « Par carte, tu acceptes de payer plus. » : il arrive à la caisse, tend sa carte, le prix grimpe */
+  /* 1 — « Par carte, tu acceptes de payer plus. » : il arrive à la caisse, pose sa carte, le prix grimpe, il sursaute */
   S(0, 1, 'yellow', [
     sol(1150, 'yellow'),
     E(850, 985, O.rect(300, 330, P.navy, 28), { a: 'none' }),
-    E(850, 700, O.terminal({ w: 170 }), { a: 'none', m: [{ w: 2, dy: -14, dur: .12 }, { w: 2, d: .12, dy: 0, dur: .2, sfx: 'pop' }] }),
-    A(400, 790, { ...HERO, h: 780, tient: 'carte', x: -330, k: [{ d: 0, x: 40, dur: .5 }, { d: .55, p: 'tend' }, { w: 5, p: 'surpris' }] }),
-    E(820, 400, Tx(cnt({ from: 10, to: 19, w: 4, dur: .55, suf: ' €', sfx: 'tick' }), 170, P.coral), { a: 'pop', w: 2 }),
-    E(540, 1270, Tx('TU PAIES PLUS', 140, P.navy), { a: 'up', w: 3, sfx: 'stamp' }),
+    E(850, 700, O.terminal({ w: 170 }), { a: 'none', m: [{ d: .98, dx: 10, r: 3, dur: .1 }, { d: 1.08, dx: 0, r: 0, dur: .25, sfx: 'pop' }] }),
+    A(400, 790, { ...HERO, h: 780, tient: 'carte', x: -300, dir: 1, k: [
+      { d: 0, x: 90, dur: .72, dir: .6 }, { d: .74, main: [222, -400], act: 'tap', o: { pen: 7, gx: 7, bc: .7 } },
+      { w: 3, d: .1, p: 'penche', o: { gy: -7, sl: 9, aD: 40, fD: 40 } }, { w: 5, p: 'surpris', act: 'sursaut', dir: 0 }] }),
+    E(820, 400, Tx(cnt({ from: 10, to: 19, w: 4, dur: .55, suf: ' €', sfx: 'tick' }), 170, P.coral), { a: 'pop', w: 3 }),
+    E(540, 1270, Tx('TU PAIES PLUS', 140, P.navy), { a: 'up', w: 4, sfx: 'stamp' }),
   ]);
-  /* 2 — « Parfois le double. » : gros plan, il encaisse le coup */
+  /* 2 — « Parfois le double. » : gros plan, il encaisse le coup et secoue la tête */
   S(7, 1, 'green', [
-    A(360, 1010, { ...HERO, h: 1150, tient: 'carte', k: [{ d: 0, p: 'surpris' }, { w: 9, d: .25, p: 'decu' }] }),
+    A(360, 1010, { ...HERO, h: 1150, tient: 'carte', k: [{ d: 0, p: 'surpris' }, { w: 8, d: .25, p: 'regarde', o: { gy: -7, sl: 10, bo: .5, bc: -.2 } }, { w: 9, d: .3, p: 'decu', act: 'non' }] }),
     E(800, 520, Tx('×2', 380, 'var(--a1)'), { a: 'stamp', w: 8, sfx: 'stamp', rot: 6 }),
     E(800, 300, Tx('PARFOIS', 110), { a: 'down', d: .1, dist: 200 }),
   ]);
-  /* 3 — « Et ça n'a rien à voir avec ton compte. » : il hausse les épaules, puis cherche */
+  /* 3 — « Et ça n'a rien à voir avec ton compte. » : il hausse les épaules, fait non, puis cherche */
   S(10, 2, 'cream', [
     sol(1150, 'cream'),
-    A(330, 790, { ...HERO, h: 780, tient: 'carte', k: [{ d: 0, p: 'hausse' }, { w: 16, p: 'pense' }] }),
+    A(330, 790, { ...HERO, h: 780, tient: 'carte', k: [{ d: 0, p: 'hausse' }, { w: 13, p: 'croise', act: 'non' }, { w: 16, d: .1, p: 'pense' }] }),
     E(790, 560, O.box('COMPTE', { w: 420, fs: 54 }), { a: 'right', sfx: 'pop', w: 12 }),
     E(790, 560, O.cross({ w: 440, sw: 30, draw: { w: 15, sfx: 'buzz' } }), { a: 'none', w: 15 }),
     E(540, 1270, Tx('RIEN À VOIR', 140, 'var(--a1)'), { a: 'up', w: 13 }),
   ]);
-  /* 4 — « C'est une histoire de douleur. » : l'éclair tombe, il grimace */
+  /* 4 — « C'est une histoire de douleur. » : il avance la carte, l'éclair tombe, il se plie */
   S(19, 2, 'yellow', [
     sol(1150, 'yellow'),
-    A(540, 800, { ...HERO, h: 800, tient: 'carte', k: [{ d: 0, p: 'tend' }, { w: 22, d: .1, p: 'douleur' }] }),
-    E(820, 420, O.bolt({ w: 210, fill: P.coral }), { a: 'drop', w: 22, sfx: 'thud', rot: 14, loop: 'shake', amp: 6, ld: .3, ldur: .5 }),
+    A(540, 800, { ...HERO, h: 800, tient: 'carte', x: -120, dir: .6, k: [{ d: 0, x: 0, dur: .45, p: 'tend' }, { w: 22, d: .12, p: 'douleur', act: 'sursaut', dir: 0 }] }),
+    E(800, 440, O.bolt({ w: 210, fill: P.coral }), { a: 'drop', w: 22, sfx: 'thud', rot: 14, loop: 'shake', amp: 6, ld: .3, ldur: .5 }),
     E(540, 1270, Tx('DOULEUR', 170, P.coral), { a: 'stamp', w: 23, sfx: 'stamp' }),
   ]);
-  /* 5 — « Regarde d'où ça vient. » : il te montre la suite */
+  /* 5 — « Regarde d'où ça vient. » : il se tourne vers toi et montre la suite */
   S(24, 2, 'cream', [
     sol(1200, 'cream'),
-    A(380, 850, { ...HERO, h: 760, k: [{ d: 0, p: 'montre' }] }),
+    A(380, 850, { ...HERO, h: 760, k: [{ d: 0, p: 'penche', o: { gx: 0, pen: 8 } }, { w: 25, p: 'montre', act: 'hoche' }] }),
     E(600, 360, Tx("D'OÙ ÇA VIENT ?", 130, 'var(--a1)'), { a: 'up', d: .12, sfx: 'pop' }),
   ]);
 
-  /* 6 — « En 2001, » : les deux chercheurs entrent */
+  /* 6 — « En 2001, » : les deux chercheurs entrent, l'une salue */
   S(28, 3, 'green', [
     sol(1230, 'green'),
     E(540, 470, Tx(cnt({ from: 1985, to: 2001, d: .1, dur: .5, sfx: 'tick' }), 400), { a: 'pop' }),
-    A(330, 920, { ...CH1, h: 640, x: -420, k: [{ d: 0, x: 0, dur: .6 }, { d: .65, p: 'leveG' }] }),
-    A(750, 920, { ...CH2, h: 640, x: 420, k: [{ d: .1, x: 0, dur: .6 }] }),
+    A(330, 920, { ...CH1, h: 640, x: -420, k: [{ d: 0, x: 0, dur: .62 }, { d: .64, p: 'leveG', dir: 0 }] }),
+    A(750, 920, { ...CH2, h: 640, x: 420, k: [{ d: .08, x: 0, dur: .62 }, { d: .72, p: 'fier', dir: 0 }] }),
   ]);
-  /* 7 — « deux chercheurs organisent une enchère dans une école de commerce. » : le marteau se lève */
+  /* 7 — « deux chercheurs organisent une enchère dans une école de commerce. » : le marteau se lève et frappe */
   S(30, 3, 'yellow', [
     sol(1230, 'yellow'),
-    A(310, 920, { ...CH1, h: 640, tient: '-:feuille', k: [{ d: 0, p: 'montreG' }, { w: 37, p: 'regarde' }] }),
-    A(770, 920, { ...CH2, h: 640, tient: 'marteau', k: [{ d: 0, p: 'debout' }, { w: 33, p: 'leve' }, { w: 36, p: 'montre' }] }),
+    A(310, 920, { ...CH1, h: 640, tient: '-:feuille', k: [{ d: 0, p: 'montreG' }, { w: 33, p: 'regarde', act: 'hoche' }, { w: 36, p: 'montreG', o: { gx: 0, tete: 0 } }] }),
+    A(770, 920, { ...CH2, h: 640, tient: 'marteau', k: [{ d: 0, p: 'debout' }, { w: 32, d: .15, p: 'leve' }, { w: 34, d: -.1, main: [150, -300], act: 'tap', o: { pen: 8, hy: 12, bc: .8, bo: .4 } }, { w: 36, p: 'fier' }] }),
     E(540, 400, O.stamp('ENCHÈRE', { w: 760, fs: 160, h: 260, col: P.coral }), { a: 'stamp', w: 34, rot: -4, sfx: 'stamp' }),
     E(540, 1285, Tx('ÉCOLE DE COMMERCE', 104, P.navy), { a: 'up', w: 37, dist: 200 }),
   ]);
-  /* 8 — « À gagner : deux places pour un match de basket. » : elle brandit les places, un étudiant bondit */
+  /* 8 — « À gagner : deux places pour un match de basket. » : elle brandit les places, un étudiant saute de joie */
   S(40, 3, 'green', [
     sol(1230, 'green'),
-    A(330, 920, { ...CH1, h: 640, tient: 'ticket', k: [{ d: 0, p: 'debout' }, { w: 42, p: 'leve' }] }),
-    A(780, 950, { ...ET1, h: 600, k: [{ d: 0, p: 'regardeG' }, { w: 43, p: 'surpris' }, { w: 46, p: 'joie' }] }),
-    E(800, 520, O.ball({ w: 200 }), { a: 'drop', w: 46, sfx: 'thud', loop: 'float', amp: 22, per: .7 }),
+    A(330, 920, { ...CH1, h: 640, tient: 'ticket', x: -160, k: [{ d: 0, x: 0, dur: .5 }, { w: 42, p: 'leve', dir: 0 }, { w: 46, p: 'leve', o: { tete: 6, gx: 7 } }] }),
+    A(780, 950, { ...ET1, h: 600, k: [{ d: 0, p: 'regardeG' }, { w: 42, d: .15, p: 'pencheG', o: { eo: 1.3, bo: .6 } }, { w: 46, p: 'joie', act: 'saut', n: 3 }] }),
+    E(800, 500, O.ball({ w: 190 }), { a: 'drop', w: 46, sfx: 'thud', loop: 'float', amp: 22, per: .64 }),
     E(540, 330, Tx('2 PLACES À GAGNER', 104, 'var(--a1)'), { a: 'down', w: 41, dist: 200 }),
     E(540, 1285, Tx('MATCH DE BASKET', 110), { a: 'up', w: 46, dist: 200 }),
   ]);
-  /* 9 — « Les étudiants écrivent leur offre en secret. » : trois étudiants écrivent, puis cachent leur feuille */
+  /* 9 — « Les étudiants écrivent leur offre en secret. » : ils écrivent, se jettent un œil, cachent leur feuille */
   S(49, 3, 'cream', [
     sol(1210, 'cream'),
-    A(230, 930, { ...ET1, h: 600, tient: 'stylo:feuille', k: [{ d: 0, p: 'ecrit' }, { w: 54, d: .1, p: 'cache' }] }),
-    A(540, 930, { ...ET2, h: 600, tient: 'stylo:feuille', k: [{ d: .12, p: 'ecrit' }, { w: 54, p: 'cache' }] }),
+    A(230, 930, { ...ET1, h: 600, tient: 'stylo:feuille', k: [{ d: 0, p: 'ecrit' }, { w: 52, p: 'regarde', o: { aD: 34, fD: -112, aG: 30, fG: -80 } }, { w: 54, d: .1, p: 'cache', o: { gx: 7, tete: -7, pen: -7 } }] }),
+    A(540, 930, { ...ET2, h: 600, tient: 'stylo:feuille', k: [{ d: .12, p: 'ecrit' }, { w: 53, p: 'cache', act: 'sursaut' }, { w: 55, p: 'ecrit' }] }),
     A(850, 930, { ...ET3, h: 600, tient: 'stylo:feuille', k: [{ d: .24, p: 'ecrit' }, { w: 54, d: .2, p: 'cache' }] }),
     E(540, 380, Tx('LEUR OFFRE', 130, P.navy), { a: 'down', w: 51, dist: 200 }),
     E(540, 1285, Tx('EN SECRET', 150, 'var(--a1)'), { a: 'stamp', w: 54, sfx: 'stamp' }),
   ]);
-  /* 10 — « Une moitié devra payer en espèces. » */
+  /* 10 — « Une moitié devra payer en espèces. » : deux étudiants arrivent, billets à la main */
   S(56, 3, 'yellow', [
     sol(1210, 'yellow'),
-    A(340, 930, { ...ET1, h: 640, tient: 'billet', x: -380, k: [{ d: 0, x: 0, dur: .55 }, { w: 59, p: 'leve' }] }),
-    A(740, 930, { ...ET2, h: 640, tient: 'billet', x: -380, k: [{ d: .12, x: 0, dur: .6 }, { w: 60, p: 'tend' }] }),
+    A(340, 930, { ...ET1, h: 640, tient: 'billet', x: -420, k: [{ d: 0, x: 0, dur: .7 }, { w: 59, p: 'leve', dir: 0 }] }),
+    A(740, 930, { ...ET2, h: 640, tient: 'billet', x: -520, k: [{ d: .1, x: 0, dur: .8 }, { w: 60, p: 'tend', dir: 0 }, { w: 61, d: .2, p: 'fier', tient: null }] }),
     E(540, 380, Tx('UNE MOITIÉ', 120, P.navy), { a: 'down', dist: 200 }),
     E(540, 1285, Tx('EN ESPÈCES', 150, P.coral), { a: 'up', w: 60, sfx: 'stamp' }),
   ]);
-  /* 11 — « L'autre moitié, par carte. » */
+  /* 11 — « L'autre moitié, par carte. » : les deux autres arrivent en face, carte levée */
   S(62, 3, 'green', [
     sol(1210, 'green'),
-    A(340, 930, { ...ET3, h: 640, tient: 'carte', ctient: '#C8F560', x: 380, k: [{ d: 0, x: 0, dur: .6 }, { w: 64, d: .1, p: 'tendG' }] }),
-    A(740, 930, { ...HERO, h: 640, tient: 'carte', x: 380, k: [{ d: .1, x: 0, dur: .55 }, { w: 64, p: 'leve' }] }),
+    A(340, 930, { ...ET3, h: 640, tient: '-:carte', ctient: '#C8F560', x: 520, k: [{ d: 0, x: 0, dur: .8 }, { w: 64, d: .1, p: 'leveG', dir: 0 }] }),
+    A(740, 930, { ...HERO, h: 640, tient: 'carte', x: 420, k: [{ d: .1, x: 0, dur: .68 }, { w: 64, p: 'leve', act: 'saut', dir: 0 }] }),
     E(540, 380, Tx("L'AUTRE MOITIÉ", 120), { a: 'down', dist: 200 }),
     E(540, 1285, Tx('PAR CARTE', 150, 'var(--a1)'), { a: 'up', w: 64, sfx: 'stamp' }),
   ]);
-  /* 12 — « Même match. Mêmes places. » : face à face, les places au milieu */
+  /* 12 — « Même match. Mêmes places. » : face à face, ils se jaugent, les places au milieu */
   S(66, 3, 'cream', [
     sol(1210, 'cream'),
-    A(250, 930, { ...ET1, h: 640, tient: 'billet', k: [{ d: 0, p: 'regarde' }, { w: 68, p: 'montre' }] }),
-    A(830, 930, { ...HERO, h: 640, tient: '-:carte', k: [{ d: 0, p: 'regardeG' }, { w: 68, p: 'montreG' }] }),
+    A(250, 930, { ...ET1, h: 640, tient: 'billet', dir: .6, k: [{ d: 0, p: 'croise', o: { gx: 8 } }, { w: 68, p: 'montre', o: { gy: -6 } }] }),
+    A(830, 930, { ...HERO, h: 640, tient: '-:carte', dir: -.6, k: [{ d: .08, p: 'croise', o: { gx: -8 } }, { w: 68, d: .1, p: 'montreG', o: { gy: -6 } }] }),
     E(540, 560, O.ticket({ w: 300, fill: P.yellow }), { a: 'pop', rot: -6, sfx: 'pop', loop: 'float', amp: 10, per: 1.4 }),
     E(540, 330, Tx('MÊME MATCH', 140, P.navy), { a: 'down', dist: 200 }),
     E(540, 1285, Tx('MÊMES PLACES', 130, 'var(--a1)'), { a: 'up', w: 68, sfx: 'stamp' }),
@@ -178,17 +180,17 @@
     sol(1210, 'yellow'),
     E(160, 1210 - 110, O.bar(220, { w: 150, fill: P.coral, grow: { d: .5 } }), { a: 'none' }),
     E(920, 1210 - 330, O.bar(660, { w: 150, fill: '#5B3BF5', grow: { w: 76, dur: .7, sfx: 'rise' } }), { a: 'none' }),
-    A(380, 930, { ...ET1, h: 620, tient: 'billet', k: [{ d: 0, p: 'tendG' }, { w: 77, p: 'regarde' }, { w: 79, p: 'surpris' }] }),
-    A(700, 930, { ...HERO, h: 620, tient: 'carte', k: [{ d: 0, p: 'debout' }, { w: 75, p: 'tend' }, { w: 77, d: .2, p: 'joie' }] }),
+    A(380, 930, { ...ET1, h: 620, tient: '-:billet', k: [{ d: 0, p: 'tendG' }, { w: 76, d: .1, p: 'regarde', o: { gy: -8, sl: 9, bo: .4 } }, { w: 78, p: 'surpris', act: 'sursaut' }, { w: 79, d: .3, p: 'decu' }] }),
+    A(700, 930, { ...HERO, h: 620, tient: 'carte', k: [{ d: 0, p: 'debout' }, { w: 74, p: 'tend' }, { w: 77, p: 'joie', act: 'saut', n: 3 }] }),
     E(540, 330, Tx('RÉSULTAT', 170, P.navy), { a: 'stamp', sfx: 'stamp', hw: 76 }),
     E(540, 330, Tx('PLUS DU DOUBLE', 130, P.coral), { a: 'stamp', w: 77, sfx: 'stamp' }),
     E(540, 1285, Tx('ESPÈCES · CARTE', 90, P.navy), { a: 'up', d: .4, dist: 160 }),
   ]);
-  /* 14 — « Pourquoi ? » */
+  /* 14 — « Pourquoi ? » : ils se regardent, puis te regardent */
   S(80, 3, 'green', [
     sol(1210, 'green'),
-    A(300, 930, { ...ET1, h: 640, k: [{ d: 0, p: 'hausse' }] }),
-    A(780, 930, { ...HERO, h: 640, tient: 'carte', k: [{ d: .1, p: 'hausse' }] }),
+    A(300, 930, { ...ET1, h: 640, k: [{ d: 0, p: 'hausse', o: { gx: 8 } }, { d: .55, p: 'hausse' }] }),
+    A(780, 930, { ...HERO, h: 640, tient: 'carte', k: [{ d: .08, p: 'hausse', o: { gx: -8 } }, { d: .6, p: 'hausse' }] }),
     E(540, 420, Tx('POURQUOI ?', 190, 'var(--a1)'), { a: 'stamp', sfx: 'stamp' }),
   ]);
 })();
