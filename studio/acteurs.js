@@ -122,7 +122,7 @@
           if (k.mainG) [pose.aG, pose.fG] = versMain(-64, -386, k.mainG[0], k.mainG[1], -1);
         }
         const marche = nx !== x;
-        keys.push({ t, P: pose, x: nx, x0: x, marche, dur: k.dur != null ? k.dur : marche ? Math.max(.4, Math.abs(nx - x) / 430) : .3, tient, c: k.c || cfg.c, act: k.act, n: k.n || 1, dir });
+        keys.push({ t, P: pose, x: nx, x0: x, marche, dur: k.dur != null ? k.dur : marche ? Math.max(.4, Math.abs(nx - x) / 430) : .3, tient, c: k.c || cfg.c, act: k.act, n: k.n || 1, dir, trace: k.trace });
         x = nx;
       });
       // élan : avant un grand geste des bras, le corps se tasse brièvement
@@ -174,6 +174,13 @@
     else if (k.act === 'hoche' && u < .9) s.tete += 0, s.hd = 9 * Math.sin(u * 14) * Math.exp(-u * 2.2);
     else if (k.act === 'non' && u < 1) { s.gx += 5 * Math.sin(u * 15) * Math.exp(-u * 2); s.nonx = 9 * Math.sin(u * 15) * Math.exp(-u * 2); }
     else if (k.act === 'tap' && u > .18 && u < .5) s.avD = 16 * Math.sin((Math.PI * (u - .18)) / .32);
+    // écriture : la main suit les lignes de la feuille, de gauche à droite, ligne après ligne (trace: [x0, y0, x1, y1, nombre de lignes])
+    if (k.trace) {
+      const [x0, y0, x1, y1, nl = 2] = k.trace, v = Math.max(0, u - .25), li = Math.min(nl - 1, Math.floor(v / .5)), q = clamp((v - li * .5) / .42);
+      const tx = x0 + (x1 - x0) * q + Math.sin(v * 38) * 3, ty = y0 + (nl > 1 ? ((y1 - y0) * li) / (nl - 1) : 0) + Math.sin(v * 31) * 4;
+      const [A, F] = versMain(64, -386 - s.sh, tx, ty, 1), b = io(clamp(u / .25));
+      s.aD += (A - s.aD) * b; s.fD += (F - s.fD) * b; s.gx += (2 + 4 * q - s.gx) * b * .6; s.tete += Math.sin(v * 12.5) * 1.2;
+    }
     // vie : respiration, poids qui passe d'un pied à l'autre, micro-mouvements
     const r = Math.sin(t * 2.2 + a.num * 1.9);
     s.sh += r * 1.6; s.hy += r * 1.2; s.tete += Math.sin(t * 1.25 + a.num) * 1.5; s.pen += Math.sin(t * .9 + a.num * 2) * .9;

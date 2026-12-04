@@ -78,6 +78,18 @@
   const ET3 = { peau: '#C68B6A', haut: '#7A5CFF', bas: '#1B1260', cheveux: '#1B1260', coiffure: 'court' };
   const sol = (y, bg) => E(540, y, O.rect(1300, 14, bg === 'green' ? 'rgba(255,255,255,.28)' : 'rgba(42,30,140,.16)', 7), { a: 'none', cut: false });
 
+  // la feuille d'offre en gros plan : les lignes s'écrivent au passage du stylo
+  const feuille = () => `<svg width="560" height="330" viewBox="0 0 560 330" style="overflow:visible"><rect width="560" height="330" rx="22" fill="#FFFFFF"/><rect width="560" height="78" rx="22" fill="${P.navy}"/><rect y="50" width="560" height="28" fill="${P.navy}"/>
+    <text x="280" y="58" text-anchor="middle" font-size="50" fill="#FFFFFF">MON OFFRE</text>
+    <path d="M70 160 q20 -34 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="${P.navy}" stroke-width="9" stroke-linecap="round" data-draw='{"d":0.4,"dur":0.5}'/>
+    <path d="M70 224 q20 -34 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="${P.navy}" stroke-width="9" stroke-linecap="round" data-draw='{"d":1.04,"dur":0.42}'/>
+    <text x="470" y="290" text-anchor="middle" font-size="64" fill="${P.coral}">€</text></svg>`;
+  // la main qui tient le stylo (gros plan)
+  const stylo = () => `<svg width="220" height="240" viewBox="0 0 220 240" style="overflow:visible"><g transform="rotate(-32 40 30)"><rect x="30" y="20" width="22" height="150" rx="11" fill="${P.navy}"/><path d="M30 26 L41 0 L52 26 Z" fill="${P.coral}"/></g><circle cx="128" cy="118" r="46" fill="#FFCFB8"/><path d="M150 150 L230 250" stroke="${P.coral}" stroke-width="74" stroke-linecap="round"/></svg>`;
+  // la table des étudiants, avec une copie devant chacun
+  const table = () => `<svg width="1040" height="250" viewBox="0 0 1040 250" style="overflow:visible"><rect y="0" width="1040" height="250" rx="20" fill="#7A5CFF"/><rect y="0" width="1040" height="40" rx="18" fill="#BDAEFF"/>
+    ${[195, 520, 845].map(x => `<path d="M${x - 62} 4 h124 l-12 30 h-124 Z" fill="#FFFFFF"/><path d="M${x - 44} 15 h70 M${x - 50} 25 h54" stroke="${P.navy}" stroke-width="4" stroke-linecap="round" opacity=".6"/>`).join('')}</svg>`;
+
   /* 1 — « Par carte, tu acceptes de payer plus. » : il arrive à la caisse, pose sa carte, le prix grimpe, il sursaute */
   S(0, 1, 'yellow', [
     sol(1150, 'yellow'),
@@ -141,14 +153,16 @@
     E(540, 330, Tx('2 PLACES À GAGNER', 104, 'var(--a1)'), { a: 'down', w: 41, dist: 200 }),
     E(540, 1285, Tx('MATCH DE BASKET', 110), { a: 'up', w: 46, dist: 200 }),
   ]);
-  /* 9 — « Les étudiants écrivent leur offre en secret. » : ils écrivent, se jettent un œil, cachent leur feuille */
+  /* 9 — « Les étudiants écrivent leur offre en secret. » : en haut, la feuille en gros plan et le stylo qui écrit ;
+     en bas, les trois étudiants à leur table, le bras qui court sur la feuille ; puis chacun cache sa copie */
   S(49, 3, 'cream', [
-    sol(1210, 'cream'),
-    A(230, 930, { ...ET1, h: 600, tient: 'stylo:feuille', k: [{ d: 0, p: 'ecrit' }, { w: 52, p: 'regarde', o: { aD: 34, fD: -112, aG: 30, fG: -80 } }, { w: 54, d: .1, p: 'cache', o: { gx: 7, tete: -7, pen: -7 } }] }),
-    A(540, 930, { ...ET2, h: 600, tient: 'stylo:feuille', k: [{ d: .12, p: 'ecrit' }, { w: 53, p: 'cache', act: 'sursaut' }, { w: 55, p: 'ecrit' }] }),
-    A(850, 930, { ...ET3, h: 600, tient: 'stylo:feuille', k: [{ d: .24, p: 'ecrit' }, { w: 54, d: .2, p: 'cache' }] }),
-    E(540, 380, Tx('LEUR OFFRE', 130, P.navy), { a: 'down', w: 51, dist: 200 }),
-    E(540, 1285, Tx('EN SECRET', 150, 'var(--a1)'), { a: 'stamp', w: 54, sfx: 'stamp' }),
+    E(540, 470, feuille(), { a: 'down', dist: 300, sfx: 'whoosh', m: [{ w: 54, r: -5, s: .92, dur: .3 }] }),
+    E(330, 500, stylo(), { a: 'none', cut: false, d: .3, hw: 54, m: [{ d: .4, dx: 330, dur: .5, e: 'lin' }, { d: .92, dx: 0, dy: 62, dur: .1 }, { d: 1.04, dx: 250, dy: 62, dur: .42, e: 'lin' }] }),
+    E(540, 470, O.stamp('SECRET', { w: 520, fs: 130, h: 220, col: P.coral }), { a: 'stamp', w: 54, d: .12, rot: -8, sfx: 'stamp' }),
+    A(215, 960, { ...ET1, h: 560, tient: 'stylo', k: [{ d: 0, p: 'ecrit', trace: [-10, -236, 80, -236, 1] }, { w: 53, p: 'regarde', o: { aD: 34, fD: -112, aG: 30, fG: -80 } }, { w: 54, d: .1, p: 'cache', o: { gx: 7, tete: -7, pen: -7 } }] }),
+    A(540, 960, { ...ET2, h: 560, tient: 'stylo', k: [{ d: .1, p: 'ecrit', trace: [-10, -236, 80, -236, 1] }, { w: 54, p: 'cache', act: 'sursaut' }] }),
+    A(865, 960, { ...ET3, h: 560, tient: 'stylo', k: [{ d: .2, p: 'ecrit', trace: [-10, -236, 80, -236, 1] }, { w: 54, d: .2, p: 'cache' }] }),
+    E(540, 1128, table(), { a: 'none' }),
   ]);
   /* 10 — « Une moitié devra payer en espèces. » : deux étudiants arrivent, billets à la main */
   S(56, 3, 'yellow', [
