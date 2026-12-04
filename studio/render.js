@@ -36,7 +36,7 @@ async function open() {
     sub.style.transformOrigin = '540px 1425px';
     sub.style.transform = `translate(${c.dx}px,${c.ys - 1425}px) scale(${c.s})`;
   }, CADRE);
-  // Personnage (facultatif) : PERSO="x:y:rayon:décalage des sous-titres", ex. PERSO="118:1322:92:70"
+  // Personnage (facultatif) : PERSO="x:y:rayon:centre x des sous-titres:y des sous-titres:échelle des sous-titres", ex. PERSO="148:1330:128:588:1330:0.78"
   if (process.env.PERSO) {
     const a = process.env.PERSO.split(':').map(Number);
     await page.addScriptTag({ path: path.join(__dirname, 'perso.js') });
@@ -44,7 +44,7 @@ async function open() {
       V.perso(d, { x: a[0], y: a[1], r: a[2] });
       const sub = document.getElementById('subs');
       sub.style.transformOrigin = '540px 1425px';
-      sub.style.transform = c ? `translate(${c.dx + a[3]}px,${c.ys - 1425}px) scale(${c.s})` : `translate(${a[3]}px,0)`;
+      sub.style.transform = `translate(${a[3] - 540}px,${a[4] - 1425}px) scale(${a[5]})`;
       renderAt(0);
     }, [data, a, CADRE]);
   }
