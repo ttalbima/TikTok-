@@ -36,6 +36,18 @@ async function open() {
     sub.style.transformOrigin = '540px 1425px';
     sub.style.transform = `translate(${c.dx}px,${c.ys - 1425}px) scale(${c.s})`;
   }, CADRE);
+  // Personnage (facultatif) : PERSO="x:y:rayon:décalage des sous-titres", ex. PERSO="118:1322:92:70"
+  if (process.env.PERSO) {
+    const a = process.env.PERSO.split(':').map(Number);
+    await page.addScriptTag({ path: path.join(__dirname, 'perso.js') });
+    await page.evaluate(([d, a, c]) => {
+      V.perso(d, { x: a[0], y: a[1], r: a[2] });
+      const sub = document.getElementById('subs');
+      sub.style.transformOrigin = '540px 1425px';
+      sub.style.transform = c ? `translate(${c.dx + a[3]}px,${c.ys - 1425}px) scale(${c.s})` : `translate(${a[3]}px,0)`;
+      renderAt(0);
+    }, [data, a, CADRE]);
+  }
   await page.evaluate(() => Promise.all([document.fonts.load('200px Anton'), document.fonts.load('800 60px InterX'), document.fonts.load('900 60px InterX')]));
   fs.writeFileSync(path.join(build, 'meta.json'), JSON.stringify(meta, null, 1));
   return { browser, page, meta };
