@@ -151,3 +151,5 @@
 - Fait pour 006 et 014 (jour 2). Planches de contrôle avec les zones en rouge : `comptes/controle-cadrage/`. À faire pour les autres vidéos seulement quand le propriétaire les demande.
 
 - 03/12/2026 : les 12 vidéos des jours 2 à 7 (toutes sauf 010 et 004, déjà publiées) existent en deux cadrages (`-tiktok-shorts.mp4`, `-reels.mp4`), avec planches dans `comptes/controle-cadrage/` et miniatures dans `comptes/miniatures/tiktok-shorts/` et `reels/`. Son repris tel quel des versions livrées.
+
+- 04/12/2026 : essai « personnages qui jouent la scène » (`studio/acteurs.js`, `O.acteur`) sur les 28 premières secondes de la 009 : `videos/009-carte-ou-especes/essai-acte/`. En attente de l avis du propriétaire ; la bulle commentateur (`studio/perso.js`) n a pas été retenue.
