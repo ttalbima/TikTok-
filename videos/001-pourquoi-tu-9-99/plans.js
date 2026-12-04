@@ -1,313 +1,417 @@
-/* Vidéo 001 — « Pourquoi tu trouves que 9,99 €… »
+/* Vidéo 001 — « Pourquoi 9,99 € te paraît moins cher ? » — version JOUÉE PAR DES PERSONNAGES (04/12/2026)
    Un plan = { w: indice du mot où il démarre (voir mots.json), bg, scene, html }.
-   Dans E(x, y, contenu, anim) : w = mot déclencheur, d = décalage en secondes. */
+   Dans E(x, y, contenu, anim) : w = mot déclencheur, d = décalage en secondes.
+   Personnages : studio/acteurs.js (O.acteur). Plans de la v10 sauvegardés dans plans-v10.js. */
 (function () {
   const { E, Tx, shot, PAL: P, TINT: T } = V;
-  V.style = 2;        // nouveau style : typographie cinétique, transitions poussées, fonds animés, ombres douces
+  V.style = 2;
   const cnt = o => `<span data-count='${JSON.stringify(o)}'></span>`;
 
-  // mots-clés : accents de la musique
+  // mots-clés : accents de la musique (inchangés)
   V.keywords = [1, 6, 7, 11, 20, 22, 44, 53, 59, 64, 80, 88, 97, 103, 117, 135, 139, 144, 167, 174, 181, 190];
 
-  /* ===== SCÈNE 1 — HOOK : « Pourquoi 9,99 € te paraît moins cher ? » ===== */
-  shot({ w: 0, bg: 'coral', scene: 1, html: [
-    E(540, 600, O.burst({ w: 1000 }), { a: 'pop', d: .3, loop: 'spin', per: 7, cut: false }),
-    E(540, 600, O.tag('9,99 €', { w: 860 }), { a: 'drop', sfx: 'thud', rot: -4, loop: 'swing', amp: 2.5, per: 1.4 }),
-    E(540, 1010, Tx('MOINS CHER', 196), { a: 'up', w: 2 }),
-    E(540, 1230, Tx('VRAIMENT ?', 150, 'var(--a1)'), { a: 'up', w: 4, sfx: 'pop' }),
-  ] });
+  /* ----- aides ----- */
+  const S = (w, scene, bg, html) => shot({ w, bg, scene, html });
+  // personnage posé sur la ligne de sol `sol`, centré en xc (o.h = taille)
+  const A = (xc, sol, o, an = {}) => E(xc, sol - o.h * .477, o.html ? o.html(o) : O.acteur(o), { a: 'none', cut: false, ...an });
+  // point de l'écran (X, Y) → coordonnées du personnage, pour main: / mainG:
+  const vers = (xc, sol, h, X, Y, xl = 0) => { const s = h / 700; return [Math.round((X - xc) / s - xl), Math.round((Y - (sol - 24 * s)) / s)]; };
+  const sol = (y, bg) => E(540, y, O.rect(1300, 14, bg === 'green' ? 'rgba(255,255,255,.28)' : 'rgba(42,30,140,.16)', 7), { a: 'none', cut: false });
 
-  /* ===== SCÈNE 2 — RETAINER ===== */
-  shot({ w: 6, bg: 'navy', scene: 2, html: [
-    E(540, 470, O.tag('9,99 €', { w: 600 }), { a: 'left', rot: -4 }),
-    E(540, 1010, O.tag('10,00 €', { w: 600, fill: P.yellow }), { a: 'right', d: .08, rot: 4 }),
-    E(540, 745, Tx("1 CENTIME D'ÉCART", 120, 'var(--a1)'), { a: 'up', w: 7, sfx: 'pop' }),
-  ] });
-  shot({ w: 9, bg: 'cream', scene: 2, html: [
-    E(320, 700, Tx('9', 860, 'var(--a1)'), { a: 'stamp', sfx: 'stamp', loop: 'pulse', amp: .03, per: .7 }),
-    E(650, 990, O.bar(200, { w: 110, fill: P.navy, grow: { w: 14, sfx: 'rise' } }), { a: 'none' }),
-    E(790, 920, O.bar(340, { w: 110, fill: P.navy, grow: { w: 15 } }), { a: 'none' }),
-    E(930, 830, O.bar(520, { w: 110, fill: P.green, grow: { w: 16 } }), { a: 'none' }),
-    E(540, 1240, Tx('VEND PLUS', 180), { a: 'up', w: 14 }),
-  ] });
-  shot({ w: 17, bg: 'yellow', scene: 2, html: [
-    E(540, 870, O.tag('PRIX', { w: 640, fill: P.navy, ink: P.cream }), { a: 'pop', m: [{ w: 18, dy: -70, s: 1.12, dur: .4 }] }),
-    E(540, 430, O.arrow({ w: 380, fill: P.coral }), { a: 'up', w: 18, rot: -90, sfx: 'rise', loop: 'float', amp: 18, per: .8 }),
-    E(540, 1200, Tx('+ CHER', 220, 'var(--a1)'), { a: 'up', w: 18, d: .25, sfx: 'stamp' }),
-  ] });
+  /* ----- les personnages (toujours les mêmes d'un plan à l'autre) ----- */
+  const HERO = { peau: '#FFCFB8', haut: P.coral, bas: P.navy, cheveux: '#2A1E8C', coiffure: 'court' };            // le client, « tu »
+  const VEN = { peau: '#C68B6A', haut: '#5B3BF5', bas: P.navy, cheveux: '#1B1260', coiffure: 'boucle' };           // le vendeur
+  const CH1 = { peau: '#C68B6A', haut: '#5B3BF5', bas: P.navy, cheveux: '#1B1260', coiffure: 'chignon', blouse: true };   // étude de 2005
+  const CH2 = { peau: '#FFCFB8', haut: P.coral, bas: P.navy, cheveux: '#7A5CFF', coiffure: 'court', blouse: true };
+  const CH3 = { peau: '#8D5A44', haut: P.coral, bas: P.navy, cheveux: '#1B1260', coiffure: 'boucle', blouse: true };      // test de 2003
+  const CH4 = { peau: '#FFCFB8', haut: '#5B3BF5', bas: P.navy, cheveux: '#2A1E8C', coiffure: 'long', blouse: true };
+  const ET1 = { peau: '#8D5A44', haut: '#5B3BF5', bas: '#1B1260', cheveux: '#1B1260', coiffure: 'boucle' };
+  const ET3 = { peau: '#C68B6A', haut: '#7A5CFF', bas: '#1B1260', cheveux: '#1B1260', coiffure: 'long' };
+  // accessoires de tête : ajoutés dans le groupe de la tête, ils suivent ses mouvements
+  const coiffe = (tete, vis = '') => o => O.acteur(o).replace('<g class="vis">', tete + '<g class="vis">' + vis);
+  const HAUTFORME = `<rect x="-74" y="-728" width="148" height="140" rx="10" fill="#1B1260"/><rect x="-74" y="-624" width="148" height="22" fill="${P.coral}"/><rect x="-116" y="-600" width="232" height="24" rx="12" fill="#1B1260"/>`;
+  const MOUSTACHE = `<path d="M-40 -468 Q-20 -490 0 -476 Q20 -490 40 -468 Q20 -462 0 -468 Q-20 -462 -40 -468 Z" fill="#1B1260"/>`;
+  const VISIERE = `<path d="M-94 -566 Q0 -660 94 -566 Z" fill="${P.yellow}"/><rect x="-112" y="-574" width="224" height="18" rx="9" fill="#9BD12C"/>`;
+  const PATRON = { peau: '#FFCFB8', haut: '#2A1E8C', bas: '#1B1260', cheveux: '#1B1260', coiffure: 'court', html: coiffe(HAUTFORME, MOUSTACHE) };
+  const PATRON2 = { peau: '#C68B6A', haut: '#5B3BF5', bas: '#1B1260', cheveux: '#1B1260', coiffure: 'court', html: coiffe(HAUTFORME, MOUSTACHE) };
+  const CAIS = { peau: '#FFCFB8', haut: '#5B3BF5', bas: '#1B1260', cheveux: '#7A5CFF', coiffure: 'court', html: coiffe(VISIERE) };
+  const CLIENTE = { peau: '#C68B6A', haut: '#F7F5FF', bas: '#1B1260', cheveux: '#1B1260', coiffure: 'chignon' };
+
+  /* ----- objets propres à cette vidéo ----- */
+  const neuf = `<tspan fill="${P.coral}">9</tspan>,99 €`;
+  const t3 = (k, o = {}) => O.tag(['- CHER', '…9', '+ CHER'][k], { w: 290, fs: 110, fill: k === 1 ? P.yellow : P.navy, ink: k === 1 ? P.navy : P.cream, ...o });
+  // règle graduée
+  const regle = () => `<svg width="560" height="60" viewBox="0 0 560 60"><rect width="560" height="60" rx="10" fill="${P.yellow}"/>${Array.from({ length: 13 }, (_, i) => `<rect x="${36 + i * 40}" y="0" width="6" height="${i % 2 ? 22 : 36}" fill="${P.navy}"/>`).join('')}</svg>`;
+  // panneau du chiffre de gauche : le 9 est entouré quand la chercheuse le touche
+  const panneau = () => `<svg width="500" height="470" viewBox="0 0 500 470" style="overflow:visible"><path d="M90 300 L40 470 M410 300 L460 470" stroke="${P.navy}" stroke-width="16" stroke-linecap="round"/>
+    <rect width="500" height="310" rx="24" fill="#FFFFFF"/><text x="250" y="232" text-anchor="middle" font-size="220" fill="${P.navy}"><tspan fill="${P.coral}">9</tspan>,99</text>
+    <ellipse cx="92" cy="155" rx="74" ry="122" fill="none" stroke="${P.coral}" stroke-width="12" data-draw='{"w":64,"dur":0.4}'/></svg>`;
+  // comptoir (bloc) et rail d'étiquettes
+  const comptoir = () => `<svg width="360" height="230" viewBox="0 0 360 230"><rect width="360" height="230" rx="18" fill="${P.navy}"/><rect width="360" height="34" rx="16" fill="#7A5CFF"/></svg>`;
+  const rail = (w = 900) => O.rect(w, 16, 'rgba(42,30,140,.45)', 8);
+  // colonne de podium avec son libellé
+  const colonne = (txt, fill, ink) => `<svg width="220" height="420" viewBox="0 0 220 420"><rect width="220" height="420" rx="16" fill="${fill}"/><text x="110" y="76" text-anchor="middle" font-size="58" fill="${ink}">${txt}</text></svg>`;
+  const loupe = () => `<div style="transform:scaleX(-1)">${O.magnifier({ w: 300 })}</div>`;
+
+  /* ===== SCÈNE 1 — ACCROCHE : « Pourquoi 9,99 € te paraît moins cher ? » =====
+     Le client arrive devant l'étiquette, hésite, puis sourit et la montre. */
+  S(0, 1, 'yellow', [
+    sol(1150, 'yellow'),
+    E(725, 490, O.tag('9,99 €', { w: 460 }), { a: 'drop', sfx: 'thud', rot: -4, loop: 'swing', amp: 2.5, per: 1.4 }),
+    A(270, 1150, { ...HERO, h: 700, x: -430, dir: 1, k: [
+      { d: 0, x: 0, dur: .55, dir: .6 }, { w: 1, d: .12, p: 'penche', o: { gy: -6 }, dir: 0 }, { d: 1.25, p: 'pense' },
+      { w: 2, p: 'regarde', o: { gy: -6, bc: .7 } }, { w: 4, p: 'montre', o: { bc: 1, bo: .6 }, act: 'hoche' }] }),
+    E(540, 1270, Tx('MOINS CHER ?', 140, 'var(--a1)'), { a: 'up', w: 3, sfx: 'pop' }),
+  ]);
+
+  /* ===== SCÈNE 2 — « Un centime d'écart. Pourtant, ce 9 a déjà fait vendre plus… en augmentant le prix. » ===== */
+  // il regarde une étiquette, puis l'autre, et hausse les épaules
+  S(6, 2, 'green', [
+    sol(1150, 'green'),
+    E(260, 430, O.tag('9,99 €', { w: 350 }), { a: 'left', rot: -4 }),
+    E(775, 430, O.tag('10,00 €', { w: 350, fill: P.yellow }), { a: 'right', d: .08, rot: 4 }),
+    A(540, 1150, { ...HERO, h: 620, k: [{ d: 0, p: 'regardeG', o: { gy: -7 } }, { w: 7, d: .1, p: 'regarde', o: { gy: -7 } }, { w: 8, d: .1, p: 'hausse' }] }),
+    E(540, 1270, Tx("1 CENTIME D'ÉCART", 110, 'var(--a1)'), { a: 'up', w: 7, sfx: 'pop' }),
+  ]);
+  // le vendeur brandit son 9, montre ses ventes qui montent, saute de joie
+  S(9, 2, 'cream', [
+    sol(1150, 'cream'),
+    E(280, 380, Tx('9', 320, 'var(--a1)'), { a: 'stamp', d: .1, sfx: 'stamp' }),
+    E(610, 1150 - 90, O.bar(180, { w: 110, fill: P.navy, grow: { w: 14, sfx: 'rise' } }), { a: 'none' }),
+    E(750, 1150 - 150, O.bar(300, { w: 110, fill: P.navy, grow: { w: 15 } }), { a: 'none' }),
+    E(890, 1150 - 220, O.bar(440, { w: 110, fill: P.green, grow: { w: 16 } }), { a: 'none' }),
+    A(280, 1150, { ...VEN, h: 620, k: [{ d: 0, p: 'leve' }, { w: 12, p: 'montre', o: { gx: 7 } }, { w: 15, p: 'joie', act: 'saut', n: 2 }] }),
+    E(540, 1270, Tx('VEND PLUS', 150), { a: 'up', w: 14 }),
+  ]);
+  // il pousse l'étiquette vers le haut : le client sursaute
+  S(17, 2, 'yellow', [
+    sol(1150, 'yellow'),
+    E(545, 690, O.tag('PRIX', { w: 300, fill: P.navy, ink: P.cream }), { a: 'pop', m: [{ w: 18, dy: -250, s: 1.12, dur: .4, sfx: 'rise' }] }),
+    A(230, 1150, { ...VEN, h: 620, k: [{ d: 0, main: vers(230, 1150, 620, 400, 700), o: { gx: 7, bc: .8 } }, { w: 18, p: 'leve', o: { gx: 6, gy: -6 } }] }),
+    A(860, 1150, { ...HERO, h: 620, k: [{ d: 0, p: 'regardeG' }, { w: 18, d: .15, p: 'surpris', act: 'sursaut', o: { gx: -7, gy: -5 } }] }),
+    E(540, 1270, Tx('PLUS CHER', 150, 'var(--a1)'), { a: 'stamp', w: 18, d: .25, sfx: 'stamp' }),
+  ]);
 
   /* ===== SCÈNE 3 — LE CERVEAU ===== */
-  shot({ w: 21, bg: 'coral', scene: 3, html: [
-    E(540, 720, O.brain({ w: 720 }), { a: 'pop', sfx: 'pop', loop: 'float', per: 1.4 }),
-    E(540, 1190, Tx('TON CERVEAU', 170, 'var(--a1)'), { a: 'up', w: 22 }),
-  ] });
-  shot({ w: 25, bg: 'navy', scene: 3, html: [
-    E(540, 700, Tx('9,99', 440), { a: 'fade', dur: .1 }),
-    E(540, 960, O.line('M20,20 H800', { w: 820, vw: 820, vh: 40, col: P.yellow, sw: 30, draw: { dur: .85 } }), { a: 'none', cut: false }),
-    E(540, 1200, O.arrow({ w: 460 }), { a: 'left', w: 26, sfx: 'whoosh' }),
-  ] });
-  shot({ w: 28, bg: 'cream', scene: 3, html: [
-    E(540, 500, O.eye({ w: 640 }), { a: 'pop', sfx: 'pop', m: [{ w: 30, dy: 20, s: 1.06, dur: .2 }] }),
-    E(540, 1050, Tx('9', 600, 'var(--a1)'), { a: 'stamp', w: 31, sfx: 'stamp' }),
-  ] });
-  shot({ w: 33, bg: 'green', scene: 3, html: [
-    E(540, 400, O.tag('9,99 €', { w: 480 }), { a: 'down', m: [{ w: 34, dy: 330, s: .6, dur: .4, e: 'inOut', sfx: 'swish' }] }),
-    E(540, 850, O.box('9 €', { w: 600, fs: 100 }), { a: 'up' }),
-    E(540, 1230, Tx('CLASSÉ', 160, 'var(--a1)'), { a: 'stamp', w: 34, d: .3, sfx: 'stamp' }),
-  ] });
-  shot({ w: 37, bg: 'yellow', scene: 3, html: [
-    E(350, 600, Tx('9', 440), { a: 'none', m: [{ w: 38, s: 1.15, dur: .25 }, { w: 40, s: 1, dur: .2 }] }),
-    E(700, 600, Tx(',99', 440), { a: 'none', m: [{ w: 39, o: .16, dur: .3, e: 'outCubic' }] }),
-    E(540, 930, O.rect(800, 50, 'rgba(20,33,61,.22)', 25), { a: 'none', cut: false }),
-    E(540, 930, O.line('M25,25 H280', { w: 800, vw: 800, vh: 50, col: P.coral, sw: 50, draw: { dur: .5 } }), { a: 'none', cut: false }),
-    E(540, 1040, Tx(`LECTURE : ${cnt({ from: 0, to: 33, dur: .5, suf: ' %' })}`, 76, 'var(--ink)', { font: 'inter' }), { a: 'fade', cut: false }),
-    E(540, 1250, O.stamp('DÉJÀ CLASSÉ', { w: 800, fs: 120 }), { a: 'stamp', w: 41, rot: -6, sfx: 'stamp' }),
-  ] });
-  shot({ w: 42, bg: 'navy', scene: 3, html: [
-    E(540, 760, Tx('RÉSULTAT', 240, 'var(--a1)'), { a: 'stamp', sfx: 'stamp' }),
-    E(540, 940, O.line('M20,20 H780', { w: 800, vw: 800, vh: 40, col: P.coral, sw: 28, draw: { d: .2, dur: .3 } }), { a: 'none', cut: false }),
-  ] });
-  shot({ w: 44, bg: 'coral', scene: 3, html: [
-    E(540, 780, O.tag('9,99 €', { w: 880 }), { a: 'drop', sfx: 'thud', m: [{ d: .72, s: 1.07, dur: .18 }, { d: .95, s: 1, dur: .2 }] }),
-  ] });
-  shot({ w: 44, bg: 'cream', scene: 3, html: [
-    E(540, 400, O.tag('9,99 €', { w: 440, fill: P.yellow }), { a: 'down', m: [{ w: 46, dx: -250, dy: 430, s: .6, r: -12, dur: .45, e: 'inOut', sfx: 'swish' }] }),
-    E(290, 1020, O.box('9 €…', { w: 430 }), { a: 'up' }),
-    E(790, 1020, O.box('10 €', { w: 430, fill: P.green }), { a: 'up', d: .08 }),
-  ] });
-  shot({ w: 48, bg: 'green', scene: 3, html: [
-    E(540, 560, Tx('9 €', 440, 'var(--a1)'), { a: 'stamp', sfx: 'stamp' }),
-    E(540, 930, Tx('ET QUELQUES', 180), { a: 'up', w: 49 }),
-    E(540, 1210, O.check({ w: 260, col: P.yellow, draw: { w: 50, d: .2, sfx: 'pop' } }), { a: 'none', w: 50 }),
-  ] });
-  shot({ w: 51, bg: 'yellow', scene: 3, html: [
-    E(540, 360, Tx('PAS 10', 220), { a: 'down' }),
-    E(540, 860, O.box('10 €', { w: 660, fill: P.green, fs: 100 }), { a: 'pop', m: [{ w: 53, d: .62, dy: 1100, r: 22, dur: .4, e: 'inOut', sfx: 'fall' }] }),
-    E(540, 860, O.cross({ w: 640, draw: { w: 53, sfx: 'buzz' } }), { a: 'none', w: 53, m: [{ w: 53, d: .62, dy: 1100, r: 22, dur: .4, e: 'inOut' }] }),
-  ] });
+  // gros plan : il réfléchit, ses yeux lisent de gauche à droite
+  S(21, 3, 'green', [
+    sol(1320, 'green'),
+    E(790, 560, O.brain({ w: 270 }), { a: 'pop', sfx: 'pop', loop: 'float', per: 1.4 }),
+    E(770, 800, O.line('M20,20 H380', { w: 400, vw: 400, vh: 40, col: P.yellow, sw: 26, draw: { w: 24, dur: .7 } }), { a: 'none', cut: false }),
+    A(360, 1320, { ...HERO, h: 900, k: [{ d: 0, p: 'pense' }, { w: 23, o: { gx: -9, gy: 0 } }, { w: 25, o: { gx: 0, gy: 0 } }, { w: 26, d: .1, o: { gx: 9, gy: 0 } }, { w: 27, d: .25, p: 'regarde', act: 'hoche' }] }),
+    E(540, 300, Tx('TON CERVEAU', 130, 'var(--a1)'), { a: 'down', d: .1, dist: 200 }),
+  ]);
+  // il voit le 9, le montre, et l'étiquette file dans la boîte « 9 € »
+  S(28, 3, 'cream', [
+    sol(1150, 'cream'),
+    E(690, 480, O.tag(neuf, { w: 400, fill: P.yellow }), { a: 'right', m: [{ w: 31, s: 1.14, dur: .2 }, { w: 34, dy: 430, s: .6, dur: .4, e: 'inOut', sfx: 'swish' }] }),
+    E(690, 980, O.box('9 €', { w: 380, fs: 100 }), { a: 'up', d: .05 }),
+    A(230, 1150, { ...HERO, h: 620, k: [{ d: 0, p: 'regarde', o: { gy: -7 } }, { w: 31, p: 'montre', act: 'hoche' }, { w: 34, p: 'tend', o: { gy: 5 } }, { w: 35, d: .2, p: 'fier' }] }),
+    E(540, 300, Tx('IL VOIT LE 9', 110), { a: 'down', d: .1, dist: 200, sfx: 'pop' }),
+  ]);
+  // il n'a lu qu'un tiers de l'étiquette, et il a déjà décidé
+  S(37, 3, 'yellow', [
+    sol(1150, 'yellow'),
+    E(540, 320, O.rect(800, 46, 'rgba(42,30,140,.2)', 23), { a: 'none', cut: false }),
+    E(540, 320, O.line('M23,23 H270', { w: 800, vw: 800, vh: 46, col: P.coral, sw: 46, draw: { dur: .5 } }), { a: 'none', cut: false }),
+    E(540, 410, Tx(`LECTURE : ${cnt({ from: 0, to: 33, dur: .5, suf: ' %' })}`, 64, 'var(--ink)', { font: 'inter' }), { a: 'fade', cut: false }),
+    A(330, 1150, { ...HERO, h: 660, tient: 'feuille', k: [{ d: 0, p: 'tend', o: { gx: 5, gy: 3 } }, { w: 39, o: { gx: 9, gy: 3, bc: .8 } }, { w: 41, p: 'fier', act: 'hoche' }] }),
+    E(540, 1270, Tx('DÉJÀ CLASSÉ', 140, 'var(--a1)'), { a: 'stamp', w: 39, sfx: 'stamp' }),
+  ]);
+  // « Résultat : 9,99 € » : il arrive, l'étiquette tombe, il sursaute
+  S(42, 3, 'cream', [
+    sol(1150, 'cream'),
+    E(540, 320, Tx('RÉSULTAT', 170), { a: 'stamp', sfx: 'stamp' }),
+    E(700, 660, O.tag('9,99 €', { w: 440, fill: P.yellow }), { a: 'drop', w: 43, sfx: 'thud', rot: -3 }),
+    A(290, 1150, { ...HERO, h: 640, x: -420, dir: 1, k: [{ d: 0, x: 0, dur: .6, dir: .6 }, { d: .68, p: 'pense', dir: 0 }, { w: 43, d: .2, p: 'surpris', act: 'sursaut', o: { gx: 8 } }, { w: 43, d: .75, p: 'regarde', o: { bc: .7 } }] }),
+  ]);
+  // il porte l'étiquette au-dessus de sa tête et la range dans la boîte « 9 € », pas dans « 10 € »
+  S(44, 3, 'green', [
+    sol(1150, 'green'),
+    E(540, 530, O.tag('9,99 €', { w: 340 }), { a: 'down', dist: 300, m: [{ w: 46, dx: -320, dy: 480, s: .6, r: -10, dur: .45, e: 'inOut', sfx: 'swish' }] }),
+    E(220, 1010, O.box('9 €…', { w: 300, fs: 92 }), { a: 'up' }),
+    E(860, 1010, O.box('10 €', { w: 300, fs: 92, fill: '#5B3BF5' }), { a: 'up', d: .08 }),
+    E(220, 800, O.check({ w: 130, col: P.yellow, sw: 50, draw: { w: 50, sfx: 'pop' } }), { a: 'none' }),
+    A(540, 1150, { ...HERO, h: 600, k: [{ d: 0, p: 'joie', o: { aG: 165, aD: 165, fG: 8, fD: 8, bo: 0, bc: .5, eo: 1, sl: 3, gy: -6 } }, { w: 46, p: 'tendG', o: { gy: 6 } }, { w: 48, p: 'fier', act: 'hoche' }] }),
+    E(540, 1270, Tx('9 € ET QUELQUES', 120, 'var(--a1)'), { a: 'up', w: 48, sfx: 'stamp' }),
+  ]);
+  // « Pas dans dix » : il fait non devant la boîte barrée
+  S(51, 3, 'yellow', [
+    sol(1180, 'yellow'),
+    E(750, 800, O.box('10 €', { w: 380, fs: 100 }), { a: 'pop' }),
+    E(750, 800, O.cross({ w: 360, draw: { w: 53, sfx: 'buzz' } }), { a: 'none' }),
+    A(290, 1180, { ...HERO, h: 700, k: [{ d: 0, p: 'regarde' }, { w: 52, p: 'croise', act: 'non' }] }),
+    E(540, 320, Tx('PAS 10', 190), { a: 'down', dist: 200 }),
+  ]);
 
   /* ===== SCÈNE 4 — L'ÉTUDE DE 2005 ET SA RÈGLE ===== */
-  const cher = o => O.person({ w: 280, fill: P.yellow, coat: true, ink: P.cream, ...o });
-  shot({ w: 54, bg: 'navy', scene: 4, html: [
-    E(240, 700, cher(), { a: 'pop', sfx: 'pop' }),
-    E(540, 640, cher({ w: 320 }), { a: 'pop', d: .14 }),
-    E(840, 700, cher(), { a: 'pop', d: .28 }),
-    E(540, 1030, O.rect(800, 70, P.yellow, 12), { a: 'left', w: 57, sfx: 'swish' }),
-    E(540, 1200, Tx('MESURÉ', 150, 'var(--a1)'), { a: 'up', w: 57, d: .12 }),
-  ] });
-  shot({ w: 58, bg: 'coral', scene: 4, html: [
-    E(540, 740, Tx(cnt({ from: 1990, to: 2005, dur: .5, sfx: 'tick' }), 440), { a: 'pop' }),
-    E(540, 1010, O.line('M20,20 H780', { w: 800, vw: 800, vh: 40, col: P.yellow, sw: 30, draw: { w: 59, d: .3, dur: .3 } }), { a: 'none', cut: false }),
-  ] });
-  shot({ w: 60, bg: 'cream', scene: 4, html: [
-    E(300, 1010, O.person({ w: 380, fill: P.navy }), { a: 'left' }),
-    E(690, 560, O.bubble({ w: 580, fill: P.navy }), { a: 'pop', d: .1, sfx: 'pop' }),
-    E(690, 470, Tx('…', 280, P.cream), { a: 'pop', d: .28, cut: false }),
-  ] });
-  shot({ w: 62, bg: 'green', scene: 4, html: [
-    E(540, 330, Tx("L'EFFET DU", 150), { a: 'down' }),
-    E(540, 570, Tx('CHIFFRE', 260, 'var(--a1)'), { a: 'stamp', w: 64, sfx: 'stamp' }),
-    E(540, 810, Tx('DE GAUCHE', 200), { a: 'up', w: 65 }),
-    E(540, 1150, Tx(`<span style="color:${P.coral}">9</span>,99`, 300), { a: 'pop', w: 66, d: .05 }),
-  ] });
-  shot({ w: 67, bg: 'yellow', scene: 4, html: [
-    E(540, 720, Tx('ET…', 300), { a: 'pop', hw: 69 }),
-    E(540, 690, O.book('RÈGLE', { w: 560 }), { a: 'drop', w: 69, sfx: 'thud' }),
-    E(540, 1200, O.stamp('N° 1', { w: 620, fs: 170, h: 250 }), { a: 'stamp', w: 71, rot: -8, sfx: 'stamp' }),
-  ] });
-  shot({ w: 72, bg: 'navy', scene: 4, html: [
-    E(540, 620, O.pill({ w: 640, fill: T.navy2 }), { a: 'none' }),
-    E(540, 620, O.pill({ w: 640 }), { a: 'fade', w: 74, dur: .15, cut: false }),
-    E(392, 620, O.disc({ w: 236 }), { a: 'none', m: [{ w: 74, dx: 296, dur: .25, sfx: 'click' }] }),
-    E(540, 960, Tx('ÇA MARCHE', 180, 'var(--a1)'), { a: 'pop', w: 74, d: .1 }),
-    E(540, 1190, Tx('SEULEMENT SI…', 120), { a: 'up', w: 75 }),
-  ] });
-  shot({ w: 78, bg: 'coral', scene: 4, html: [
-    E(540, 320, Tx('1ER CHIFFRE', 130, 'var(--a1)'), { a: 'down', d: .08 }),
-    E(270, 780, O.rect(300, 480, P.navy, 30), { a: 'pop', m: [{ w: 80, d: .5, s: 1.1, dur: .2 }, { w: 80, d: .75, s: 1, dur: .2 }] }),
-    E(270, 780, Tx('4', 440), { a: 'none', hw: 80, cut: false }),
-    E(270, 780, Tx('3', 440, P.yellow), { a: 'down', dist: 300, w: 80, sfx: 'click', cut: false }),
-    E(690, 780, Tx(',00', 440), { a: 'none', hw: 80 }),
-    E(690, 780, Tx(',99', 440), { a: 'down', dist: 300, w: 80, d: .05 }),
-    E(540, 1210, Tx('CHANGE', 180, 'var(--a1)'), { a: 'stamp', w: 80, d: .18, sfx: 'stamp' }),
-  ] });
-  shot({ w: 81, bg: 'cream', scene: 4, html: [
-    E(540, 760, O.tag('3,60 €', { w: 840, fill: P.navy, ink: P.cream }), { a: 'drop', sfx: 'thud' }),
-  ] });
-  shot({ w: 83, bg: 'green', scene: 4, html: [
-    E(540, 450, O.tag('3,60 €', { w: 620 }), { a: 'none' }),
-    E(540, 850, O.tag('3,59 €', { w: 620, fill: P.yellow }), { a: 'drop', w: 84, sfx: 'thud' }),
-    E(540, 1190, Tx('3 = 3', 240, 'var(--a1)'), { a: 'pop', w: 84, d: .75, sfx: 'pop' }),
-  ] });
-  shot({ w: 85, bg: 'yellow', scene: 4, html: [
-    E(540, 620, O.line('M20,60 H840', { w: 860, vw: 860, vh: 120, col: P.navy, sw: 30, draw: { dur: .8 } }), { a: 'none', cut: false }),
-    E(540, 1000, Tx('RIEN.', 420), { a: 'stamp', w: 88, sfx: 'stamp' }),
-  ] });
-  shot({ w: 89, bg: 'navy', scene: 4, html: [
-    E(540, 760, O.tag('4,00 €', { w: 840 }), { a: 'drop', sfx: 'thud' }),
-  ] });
-  shot({ w: 91, bg: 'coral', scene: 4, html: [
-    E(540, 450, O.tag('4,00 €', { w: 620 }), { a: 'none' }),
-    E(540, 850, O.tag('3,99 €', { w: 620, fill: P.yellow }), { a: 'drop', w: 92, sfx: 'thud' }),
-    E(310, 1190, Tx('4', 260, 'var(--a1)'), { a: 'pop', w: 92, d: .75, sfx: 'pop' }),
-    E(540, 1190, O.arrow({ w: 200, fill: P.navy }), { a: 'pop', w: 92, d: .88 }),
-    E(770, 1190, Tx('3', 260, 'var(--a1)'), { a: 'pop', w: 92, d: 1.0 }),
-  ] });
-  shot({ w: 93, bg: 'green', scene: 4, html: [
-    E(500, 500, O.line('M20,30 C220,30 260,60 320,170 S440,440 620,460', { w: 820, vw: 640, vh: 490, col: P.coral, sw: 30, draw: { dur: .7, sfx: 'fall' } }), { a: 'none' }),
-    E(540, 950, Tx('VRAIE', 230), { a: 'stamp', w: 96, sfx: 'stamp' }),
-    E(540, 1180, Tx('BAISSE', 230, 'var(--a1)'), { a: 'stamp', w: 97 }),
-    E(880, 330, O.coin('1', { w: 220 }), { a: 'spin', w: 97, d: .5, sfx: 'coin' }),
-  ] });
+  // les deux chercheurs entrent : l'une montre la règle posée sous l'étiquette, l'autre note
+  S(54, 4, 'green', [
+    sol(1150, 'green'),
+    E(540, 370, O.tag('9,99 €', { w: 380 }), { a: 'pop', sfx: 'pop' }),
+    E(540, 500, regle(), { a: 'left', d: .15, sfx: 'swish' }),
+    A(320, 1150, { ...CH1, h: 620, x: -420, dir: 1, k: [{ d: 0, x: 0, dur: .5 }, { d: .55, p: 'montre', dir: 0, o: { gy: -6 } }] }),
+    A(760, 1150, { ...CH2, h: 620, tient: 'stylo:feuille', x: 420, dir: -1, k: [{ d: .06, x: 0, dur: .5 }, { d: .62, p: 'ecrit', dir: 0 }] }),
+    E(540, 1270, Tx('MESURÉ', 150, 'var(--a1)'), { a: 'up', d: .15 }),
+  ]);
+  // « en 2005 » : elle montre l'année, il écrit puis brandit sa feuille
+  S(58, 4, 'yellow', [
+    sol(1250, 'yellow'),
+    E(540, 400, Tx(cnt({ from: 1990, to: 2005, dur: .5, sfx: 'tick' }), 300), { a: 'pop' }),
+    A(300, 1250, { ...CH1, h: 680, k: [{ d: 0, p: 'leve', o: { gy: -7 } }, { w: 60, p: 'montre', act: 'hoche' }] }),
+    A(780, 1250, { ...CH2, h: 680, tient: 'stylo:feuille', k: [{ d: 0, p: 'ecrit' }, { w: 60, d: .2, p: 'leveG', o: { bc: .9 } }] }),
+  ]);
+  // elle présente le panneau et tape sur le chiffre de gauche
+  S(62, 4, 'green', [
+    sol(1150, 'green'),
+    E(700, 720, panneau(), { a: 'right', sfx: 'pop' }),
+    A(290, 1150, { ...CH1, h: 620, k: [{ d: 0, p: 'regarde' }, { w: 63, p: 'montre' }, { w: 64, d: -.05, main: vers(290, 1150, 620, 452, 700), act: 'tap', o: { gx: 8, bc: .9, bo: .4 } }, { w: 66, p: 'fier', o: { gx: 0 } }] }),
+    E(540, 310, Tx("L'EFFET DU CHIFFRE", 100), { a: 'down', d: .1, dist: 200 }),
+    E(540, 1270, Tx('DE GAUCHE', 150, 'var(--a1)'), { a: 'up', w: 65, sfx: 'stamp' }),
+  ]);
+  // « Et il a une règle » : il désigne le livre
+  S(67, 4, 'yellow', [
+    sol(1150, 'yellow'),
+    E(730, 660, O.book('RÈGLE', { w: 330 }), { a: 'drop', d: .05, sfx: 'thud', rot: 4 }),
+    A(310, 1150, { ...CH2, h: 640, k: [{ d: 0, p: 'regarde', o: { gy: -5 } }, { w: 69, p: 'montre', act: 'hoche' }] }),
+    E(540, 1270, Tx('UNE RÈGLE', 150, 'var(--a1)'), { a: 'stamp', w: 70, sfx: 'stamp' }),
+  ]);
+  // le premier chiffre bascule de 4 à 3 : elle tape la carte, ils sautent
+  S(72, 4, 'green', [
+    sol(1150, 'green'),
+    E(420, 520, O.rect(250, 380, P.navy, 28), { a: 'pop', sfx: 'click' }),
+    E(420, 520, Tx('4', 300, '#FFFFFF'), { a: 'none', hw: 78, hd: -.06, cut: false }),
+    E(420, 520, Tx('3', 300, P.yellow), { a: 'down', dist: 300, w: 78, sfx: 'click', cut: false }),
+    E(700, 520, Tx(',00', 300), { a: 'none', hw: 78, hd: -.06 }),
+    E(700, 520, Tx(',99', 300), { a: 'down', dist: 300, w: 78, d: .05 }),
+    A(170, 1150, { ...CH1, h: 520, k: [{ d: 0, p: 'montre', o: { gy: -5 } }, { w: 74, p: 'montre', act: 'hoche', o: { gx: 0, gy: 0 } }, { w: 78, d: -.2, main: vers(170, 1150, 520, 300, 745), act: 'tap', o: { gx: 8, gy: -5 } }, { w: 80, p: 'joie', act: 'saut' }] }),
+    A(880, 1150, { ...CH2, h: 520, k: [{ d: .1, p: 'croise' }, { w: 76, p: 'regardeG', o: { gy: -6 } }, { w: 80, d: .08, p: 'leveG', o: { bc: 1 } }] }),
+    E(540, 1270, Tx('LE 1ER CHIFFRE', 140, 'var(--a1)'), { a: 'stamp', w: 77, sfx: 'stamp' }),
+  ]);
+  // « Entre 3,60 » : le client arrive dans le rayon
+  S(81, 4, 'cream', [
+    sol(1150, 'cream'),
+    E(690, 400, rail(520), { a: 'none', cut: false }),
+    E(690, 540, O.tag('3,60 €', { w: 460, fill: P.navy, ink: P.cream }), { a: 'drop', sfx: 'thud', loop: 'swing', amp: 2, per: 1.3 }),
+    A(280, 1150, { ...HERO, h: 640, x: -420, dir: 1, k: [{ d: 0, x: 0, dur: .6, dir: .6 }, { d: .66, p: 'regarde', o: { gy: -6 }, dir: 0 }, { w: 82, d: .35, p: 'pense' }] }),
+  ]);
+  // « et 3,59 » : la seconde étiquette tombe, il se penche
+  S(83, 4, 'green', [
+    sol(1150, 'green'),
+    E(330, 440, O.tag('3,60 €', { w: 440 }), { a: 'none' }),
+    E(330, 690, O.tag('3,59 €', { w: 440, fill: P.yellow }), { a: 'drop', w: 84, sfx: 'thud' }),
+    A(790, 1150, { ...HERO, h: 640, k: [{ d: 0, p: 'regardeG', o: { gy: -7 } }, { w: 84, d: .3, p: 'pencheG', o: { gy: -2 } }] }),
+    E(540, 1270, Tx('3 = 3', 150, 'var(--a1)'), { a: 'pop', w: 84, d: .75, sfx: 'pop' }),
+  ]);
+  // « tu ne sens rien » : il hausse les épaules, croise les bras
+  S(85, 4, 'yellow', [
+    sol(1200, 'yellow'),
+    A(540, 1200, { ...HERO, h: 760, k: [{ d: 0, p: 'hausse' }, { w: 87, d: .05, p: 'croise', act: 'non', o: { eo: .7, bc: -.1 } }] }),
+    E(540, 330, Tx('RIEN.', 240), { a: 'stamp', w: 88, sfx: 'stamp' }),
+  ]);
+  // « Entre 4 euros et 3,99 » : la nouvelle étiquette tombe, il sursaute et sourit
+  S(89, 4, 'cream', [
+    sol(1150, 'cream'),
+    E(330, 440, O.tag('4,00 €', { w: 440, fill: P.navy, ink: P.cream }), { a: 'drop', sfx: 'thud' }),
+    E(330, 690, O.tag('3,99 €', { w: 440, fill: P.coral, ink: '#FFFFFF' }), { a: 'drop', w: 92, sfx: 'thud' }),
+    A(790, 1150, { ...HERO, h: 640, k: [{ d: 0, p: 'regardeG', o: { gy: -7 } }, { w: 91, p: 'pense', o: { gx: -6 } }, { w: 92, d: .25, p: 'surpris', act: 'sursaut', o: { gx: -8 } }, { w: 92, d: .8, p: 'pencheG', o: { bc: .9, bo: .4 } }] }),
+    E(540, 1270, Tx('4 DEVIENT 3', 140, 'var(--a1)'), { a: 'up', w: 92, d: .3, sfx: 'pop' }),
+  ]);
+  // « tu sens une vraie baisse » : la courbe plonge, il saute de joie
+  S(93, 4, 'green', [
+    sol(1150, 'green'),
+    E(700, 580, O.line('M20,30 C220,30 260,60 320,170 S440,440 620,460', { w: 440, vw: 640, vh: 490, col: P.coral, sw: 34, draw: { dur: .7, sfx: 'fall' } }), { a: 'none' }),
+    E(860, 330, O.coin('1', { w: 150 }), { a: 'spin', d: .5, sfx: 'coin' }),
+    A(300, 1150, { ...HERO, h: 640, k: [{ d: 0, p: 'regarde', o: { gy: -4 } }, { w: 94, p: 'joie', act: 'saut', n: 2 }] }),
+    E(540, 1270, Tx('VRAIE BAISSE', 150, 'var(--a1)'), { a: 'stamp', w: 96, sfx: 'stamp' }),
+  ]);
 
   /* ===== SCÈNE 5 — LA LÉGENDE ===== */
-  shot({ w: 98, bg: 'cream', scene: 5, html: [
-    E(540, 480, Tx("D'OÙ VIENT", 210), { a: 'down' }),
-    E(540, 730, Tx('CETTE HABITUDE', 150, 'var(--a1)'), { a: 'up', w: 100 }),
-    E(290, 1090, Tx('?', 320), { w: 101, rot: -12, sfx: 'pop' }),
-    E(540, 1070, Tx('?', 320, 'var(--a2)'), { w: 101, d: .3, sfx: 'pop' }),
-    E(790, 1090, Tx('?', 320, 'var(--a1)'), { w: 101, d: .6, rot: 12, sfx: 'pop' }),
-  ] });
-  shot({ w: 102, bg: 'navy', scene: 5, html: [
-    E(540, 760, O.burst({ w: 1150, n: 14 }), { a: 'pop', loop: 'spin', per: 9, cut: false }),
-    E(540, 760, O.scroll({ w: 900, txt: 'LÉGENDE' }), { a: 'pop', w: 103, sfx: 'swish' }),
-  ] });
-  shot({ w: 106, bg: 'yellow', scene: 5, html: [
-    E(540, 600, Tx('XIX<span style="font-size:.45em;vertical-align:.95em">E</span>', 460), { a: 'stamp', sfx: 'stamp' }),
-    E(540, 970, Tx('SIÈCLE', 240, 'var(--a1)'), { a: 'up', w: 107 }),
-  ] });
-  shot({ w: 108, bg: 'green', scene: 5, html: [
-    E(320, 860, O.person({ w: 360, hat: true }), { a: 'pop', sfx: 'pop' }),
-    E(760, 860, O.person({ w: 360, hat: true }), { a: 'pop', d: .14 }),
-    E(540, 1240, Tx('LES PATRONS', 140, 'var(--a1)'), { a: 'up', w: 109 }),
-    E(540, 400, Tx('!', 360, 'var(--a2)'), { a: 'stamp', w: 111, sfx: 'stamp' }),
-  ] });
-  shot({ w: 112, bg: 'coral', scene: 5, html: [
-    E(350, 760, O.person({ w: 380, fill: P.cream }), { a: 'up' }),
-    E(730, 780, O.register({ w: 440, fill: P.yellow }), { a: 'pop', d: .14, sfx: 'pop' }),
-    E(540, 1000, O.rect(940, 90, P.navy, 14), { a: 'none' }),
-    E(540, 1200, Tx('LES CAISSIERS', 140, 'var(--a1)'), { a: 'up', w: 113 }),
-  ] });
-  shot({ w: 115, bg: 'cream', scene: 5, html: [
-    E(540, 905, O.drawer({ w: 560 }), { a: 'none', m: [{ w: 117, dy: 150, dur: .25, sfx: 'kaching' }] }),
-    E(540, 680, O.register({ w: 760 }), { a: 'pop', sfx: 'pop' }),
-    E(540, 1230, Tx('OUVRIR LE TIROIR', 110), { a: 'up', w: 115, d: .15 }),
-  ] });
-  shot({ w: 118, bg: 'navy', scene: 5, html: [
-    E(540, 1180, O.drawer({ w: 760 }), { a: 'none' }),
-    E(540, 1090, O.coin('1', { w: 200 }), { a: 'none', m: [{ w: 119, dy: -590, s: 1.7, dur: .5, sfx: 'coin' }] }),
-    E(540, 870, Tx('1 CENTIME', 200, 'var(--a1)'), { a: 'stamp', w: 121, sfx: 'stamp' }),
-  ] });
-  shot({ w: 122, bg: 'yellow', scene: 5, html: [
-    E(540, 450, O.receipt({ w: 320 }), { a: 'up', dist: 420, w: 124, sfx: 'print' }),
-    E(540, 900, O.register({ w: 660 }), { a: 'none' }),
-    E(540, 1250, Tx('VENTE ENREGISTRÉE', 100), { a: 'up', w: 124, d: .25, dist: 200 }),
-  ] });
-  shot({ w: 127, bg: 'coral', scene: 5, html: [
-    E(330, 900, O.person({ w: 520, fill: P.cream }), { a: 'none' }),
-    E(330, 1110, O.rect(170, 130, T.cream2, 16), { a: 'none', cut: false }),
-    E(830, 640, O.bill({ w: 380 }), { a: 'right', m: [{ w: 129, dx: -490, dy: 420, s: .5, r: -28, dur: .45, e: 'inOut', sfx: 'swish' }] }),
-    E(540, 820, O.cross({ w: 680, col: P.navy, draw: { w: 131, sfx: 'buzz' } }), { a: 'none', w: 131, loop: 'shake', lw: 131, ld: .25, ldur: .3, amp: 8 }),
-    E(540, 300, Tx('INTERDIT', 180, 'var(--a1)'), { a: 'stamp', w: 131, d: .25 }),
-  ] });
-  shot({ w: 132, bg: 'green', scene: 5, html: [
-    E(190, 380, O.burst({ w: 240, n: 8 }), { a: 'spin', d: .15, loop: 'spin', per: 5, cut: false }),
-    E(890, 1170, O.burst({ w: 240, n: 8, col: P.coral }), { a: 'spin', d: .35, loop: 'spin', per: 5, cut: false }),
-    E(540, 620, Tx('JOLIE', 280), { a: 'pop', sfx: 'pop' }),
-    E(540, 910, Tx('HISTOIRE', 280, 'var(--a1)'), { a: 'pop', w: 133 }),
-  ] });
-  shot({ w: 134, bg: 'cream', scene: 5, html: [
-    E(540, 760, O.scroll({ w: 860 }), { a: 'none', m: [{ w: 135, d: .16, r: 3, dur: .08 }, { w: 135, d: .26, r: 0, dur: .12 }] }),
-    E(540, 760, Tx('?', 260, P.navy), { a: 'pop', hw: 135, cut: false }),
-    E(540, 770, O.stamp('JAMAIS PROUVÉE', { w: 900, fs: 100, h: 230 }), { a: 'stamp', w: 135, rot: -10, sfx: 'stamp' }),
-  ] });
+  // « D'où vient cette habitude ? » : il cherche
+  S(98, 5, 'yellow', [
+    sol(1160, 'yellow'),
+    E(245, 610, Tx('?', 230, 'var(--a2)'), { a: 'pop', w: 101, rot: -12, sfx: 'pop' }),
+    E(835, 610, Tx('?', 230, 'var(--a1)'), { a: 'pop', w: 101, d: .2, rot: 12, sfx: 'pop' }),
+    A(540, 1160, { ...HERO, h: 700, k: [{ d: 0, p: 'pense' }, { w: 100, p: 'hausse' }, { w: 101, d: .25, p: 'pense', o: { gx: 5 } }] }),
+    E(540, 300, Tx("D'OÙ VIENT", 110), { a: 'down', dist: 200 }),
+    E(540, 1270, Tx('CETTE HABITUDE', 130, 'var(--a1)'), { a: 'up', w: 100 }),
+  ]);
+  // « Une légende raconte » : il présente le parchemin
+  S(102, 5, 'cream', [
+    sol(1150, 'cream'),
+    E(640, 470, O.scroll({ w: 560, txt: 'LÉGENDE', fs: 130 }), { a: 'pop', w: 103, sfx: 'swish' }),
+    A(270, 1150, { ...HERO, h: 600, k: [{ d: 0, p: 'regarde', o: { gy: -6 } }, { w: 103, p: 'montre', act: 'hoche' }] }),
+    E(540, 1270, Tx('ON RACONTE QUE…', 120), { a: 'up', d: .2 }),
+  ]);
+  // « qu'au XIXe siècle » : le patron entre, haut-de-forme et moustache
+  S(106, 5, 'green', [
+    sol(1230, 'green'),
+    E(540, 330, Tx('XIX<span style="font-size:.5em;vertical-align:.9em">E</span> SIÈCLE', 170), { a: 'stamp', sfx: 'stamp' }),
+    A(540, 1230, { ...PATRON, h: 680, x: -520, dir: 1, k: [{ d: 0, x: 0, dur: .6 }, { d: .64, p: 'fier', dir: 0 }] }),
+  ]);
+  // « les patrons voulaient forcer » : l'un ordonne du doigt, l'autre approuve
+  S(108, 5, 'yellow', [
+    sol(1280, 'yellow'),
+    A(310, 1280, { ...PATRON, h: 680, k: [{ d: 0, p: 'montre', o: { sa: -7, bc: -.3 } }, { w: 111, p: 'tend', act: 'tap', o: { sa: -7, bc: -.3 } }] }),
+    A(770, 1280, { ...PATRON2, h: 680, k: [{ d: .1, p: 'croise' }, { w: 110, p: 'croise', act: 'hoche', o: { sa: -5 } }] }),
+    E(540, 330, Tx('LES PATRONS', 170, 'var(--a1)'), { a: 'down', d: .08, dist: 200, sfx: 'pop' }),
+  ]);
+  // « les caissiers à ouvrir le tiroir » : le caissier arrive, tape sur la caisse, le tiroir sort
+  S(112, 5, 'cream', [
+    sol(1150, 'cream'),
+    E(780, 815, O.drawer({ w: 260 }), { a: 'none', m: [{ w: 117, dy: 78, dur: .25, sfx: 'kaching' }] }),
+    E(780, 735, O.register({ w: 300 }), { a: 'pop', sfx: 'pop' }),
+    E(780, 1035, comptoir(), { a: 'none' }),
+    A(420, 1150, { ...CAIS, h: 640, x: -480, dir: 1, k: [{ d: 0, x: 0, dur: .55, dir: .6 }, { w: 114, main: vers(420, 1150, 640, 632, 770), act: 'tap', o: { gx: 8, gy: 2 } }, { w: 116, d: .05, main: vers(420, 1150, 640, 632, 770), act: 'tap', o: { gx: 8, gy: 2, pen: 4 } }, { w: 117, d: .08, p: 'surpris', act: 'sursaut', o: { gx: 8, gy: 6 } }] }),
+    E(540, 1270, Tx('OUVRIR LE TIROIR', 110), { a: 'up', w: 115 }),
+  ]);
+  // « pour rendre un centime » : la pièce passe de sa main à celle de la cliente
+  S(118, 5, 'green', [
+    sol(1150, 'green'),
+    E(486, 800, O.coin('1', { w: 90 }), { a: 'pop', d: .1, m: [{ w: 119, dx: 112, dy: -50, dur: .22, e: 'outCubic', sfx: 'coin' }, { w: 119, d: .22, dx: 122, dy: 6, dur: .2, e: 'lin' }] }),
+    A(250, 1150, { ...CAIS, h: 620, k: [{ d: 0, p: 'tend', o: { gx: 6 } }, { w: 120, d: .1, p: 'debout', act: 'hoche', o: { gx: 6, bc: .8 } }] }),
+    A(830, 1150, { ...CLIENTE, h: 620, k: [{ d: 0, p: 'tendG' }, { w: 120, d: .1, p: 'tendG', o: { eo: 1.35, sl: 9, gx: -7, gy: 6, tete: -8 } }, { w: 121, d: .3, p: 'tendG', o: { bc: 1, bo: .4 } }] }),
+    E(540, 330, Tx('1 CENTIME', 180, 'var(--a1)'), { a: 'stamp', w: 121, sfx: 'stamp' }),
+  ]);
+  // « donc à enregistrer la vente » : il tape, le ticket sort, le patron approuve
+  S(122, 5, 'yellow', [
+    sol(1150, 'yellow'),
+    E(350, 545, O.receipt({ w: 130 }), { a: 'up', dist: 180, w: 124, sfx: 'print' }),
+    E(300, 735, O.register({ w: 300 }), { a: 'none' }),
+    E(300, 1035, comptoir(), { a: 'none' }),
+    A(620, 1150, { ...CAIS, h: 640, k: [{ d: 0, p: 'regardeG' }, { w: 124, d: -.2, mainG: vers(620, 1150, 640, 462, 775), o: { gx: -8, gy: 2, bc: .8 } }, { w: 126, p: 'fier' }] }),
+    A(870, 1150, { ...PATRON, h: 640, k: [{ d: .1, p: 'croise', o: { gx: -7 } }, { w: 124, d: .3, p: 'croise', act: 'hoche', o: { gx: -7, bc: .9 } }] }),
+    E(540, 1270, Tx('VENTE ENREGISTRÉE', 100), { a: 'up', d: .2, dist: 200 }),
+  ]);
+  // « au lieu d'empocher le billet » : il cache le billet contre lui, le patron surgit
+  S(127, 5, 'cream', [
+    sol(1320, 'cream'),
+    A(360, 1320, { ...CAIS, h: 800, tient: 'billet', k: [{ d: 0, p: 'tend', o: { gx: -8, sa: -5, bc: .5 } }, { w: 129, p: 'cache', o: { gx: 8 } }, { w: 131, p: 'surpris', act: 'sursaut', o: { gx: 8 } }] }),
+    A(830, 1320, { ...PATRON, h: 800, x: 460, dir: -1, k: [{ w: 130, d: -.15, x: 0, dur: .4, dir: -.6 }, { w: 131, d: .05, p: 'montreG', o: { sa: -8, bc: -.6, gx: -7 } }] }),
+    E(540, 310, Tx('INTERDIT', 150, 'var(--a1)'), { a: 'stamp', w: 130, sfx: 'buzz' }),
+  ]);
+  // « Jolie histoire. » : le client applaudit des deux bras
+  S(132, 5, 'green', [
+    sol(1200, 'green'),
+    E(170, 620, O.burst({ w: 220, n: 8 }), { a: 'spin', d: .15, loop: 'spin', per: 5, cut: false }),
+    E(900, 760, O.burst({ w: 200, n: 8, col: P.coral }), { a: 'spin', d: .35, loop: 'spin', per: 5, cut: false }),
+    A(540, 1200, { ...HERO, h: 720, k: [{ d: 0, p: 'fier', o: { bc: 1 } }, { w: 133, p: 'joie', act: 'hoche', o: { bo: .8 } }, { w: 133, d: .5, p: 'fier', o: { bc: 1, tete: 8 } }] }),
+    E(540, 320, Tx('JOLIE HISTOIRE', 130), { a: 'pop', sfx: 'pop' }),
+  ]);
+  // « Jamais prouvée. » : il hausse les épaules devant le parchemin
+  S(134, 5, 'yellow', [
+    sol(1150, 'yellow'),
+    E(700, 540, O.scroll({ w: 480, txt: '?', fs: 200 }), { a: 'none', m: [{ w: 135, d: .16, r: 4, dur: .08 }, { w: 135, d: .26, r: 0, dur: .12 }] }),
+    A(260, 1150, { ...HERO, h: 620, k: [{ d: 0, p: 'regarde', o: { gy: -5 } }, { w: 135, d: -.1, p: 'hausse', act: 'non' }] }),
+    E(540, 1270, Tx('JAMAIS PROUVÉE', 130, 'var(--a1)'), { a: 'stamp', w: 135, sfx: 'stamp' }),
+  ]);
 
   /* ===== SCÈNE 6 — L'EXPÉRIENCE DE 2003 ===== */
-  shot({ w: 136, bg: 'navy', scene: 6, html: [
-    E(540, 620, O.clipboard({ w: 440 }), { a: 'pop', sfx: 'pop' }),
-    E(540, 660, O.stamp('PROUVÉ', { w: 640, fs: 150 }), { a: 'stamp', w: 139, rot: -8, sfx: 'stamp' }),
-    E(540, 1160, Tx('PLUS ÉTRANGE', 180, 'var(--a1)'), { a: 'pop', w: 141, sfx: 'pop', loop: 'swing', amp: 2.5, per: .5 }),
-  ] });
-  shot({ w: 143, bg: 'yellow', scene: 6, html: [
-    E(540, 740, Tx(cnt({ from: 1990, to: 2003, d: .2, dur: .5, sfx: 'tick' }), 440), { a: 'pop', m: [{ w: 144, d: .5, s: 1.08, dur: .2 }, { w: 144, d: .72, s: 1, dur: .2 }] }),
-    E(540, 1010, O.line('M20,20 H780', { w: 800, vw: 800, vh: 40, col: P.coral, sw: 30, draw: { w: 144, d: .25, dur: .3 } }), { a: 'none', cut: false }),
-  ] });
-  const cher2 = () => O.person({ w: 360, fill: P.navy, coat: true, ink: P.cream });
-  shot({ w: 145, bg: 'coral', scene: 6, html: [
-    E(320, 780, cher2(), { a: 'pop', sfx: 'pop' }),
-    E(760, 780, cher2(), { a: 'pop', w: 146, sfx: 'pop' }),
-    E(540, 1180, O.clipboard({ w: 220 }), { a: 'up', w: 147 }),
-  ] });
-  shot({ w: 148, bg: 'cream', scene: 6, html: [
-    E(540, 620, O.catalogue({ w: 540 }), { a: 'drop', sfx: 'thud', m: [{ w: 149, d: .3, r: -4, dur: .3 }] }),
-    E(540, 1190, Tx('DE VÊTEMENTS', 150), { a: 'up', w: 150 }),
-  ] });
-  shot({ w: 152, bg: 'green', scene: 6, html: [
-    E(540, 690, O.shirt({ w: 620 }), { a: 'pop', sfx: 'pop' }),
-    E(540, 1190, Tx('MÊME ARTICLE', 170, 'var(--a1)'), { a: 'up', w: 153 }),
-  ] });
-  const t3 = (k, o = {}) => O.tag(['- CHER', '…9', '+ CHER'][k], { w: 310, fs: 110, fill: k === 1 ? P.yellow : P.cream, ...o });
-  shot({ w: 154, bg: 'navy', scene: 6, html: [
-    E(200, 520, O.shirt({ w: 250 }), { a: 'none' }), E(540, 520, O.shirt({ w: 250 }), { a: 'none' }), E(880, 520, O.shirt({ w: 250 }), { a: 'none' }),
-    E(200, 800, t3(0), { a: 'pop', sfx: 'pop' }),
-    E(540, 800, t3(1), { a: 'pop', w: 155, sfx: 'pop' }),
-    E(880, 800, t3(2), { a: 'pop', w: 156, sfx: 'pop' }),
-    E(540, 1150, Tx('3 PRIX', 240, 'var(--a1)'), { a: 'stamp', w: 155, d: .05 }),
-  ] });
-  const fan = (dx, d) => ({ a: 'pop', m: [{ w: 158, d, dx, dy: 210, dur: .4, e: 'inOut', sfx: d ? undefined : 'swish' }] });
-  shot({ w: 156, bg: 'yellow', scene: 6, html: [
-    E(200, 940, O.person({ w: 250 }), { a: 'none' }), E(540, 940, O.person({ w: 250 }), { a: 'none' }), E(880, 940, O.person({ w: 250 }), { a: 'none' }),
-    E(540, 400, O.catalogue({ w: 210 }), fan(-340, 0)),
-    E(540, 400, O.catalogue({ w: 210, fill: P.green }), fan(340, .2)),
-    E(540, 400, O.catalogue({ w: 210, fill: P.navy }), fan(0, .1)),
-    E(540, 1240, Tx('3 CATALOGUES', 130), { a: 'up', w: 158, d: .3, dist: 200 }),
-  ] });
-  shot({ w: 160, bg: 'coral', scene: 6, html: [
-    E(200, 820, t3(0), { a: 'pop', sfx: 'pop' }),
-    E(880, 820, t3(2), { a: 'pop', d: .16 }),
-    E(540, 820, t3(1), { a: 'pop', d: .08, m: [{ w: 163, dy: -190, s: 1.5, dur: .35, sfx: 'rise' }] }),
-    E(540, 350, O.arrow({ w: 200, fill: P.navy }), { a: 'down', w: 163, d: .15, rot: 90 }),
-    E(540, 1160, Tx('LE MILIEU', 180, 'var(--a1)'), { a: 'up', w: 163 }),
-  ] });
-  shot({ w: 165, bg: 'cream', scene: 6, html: [
-    E(540, 470, O.tag('…9', { w: 760, fill: P.yellow }), { a: 'pop' }),
-    E(540, 1040, Tx('9', 580, 'var(--a1)'), { a: 'stamp', w: 167, sfx: 'stamp' }),
-  ] });
-  const lab = (x, s) => E(x, 1125, Tx(s, 64, 'var(--ink)', { font: 'inter' }), { a: 'fade', cut: false });
-  shot({ w: 168, bg: 'green', scene: 6, html: [
-    E(240, 1070 - 165, O.bar(330, { w: 220, grow: { w: 169 } }), { a: 'none' }),
-    E(840, 1070 - 150, O.bar(300, { w: 220, grow: { w: 169, d: .1 } }), { a: 'none' }),
-    E(540, 1070 - 320, O.bar(640, { w: 220, fill: P.yellow, grow: { w: 170, dur: .6, sfx: 'rise' } }), { a: 'none' }),
-    lab(240, '- CHER'), lab(540, '…9'), lab(840, '+ CHER'),
-    E(540, 320, O.crown({ w: 230 }), { a: 'drop', w: 174, dur: .45, sfx: 'ding' }),
-    E(540, 1250, Tx('VEND LE PLUS', 130, 'var(--a1)'), { a: 'up', w: 172, dist: 200 }),
-  ] });
-  shot({ w: 175, bg: 'navy', scene: 6, html: [
-    E(270, 1000, O.bar(300, { w: 220, grow: { d: .0, dur: .01 } }), { a: 'none' }),
-    E(810, 850, O.bar(600, { w: 220, fill: P.yellow, grow: { d: .0, dur: .01 } }), { a: 'none' }),
-    E(270, 740, t3(0, { w: 380 }), { a: 'pop', loop: 'shake', lw: 180, ldur: .45, amp: 7 }),
-    E(810, 440, t3(1, { w: 380 }), { a: 'pop', d: .08 }),
-    E(540, 700, Tx('&lt;', 300, 'var(--a2)'), { a: 'stamp', w: 176, sfx: 'stamp' }),
-    E(540, 1250, Tx('PLUS CHER, PLUS VENDU', 96, 'var(--a1)'), { a: 'up', w: 178, dist: 200 }),
-  ] });
+  // « Ce qui est prouvé est plus étrange. En 2003, » : il montre le dossier tamponné, s'interroge, l'année arrive
+  S(136, 6, 'cream', [
+    sol(1150, 'cream'),
+    E(720, 620, O.clipboard({ w: 260 }), { a: 'pop', d: .1, sfx: 'pop', hw: 143, hd: -.06 }),
+    E(720, 640, O.stamp('PROUVÉ', { w: 440, fs: 150 }), { a: 'stamp', w: 139, rot: -8, sfx: 'stamp', hw: 143, hd: -.06 }),
+    E(720, 620, Tx(cnt({ from: 1990, to: 2003, w: 143, d: .1, dur: .5, sfx: 'tick' }), 240), { a: 'pop', w: 143 }),
+    A(290, 1150, { ...HERO, h: 640, x: -420, dir: 1, k: [{ d: 0, x: 0, dur: .55, dir: .6 }, { w: 139, p: 'montre', act: 'hoche', dir: 0 }, { w: 141, p: 'pense' }, { w: 142, d: .3, p: 'penche', o: { sl: 10, eo: 1.2 } }, { w: 143, d: .1, p: 'regarde', o: { gy: -5, eo: 1.2, sl: 8 } }, { w: 144, d: .25, p: 'montre', o: { bc: .8 } }] }),
+    E(540, 1270, Tx('PLUS ÉTRANGE', 140, 'var(--a1)'), { a: 'pop', w: 141, sfx: 'pop' }),
+  ]);
+  // « deux chercheurs testent » : ils entrent, l'un salue, l'autre note
+  S(145, 6, 'green', [
+    sol(1150, 'green'),
+    A(320, 1150, { ...CH3, h: 640, x: -420, dir: 1, k: [{ d: 0, x: 0, dur: .5 }, { d: .55, p: 'leveG', dir: 0 }] }),
+    A(760, 1150, { ...CH4, h: 640, tient: 'stylo:feuille', x: 420, dir: -1, k: [{ d: .08, x: 0, dur: .5 }, { d: .62, p: 'ecrit', dir: 0 }] }),
+    E(540, 330, Tx('2 CHERCHEURS', 150), { a: 'down', d: .1, dist: 200, sfx: 'pop' }),
+    E(540, 1270, Tx('UN TEST', 150, 'var(--a1)'), { a: 'up', w: 147, sfx: 'pop' }),
+  ]);
+  // « un catalogue de vêtements » : gros plan, il tient le catalogue
+  S(148, 6, 'yellow', [
+    sol(1320, 'yellow'),
+    E(740, 640, O.catalogue({ w: 330 }), { a: 'drop', sfx: 'thud', m: [{ w: 149, d: .3, r: -4, dur: .3 }] }),
+    A(320, 1320, { ...CH3, h: 860, k: [{ d: 0, p: 'regarde' }, { d: .4, main: vers(320, 1320, 860, 590, 770), o: { gx: 8, bc: .9 } }, { w: 150, d: .1, main: vers(320, 1320, 860, 590, 770), act: 'hoche', o: { gx: 0, bc: 1, bo: .4 } }] }),
+    E(540, 300, Tx('DE VÊTEMENTS', 120), { a: 'down', w: 150, dist: 200 }),
+  ]);
+  // « Même article, trois prix » : il regarde l'article, puis compte les trois étiquettes
+  S(152, 6, 'cream', [
+    sol(1150, 'cream'),
+    E(700, 390, O.shirt({ w: 230, fill: '#5B3BF5' }), { a: 'pop', sfx: 'pop' }),
+    E(700, 940, t3(2), { a: 'left', w: 156 }),
+    E(700, 780, t3(1), { a: 'right', w: 155, sfx: 'pop' }),
+    E(700, 620, t3(0), { a: 'left', w: 154, sfx: 'pop' }),
+    A(240, 1150, { ...HERO, h: 620, k: [{ d: 0, p: 'regarde', o: { gy: -8 } }, { w: 153, p: 'montre' }, { w: 153, d: .5, p: 'pense' }, { w: 155, p: 'surpris', o: { gx: 8, gy: 3 } }] }),
+    E(540, 1270, Tx('MÊME ARTICLE', 140, 'var(--a1)'), { a: 'up', d: .1 }),
+  ]);
+  // « selon le catalogue reçu » : trois clients, trois catalogues qui leur tombent dans les mains
+  const fan = (dx, d) => ({ a: 'pop', m: [{ w: 158, d, dx, dy: 550, dur: .4, e: 'inOut', sfx: d ? undefined : 'swish' }] });
+  const lit = { aD: 30, fD: -110, aG: 30, fG: -110, gy: 8, gx: 0, tete: 0, bc: .5 };
+  S(157, 6, 'green', [
+    sol(1150, 'green'),
+    A(200, 1150, { ...ET1, h: 520, k: [{ d: 0, p: 'regarde', o: { gy: -8 } }, { w: 158, d: .2, p: 'debout', o: lit }, { w: 159, d: .2, p: 'debout', act: 'hoche', o: { ...lit, bc: .9 } }] }),
+    A(540, 1150, { ...HERO, h: 520, k: [{ d: 0, p: 'debout', o: { gy: -9 } }, { w: 158, d: .3, p: 'debout', o: lit }, { w: 159, d: .35, p: 'debout', o: { ...lit, sl: 8, eo: 1.2 } }] }),
+    A(880, 1150, { ...ET3, h: 520, k: [{ d: 0, p: 'regardeG', o: { gy: -8 } }, { w: 158, d: .4, p: 'debout', o: lit }, { w: 159, d: .5, p: 'debout', act: 'hoche', o: lit }] }),
+    E(540, 380, O.catalogue({ w: 150 }), fan(-340, 0)),
+    E(540, 380, O.catalogue({ w: 150 }), fan(340, .2)),
+    E(540, 380, O.catalogue({ w: 150, fill: P.navy }), fan(0, .1)),
+    E(540, 1270, Tx('3 CATALOGUES', 130, 'var(--a1)'), { a: 'up', d: .15, dist: 200 }),
+  ]);
+  // « Le prix du milieu finit par un 9. » : il longe les trois étiquettes et s'arrête sous celle du milieu
+  S(160, 6, 'yellow', [
+    sol(1150, 'yellow'),
+    E(540, 350, rail(860), { a: 'none', cut: false }),
+    E(220, 470, t3(0, { w: 230 }), { a: 'down', dist: 200, sfx: 'pop' }),
+    E(850, 470, t3(2, { w: 230 }), { a: 'down', d: .16, dist: 200 }),
+    E(540, 470, t3(1, { w: 230 }), { a: 'down', d: .08, dist: 200, m: [{ w: 163, dy: -10, s: 1.4, dur: .35, sfx: 'rise' }] }),
+    A(540, 1150, { ...HERO, h: 600, x: -400, dir: 1, k: [{ d: .1, x: 0, dur: .6, dir: .6 }, { w: 163, p: 'leve', dir: 0, o: { gy: -8 } }, { w: 165, p: 'montre', act: 'hoche', o: { gx: 0, gy: 0 } }, { w: 167, p: 'leve', o: { bc: 1, bo: .6, gy: -6 } }] }),
+    E(540, 1270, Tx('FINIT PAR UN 9', 140, 'var(--a1)'), { a: 'stamp', w: 164, sfx: 'stamp' }),
+  ]);
+  // « Et c'est lui qui vend le plus. » : le podium ; la colonne du milieu monte avec le client, qui saute de joie
+  const monte = [{ w: 170, dy: -170, dur: .6, e: 'outCubic' }];
+  S(168, 6, 'green', [
+    E(220, 890 + 210, colonne('- CHER', '#F7F5FF', P.navy), { a: 'none' }),
+    E(850, 890 + 210, colonne('+ CHER', '#F7F5FF', P.navy), { a: 'none' }),
+    E(540, 890 + 210, colonne('…9', P.yellow, P.navy), { a: 'none', m: [{ ...monte[0], sfx: 'rise' }] }),
+    E(540, 1170, O.rect(1300, 340, P.navy, 0), { a: 'none', cut: false }),
+    A(220, 892, { ...ET1, h: 430, k: [{ d: 0, p: 'debout' }, { w: 170, d: .2, p: 'regarde', o: { gy: -8, sl: 9 } }, { w: 173, p: 'decu', o: { gx: 6 } }] }),
+    A(850, 892, { ...ET3, h: 430, k: [{ d: .1, p: 'debout' }, { w: 170, d: .3, p: 'regardeG', o: { gy: -8, sl: 9 } }, { w: 174, p: 'croise', o: { gx: -6, bc: -.5 } }] }),
+    A(540, 892, { ...HERO, h: 430, k: [{ d: 0, p: 'debout' }, { w: 170, p: 'surpris', o: { bc: .8 } }, { w: 172, p: 'joie', act: 'saut', n: 1 }] }, { m: monte }),
+    E(540, 1150, Tx('VEND LE PLUS', 150, P.yellow), { a: 'up', w: 172, dist: 200, sfx: 'ding' }),
+  ]);
+  // « Plus que le prix le moins cher. » : face à face devant leurs barres
+  S(175, 6, 'cream', [
+    sol(1150, 'cream'),
+    E(160, 1150 - 110, O.bar(220, { w: 140, fill: P.navy, grow: { d: .1 } }), { a: 'none' }),
+    E(880, 1150 - 300, O.bar(600, { w: 140, fill: P.green, grow: { d: .2, dur: .6 } }), { a: 'none' }),
+    E(175, 820, t3(0, { w: 240 }), { a: 'pop', loop: 'shake', lw: 180, ldur: .45, amp: 6 }),
+    E(830, 440, t3(1, { w: 250 }), { a: 'pop', d: .08 }),
+    A(420, 1150, { ...ET1, h: 560, k: [{ d: 0, p: 'regarde', o: { gy: -8 } }, { w: 178, p: 'surpris', act: 'sursaut', o: { gx: 8, gy: -6 } }, { w: 180, p: 'decu', act: 'non' }] }),
+    A(680, 1150, { ...HERO, h: 560, k: [{ d: .08, p: 'fier' }, { w: 176, p: 'leve', o: { bc: 1, gy: -7 } }, { w: 180, p: 'fier', act: 'hoche', o: { bc: 1 } }] }),
+    E(540, 1270, Tx('PLUS QUE LE MOINS CHER', 90, 'var(--a1)'), { a: 'stamp', w: 176, sfx: 'stamp' }),
+  ]);
 
   /* ===== SCÈNE 7 — BOUCLE ===== */
-  shot({ w: 182, bg: 'cream', scene: 7, html: [
-    E(540, 520, O.rect(940, 40, P.navy, 12), { a: 'left' }),
-    E(540, 330, Tx('LA PROCHAINE', 140, 'var(--a1)'), { a: 'down', w: 184 }),
-    E(240, 1030, O.person({ w: 320, fill: P.green }), { a: 'left', w: 183, sfx: 'pop' }),
-    E(690, 800, O.tag('9,99 €', { w: 540, fill: P.yellow }), { a: 'down', dist: 500, w: 186, org: '8% 50%', loop: 'swing', amp: 6, per: 1.1, sfx: 'swish' }),
-  ] });
-  shot({ w: 187, bg: 'coral', scene: 7, html: [
-    E(540, 330, O.eye({ w: 320, px: -.6 }), { a: 'pop', d: .05 }),
-    E(540, 780, Tx(`<span style="color:${P.yellow}">9</span>,99`, 440), { a: 'none' }),
-    E(310, 824, O.magnifier({ w: 460 }), { a: 'left', dist: 600, d: .08, sfx: 'whoosh', m: [{ w: 189, s: 1.12, dur: .25 }] }),
-    E(540, 1230, Tx('1ER CHIFFRE', 160, 'var(--a1)'), { a: 'stamp', w: 189, sfx: 'stamp' }),
-  ] });
-  shot({ w: 191, bg: 'navy', scene: 7, html: [
-    E(340, 620, O.disc({ w: 120 }), { a: 'pop', sfx: 'pop' }),
-    E(540, 620, O.disc({ w: 120 }), { a: 'pop', w: 192, sfx: 'pop' }),
-    E(740, 620, O.disc({ w: 120 }), { a: 'pop', w: 192, d: .28, sfx: 'pop' }),
-    E(540, 1010, Tx('?', 420, 'var(--a1)'), { a: 'pop', w: 192, d: .55, rot: 8, loop: 'swing', amp: 5, per: .9 }),
-  ] });
+  // « Alors devant la prochaine étiquette, » : il marche le long du rayon, l'étiquette descend, il s'arrête
+  S(182, 7, 'green', [
+    sol(1150, 'green'),
+    E(540, 410, O.rect(1000, 16, 'rgba(255,255,255,.45)', 8), { a: 'none', cut: false }),
+    E(700, 580, O.tag('9,99 €', { w: 440 }), { a: 'down', dist: 500, w: 186, org: '8% 50%', loop: 'swing', amp: 5, per: 1.1, sfx: 'swish' }),
+    A(290, 1150, { ...HERO, h: 660, x: -470, dir: 1, k: [{ d: 0, x: 0, dur: .8, dir: .6 }, { w: 185, p: 'regarde', o: { gy: -6 }, dir: 0 }, { w: 186, d: .3, p: 'penche', o: { gy: -5 } }] }),
+    E(540, 300, Tx('LA PROCHAINE', 120, 'var(--a1)'), { a: 'down', w: 184, dist: 200, sfx: 'pop' }),
+  ]);
+  // « regarde le premier chiffre. » : gros plan, il pose la loupe sur le 9
+  S(187, 7, 'cream', [
+    sol(1320, 'cream'),
+    E(720, 640, Tx(`<span style="color:${P.coral}">9</span>,99`, 260), { a: 'none' }),
+    E(505, 669, loupe(), { a: 'left', dist: 500, d: .08, sfx: 'whoosh', org: '60% 40%', m: [{ w: 189, s: 1.12, dur: .25 }] }),
+    A(200, 1320, { ...HERO, h: 860, k: [{ d: 0, main: vers(200, 1320, 860, 423, 772), o: { gx: 8, gy: -2, pen: 4 } }, { w: 189, main: vers(200, 1320, 860, 423, 772), act: 'hoche', o: { gx: 8, gy: -2, pen: 6, bc: .8 } }] }),
+    E(540, 300, Tx('1ER CHIFFRE', 130, 'var(--a1)'), { a: 'stamp', w: 189, sfx: 'stamp' }),
+  ]);
+  // « Et demande-toi… » : même cadre que le tout premier plan, le titre reste en suspens
+  S(191, 7, 'yellow', [
+    sol(1150, 'yellow'),
+    E(725, 490, O.tag('9,99 €', { w: 460 }), { a: 'none', rot: -4, loop: 'swing', amp: 2.5, per: 1.4 }),
+    A(270, 1150, { ...HERO, h: 700, k: [{ d: 0, p: 'regarde', o: { gy: -6 } }, { w: 192, p: 'pense' }] }),
+    E(440, 1270, O.disc({ w: 70, fill: P.coral }), { a: 'pop', sfx: 'pop' }),
+    E(540, 1270, O.disc({ w: 70, fill: P.coral }), { a: 'pop', w: 192, sfx: 'pop' }),
+    E(640, 1270, O.disc({ w: 70, fill: P.coral }), { a: 'pop', w: 192, d: .28, sfx: 'pop' }),
+  ]);
 })();
