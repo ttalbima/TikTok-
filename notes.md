@@ -161,3 +161,5 @@
 - 05/12/2026 : le propriétaire préfère la 2D à la 3D (dit après avoir vu l essai 3D). On reste en 2D avec les personnages ; ne pas reproposer la 3D.
 
 - 05/12/2026 : deux essais de format en 2D, avec les voix existantes (aucun crédit) : `essais/test-ecran/` (début de la 003, la carte devient un écran de jeu, chrono, main du spectateur qui coche) et `essais/pov/` (passage de la 009 vu par les yeux du spectateur : ses mains tiennent billet, portefeuille, carte). En attente de l avis du propriétaire.
+
+- 05/12/2026 : 013 v6 et 008 v6 refaites avec les personnages (plans précédents : `plans-v5.js`), voix inchangée. Dans les fiches, « vidéo similaire » YouTube = la plus proche par le sujet (remarque du propriétaire : varier).
