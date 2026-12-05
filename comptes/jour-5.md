@@ -5,12 +5,12 @@ Deux vidéos : **013 à 12 h**, **008 à 19 h**. Deux fichiers par vidéo : `…
 ## Réglages (identiques au jour 1)
 - **TikTok** : Tout le monde · commentaires et réutilisation activés · « Contenu généré par IA » activé · vérification des droits du son activée · importations de haute qualité activées · filigrane et « Contrôles du public » désactivés · aucune localisation.
 - **Instagram** : couverture importée depuis la pellicule · « Renommer l'audio » : `Les pièges de l'argent` · mention IA désactivée · « Importer dans la qualité optimale » activé · « Partager aussi sur » désactivé · rien d'autre.
-- **YouTube** : miniature importée · playlist `Les pièges de l'argent` · « Non, pas conçue pour les enfants » · Utilisation de l'IA : Non · catégorie Éducation · langue Français · Vidéo similaire : la vidéo publiée juste avant · Visibilité > Programmer.
+- **YouTube** : miniature importée · playlist `Les pièges de l'argent` · « Non, pas conçue pour les enfants » · Utilisation de l'IA : Non · catégorie Éducation · langue Français · Vidéo similaire : la plus proche par le sujet (013 → « Essai gratuit » ; 008 → « Plus que 2 en stock ») · Visibilité > Programmer.
 - **Après chaque mise en ligne** : sur Instagram et YouTube, écrire le commentaire indiqué et l'épingler (rien à poster sur TikTok) ; sur les trois réseaux, répondre aux commentaires de la première heure.
 
 ### Jour 5 — 12 h · 013 — Par mois ou par an
 
-**Fichiers :** TikTok et Shorts : `videos/013-par-mois-ou-par-an/livraison/013-par-mois-ou-par-an-v5-tiktok-shorts.mp4` · Reels : `videos/013-par-mois-ou-par-an/livraison/013-par-mois-ou-par-an-v5-reels.mp4`
+**Fichiers :** TikTok et Shorts : `videos/013-par-mois-ou-par-an/livraison/013-par-mois-ou-par-an-v6-tiktok-shorts.mp4` · Reels : `videos/013-par-mois-ou-par-an/livraison/013-par-mois-ou-par-an-v6-reels.mp4`
 **Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/013.jpg` · Reels : `comptes/miniatures/reels/013.jpg`
 
 **TikTok**
@@ -47,7 +47,7 @@ Sources : Journal of Consumer Research, 1998 ; Marketing Letters, 2003.
 
 ### Jour 5 — 19 h · 008 — La livraison gratuite
 
-**Fichiers :** TikTok et Shorts : `videos/008-la-livraison-gratuite/livraison/008-la-livraison-gratuite-v5-tiktok-shorts.mp4` · Reels : `videos/008-la-livraison-gratuite/livraison/008-la-livraison-gratuite-v5-reels.mp4`
+**Fichiers :** TikTok et Shorts : `videos/008-la-livraison-gratuite/livraison/008-la-livraison-gratuite-v6-tiktok-shorts.mp4` · Reels : `videos/008-la-livraison-gratuite/livraison/008-la-livraison-gratuite-v6-reels.mp4`
 **Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/008.jpg` · Reels : `comptes/miniatures/reels/008.jpg`
 
 **TikTok**
