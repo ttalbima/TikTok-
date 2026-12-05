@@ -159,3 +159,5 @@
 - 05/12/2026 : essai 3D demandé par le propriétaire (three.js 0.147, rendu logiciel dans Chromium, environ 0,85 s par image) : `studio/3d/` (scene.js, surcouche.js, rendu.js), sortie `videos/009-carte-ou-especes/essai-3d/009-essai-3d.mp4` (9 s, accroche de la 009). Personnage façon figurine, pas photoréaliste. En attente de son avis.
 
 - 05/12/2026 : le propriétaire préfère la 2D à la 3D (dit après avoir vu l essai 3D). On reste en 2D avec les personnages ; ne pas reproposer la 3D.
+
+- 05/12/2026 : deux essais de format en 2D, avec les voix existantes (aucun crédit) : `essais/test-ecran/` (début de la 003, la carte devient un écran de jeu, chrono, main du spectateur qui coche) et `essais/pov/` (passage de la 009 vu par les yeux du spectateur : ses mains tiennent billet, portefeuille, carte). En attente de l avis du propriétaire.
