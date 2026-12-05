@@ -346,14 +346,14 @@
     E(720, 620, O.check({ w: 300, col: '#C8F560', sw: 54, draw: { w: 194, sfx: 'pop' } }), { a: 'none', w: 194, hw: 196 }),
     E(720, 380, Tx('RÉEL', 230, 'var(--a1)'), { a: 'stamp', w: 195, sfx: 'stamp', hw: 196 }),
     E(720, 520, Tx('MAIS PETIT', 150), { a: 'stamp', w: 196, d: .1, sfx: 'stamp' }),
-    E(720, 800, O.coin('1', { w: 150 }), { a: 'pop', w: 197, sfx: 'pop' }),
+    E(720, 800, O.coin('€', { w: 150, small: '' }), { a: 'pop', w: 197, sfx: 'pop' }),
   ]);
   /* « Petit. Mais répété à chaque passage en caisse. » : il passe de caisse en caisse, la carte bipe à chaque fois */
   S(198, 7, 'yellow', [
     sol(1190, 'yellow'),
     ...[330, 590, 850].map((x, j) => E(x, 1010, O.rect(120, 340, P.navy, 22), { a: 'none' })),
     ...[330, 590, 850].map((x, j) => E(x, 770, O.terminal({ w: 110 }), { a: 'none', m: [{ w: [199, 201, 204][j], d: .2, dy: -10, dur: .1 }, { w: [199, 201, 204][j], d: .3, dy: 0, dur: .2, sfx: 'ding' }] })),
-    ...[330, 590, 850].map((x, j) => E(x, 560, O.coin('1', { w: 110 }), { a: 'up', w: [199, 201, 204][j], d: .25, dist: 160 })),
+    ...[330, 590, 850].map((x, j) => E(x, 560, O.coin('€', { w: 110, small: '' }), { a: 'up', w: [199, 201, 204][j], d: .25, dist: 160 })),
     A(540, 850, { ...HERO, h: 640, tient: 'carte', x: -520, dir: 1, k: [
       { d: 0, x: -390, dur: .5 }, { w: 199, main: [150, -300], act: 'tap' }, { w: 200, x: -105, dur: .5 }, { w: 201, main: [150, -300], act: 'tap' },
       { w: 202, d: .1, x: 180, dur: .5 }, { w: 204, main: [150, -300], act: 'tap' }, { w: 205, d: .1, p: 'fier', dir: 0 }] }),

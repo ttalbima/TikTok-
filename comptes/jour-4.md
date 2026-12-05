@@ -47,7 +47,7 @@ Sources : Journal of Consumer Research, 2005 ; Quantitative Marketing and Econom
 
 ### Jour 4 — 19 h · 009 — Carte ou espèces
 
-**Fichiers :** TikTok et Shorts : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v8-tiktok-shorts.mp4` · Reels : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v8-reels.mp4`
+**Fichiers :** TikTok et Shorts : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v9-tiktok-shorts.mp4` · Reels : `videos/009-carte-ou-especes/livraison/009-carte-ou-especes-v9-reels.mp4`
 **Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/009.jpg` · Reels : `comptes/miniatures/reels/009.jpg`
 
 **TikTok**
