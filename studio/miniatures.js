@@ -8,7 +8,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const PLAN = { '013': 2, '014': 2 };
+const PLAN = { '014': 2 };
 const racine = path.join(__dirname, '..');
 const MINI = process.env.MINI ? process.env.MINI.split(':') : null;
 const out = path.join(racine, 'comptes', 'miniatures', MINI ? MINI[0] : '');
