@@ -53,3 +53,11 @@ Court, texte brut : chemin du mp4, durée, mesures audio, script final, sources 
 - Voix utilisée brute (`"brut": true` dans voix.json).
 - Visuels : poser `V.style = 2` en tête de plans.js. Un seul langage de mouvement, un héros par plan, pas de plan fait de texte seul quand un objet peut le porter.
 - Fin : toujours une boucle. La dernière phrase reste en suspens et s'enchaîne sur l'accroche au redémarrage, sans en répéter les mots. Aucune question finale dans la voix.
+
+## Règles ajoutées le 05/12/2026 : scènes jouées par des personnages (style validé par le propriétaire)
+- Toutes les vidéos se font désormais avec les « bonhommes » 2D de `studio/acteurs.js` (`O.acteur`). Modèles : `videos/009-carte-ou-especes/plans.js` et `videos/001-pourquoi-tu-9-99/plans.js`. Le propriétaire préfère la 2D à la 3D.
+- Le héros est toujours le même (`peau '#FFCFB8'`, haut rose, bas indigo, cheveux indigo, coiffure `court`) : c'est « toi ». Il doit lui arriver quelque chose dans chaque plan (il veut, hésite, se trompe, réagit), pas seulement poser à côté d'un titre.
+- Une action doit se VOIR (écrire = feuille en gros plan + stylo + table ; payer = la main touche le terminal).
+- Aucun objet hors sujet : pas de pièce « 1 c » si la phrase ne parle pas de centimes (pièce générique : `O.coin('€', { small: '' })`). Chaque objet et chaque chiffre à l'écran vient des mots dits à ce moment-là.
+- Personnages grands (600 px seuls ou à deux, 520 px à trois). Fonds lilas, blanc froid ou turquoise pour les plans avec personnages ; blouse blanche jamais sur blanc froid.
+- Le bruitage de bip s'écrit `sfx: 'ding'`.
