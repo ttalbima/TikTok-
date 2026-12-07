@@ -5,12 +5,12 @@ Deux vidéos : **015 à 12 h**, **005 à 19 h**. Deux fichiers par vidéo : `…
 ## Réglages (identiques au jour 1)
 - **TikTok** : Tout le monde · commentaires et réutilisation activés · « Contenu généré par IA » activé · vérification des droits du son activée · importations de haute qualité activées · filigrane et « Contrôles du public » désactivés · aucune localisation.
 - **Instagram** : couverture importée depuis la pellicule · « Renommer l'audio » : `Les pièges de l'argent` · mention IA désactivée · « Importer dans la qualité optimale » activé · « Partager aussi sur » désactivé · rien d'autre.
-- **YouTube** : miniature importée · playlist `Les pièges de l'argent` · « Non, pas conçue pour les enfants » · Utilisation de l'IA : Non · catégorie Éducation · langue Français · Vidéo similaire : la vidéo publiée juste avant · Visibilité > Programmer.
+- **YouTube** : miniature importée · playlist `Les pièges de l'argent` · « Non, pas conçue pour les enfants » · Utilisation de l'IA : Non · catégorie Éducation · langue Français · Vidéo similaire : la plus proche par le sujet (015 → « Menu au restaurant » ; 005 → « Achat à la caisse ») · Visibilité > Programmer.
 - **Après chaque mise en ligne** : sur Instagram et YouTube, écrire le commentaire indiqué et l'épingler (rien à poster sur TikTok) ; sur les trois réseaux, répondre aux commentaires de la première heure.
 
 ### Jour 6 — 12 h · 015 — La carte sans le signe €
 
-**Fichiers :** TikTok et Shorts : `videos/015-la-carte-sans-le-signe-euro/livraison/015-la-carte-sans-le-signe-euro-v5-tiktok-shorts.mp4` · Reels : `videos/015-la-carte-sans-le-signe-euro/livraison/015-la-carte-sans-le-signe-euro-v5-reels.mp4`
+**Fichiers :** TikTok et Shorts : `videos/015-la-carte-sans-le-signe-euro/livraison/015-la-carte-sans-le-signe-euro-v6-tiktok-shorts.mp4` · Reels : `videos/015-la-carte-sans-le-signe-euro/livraison/015-la-carte-sans-le-signe-euro-v6-reels.mp4`
 **Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/015.jpg` · Reels : `comptes/miniatures/reels/015.jpg`
 
 **TikTok**
@@ -47,7 +47,7 @@ Source : étude de 2009 de l'université Cornell, 201 clients au déjeuner.
 
 ### Jour 6 — 19 h · 005 — Le grand chariot
 
-**Fichiers :** TikTok et Shorts : `videos/005-le-grand-caddie/livraison/005-le-grand-caddie-v5-tiktok-shorts.mp4` · Reels : `videos/005-le-grand-caddie/livraison/005-le-grand-caddie-v5-reels.mp4`
+**Fichiers :** TikTok et Shorts : `videos/005-le-grand-caddie/livraison/005-le-grand-caddie-v6-tiktok-shorts.mp4` · Reels : `videos/005-le-grand-caddie/livraison/005-le-grand-caddie-v6-reels.mp4`
 (Le dossier garde son ancien nom. N'écris jamais ce mot dans une description : on dit « chariot ».)
 **Couvertures :** TikTok et Shorts : `comptes/miniatures/tiktok-shorts/005.jpg` · Reels : `comptes/miniatures/reels/005.jpg`
 
