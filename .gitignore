@@ -6,3 +6,6 @@ videos/*/audio/voix.wav
 build-*/
 build-*.log
 videos/L01-*/essai-*/
+videos/L01-*/livraison/*-image-muette.mp4
+videos/L01-*/livraison/*-v1.mp4
+videos/L01-*/livraison/*.flac
