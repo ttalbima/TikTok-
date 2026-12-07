@@ -70,6 +70,9 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [mischievously] Le repère : cache le prix barré avec ton pouce. Ce produit, à ce prix-là, tu l'aurais pris ?
 
+## MI-PARCOURS
+[warmly] Petite pause au milieu du magasin. Tu as déjà croisé quatre pièges : le chariot, la musique, l'étagère, le prix barré. [mischievously] Et tu n'as encore rien payé. [curious] Il en reste cinq. Et ce sont les plus discrets. On continue.
+
 ## PIÈGE 5 — LE 9,99
 [curious] Cinquième piège : l'étiquette. 9,99 euros.
 
@@ -96,6 +99,8 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [warmly] Depuis juillet 2024, en France, les grandes surfaces doivent le signaler en rayon. [softly] Mais seulement pendant deux mois.
 
+[curious] Fais le test sur ton prochain paquet de biscuits. Cherche le poids. Puis cherche le prix au kilo, écrit tout petit sous le prix. [surprised] Compare deux marques : c'est souvent là que la bonne affaire change de camp.
+
 [mischievously] Le vrai repère reste sur l'étiquette, en petit : le prix au kilo. Ne lis pas le gros chiffre. Lis le petit.
 
 ## PIÈGE 7 — LA CAISSE
@@ -110,6 +115,8 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 [surprised] Résultat, publié en 2018 : 17 % d'achats en moins pour ces produits, tout de suite. Et encore 15 % un an plus tard.
 
 [softly] C'est une étude d'observation : un lien, pas une preuve absolue. [dramatically] Mais l'idée tient : ce que tu achètes à la caisse dépend de ce qu'on y a posé.
+
+[curious] Et ce n'est pas un hasard si ces produits sont si petits et si peu chers. Un petit achat ne déclenche pas de vraie décision. Tu ne te demandes pas si tu en as besoin. Tu tends la main.
 
 [warmly] Le repère : dans la file, garde les deux mains sur le chariot.
 
