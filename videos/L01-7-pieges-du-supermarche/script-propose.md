@@ -113,4 +113,4 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 
 [mischievously] Aucun de ces pièges ne te force la main. Ils comptent sur une seule chose : que tu ne les voies pas.
 
-[excited] Maintenant, tu les vois. [warmly] Abonne-toi : chaque jour, un nouveau piège.
+[excited] Maintenant, tu les vois. [warmly] Abonne-toi pour ne rater aucun piège. Et si tu veux continuer, la vidéo suivante est juste là.
