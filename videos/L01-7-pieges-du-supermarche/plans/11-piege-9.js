@@ -179,7 +179,7 @@
     H, sol('yellow'),
     comptoir(1300, 300, 310),
     E(1300, 440, terminal(150), { a: 'none' }),
-    E(1640, 360, afficheur(380, '80 €'), { a: 'none', m: [{ w: 1479, s: 1.12, dur: .2, sfx: 'pop' }, { w: 1480, d: .1, s: 1.05, dur: .3 }] }),
+    E(1640, 360, afficheur(380, 'TOTAL'), { a: 'none', m: [{ w: 1479, s: 1.12, dur: .2, sfx: 'pop' }, { w: 1480, d: .1, s: 1.05, dur: .3 }] }),
     P(760, 640, { ...HERO, tient: 'carte', ctient: '#5B3BF5', x: -300, dir: .6, k: [{ d: 0, x: 0, dur: .5, dir: .6 }, { d: .52, p: 'tend', o: { bc: .6 }, dir: .6 }, { w: 1476, p: 'leve', o: { eo: 1.3, sl: 9, bo: .3 }, act: 'sursaut', dir: .6 }, { w: 1479, p: 'leve', o: { gx: 9, gy: -7, sl: 8, tete: -6 }, dir: .6 }] }),
     E(1210, 395, svg(520, 520, 150, `<path d="M10,140 Q260,60 510,10" fill="none" stroke="${PAL.coral}" stroke-width="10" stroke-linecap="round" ${draw({ w: 1479, dur: .4 })}/>`), { a: 'none', cut: false }),
     T(400, 205, 'LE REPÈRE', 130, PAL.coral, { a: 'stamp', d: .05, sfx: 'stamp' }),
@@ -192,7 +192,7 @@
     E(1620, 440, terminal(150), { a: 'none', m: [{ w: 1486, d: .52, dx: 10, r: 3, dur: .1 }, { w: 1486, d: .64, dx: 0, r: 0, dur: .25, sfx: 'ding' }] }),
     P(1180, 600, { ...HERO, tient: 'carte', ctient: '#5B3BF5', x: 110, dir: .4, k: [{ d: 0, p: 'pense', o: { gx: 5, gy: -6 }, dir: .3 }, { w: 1484, p: 'pense', o: { eo: .12, bc: .6 }, act: 'hoche', dir: 0 }, { w: 1486, d: .3, main: vers(1180, 600, 1552, 450, 110), act: 'tap', o: { bc: .9, gx: 7 }, dir: .6 }] }),
     E(820, 330, `<div style="transform:scaleX(-1)">${O.bubble({ w: 520, fill: '#FFFFFF' })}</div>`, { a: 'pop', d: .1, sfx: 'pop' }),
-    T(820, 290, '80 €', 190, PAL.navy, { a: 'pop', d: .28, loop: 'pulse', amp: .04, per: .9 }),
+    T(820, 290, 'TOTAL', 170, PAL.navy, { a: 'pop', d: .28, loop: 'pulse', amp: .04, per: .9 }),
     repere('AVANT LE BIP, LIS LE TOTAL', { a: 'none', sfx: undefined }),
   ]);
 }
