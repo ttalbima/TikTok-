@@ -1,11 +1,12 @@
-# L01 — 7 pièges du supermarché (vidéo longue YouTube, script proposé le 01/12/2026, en attente de validation)
+# L01 — 9 pièges du supermarché (vidéo longue YouTube, script proposé le 01/12/2026, allongé le 07/12/2026 pour viser 10 à 12 min, en attente de validation)
 
-Format horizontal 16:9 · structure « parcours », de l'entrée à la caisse · 7 chapitres · fin : récapitulatif.
+Format horizontal 16:9 · structure « parcours », de l'entrée à la caisse · 9 chapitres · fin : récapitulatif.
 Les mots entre crochets sont des indications d'émotion pour la voix : ils ne sont pas prononcés.
-Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argent sans que tu le voies ».
+Titre YouTube proposé : « 9 pièges du supermarché qui te coûtent de l'argent sans que tu le voies ».
+L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 ## ACCROCHE
-[curious] Tu entres pour trois courses. [surprised] Tu ressors avec un ticket long comme le bras. [mischievously] Ce n'est pas toi qui manques de volonté. Entre la porte et la caisse, sept pièges t'attendent. Tous légaux. Tous mesurés par des chercheurs. [dramatically] Et le dernier, tu ne le sens même pas passer. [warmly] On fait le tour du magasin ensemble.
+[curious] Tu entres pour trois courses. [surprised] Tu ressors avec un ticket long comme le bras. [mischievously] Ce n'est pas toi qui manques de volonté. Entre la porte et la caisse, neuf pièges t'attendent. Tous légaux. Tous mesurés par des chercheurs. [dramatically] Et le dernier, tu ne le sens même pas passer. [warmly] On fait le tour du magasin ensemble. Un piège à chaque étape. Et pour chacun, un repère tout simple pour ne plus tomber dedans. [curious] Attrape ta liste. On entre.
 
 ## PIÈGE 1 — LE CHARIOT
 [warmly] Premier piège : il est à l'entrée, et tu le prends toi-même. Le chariot.
@@ -17,6 +18,8 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 [curious] Des chercheurs ont testé ça en magasin, en 2024. Avec un chariot plus grand, les clients prennent plus de produits, dépensent plus et restent plus longtemps. [softly] C'est un résultat de congrès, pas encore confirmé dans une grande revue.
 
 [dramatically] Mais l'idée derrière est solide. Une synthèse de 72 études le montre : assiette plus grande, paquet plus grand, portion plus grande… on consomme plus.
+
+[curious] Fais le test la prochaine fois. Regarde ce que tu as dans les mains en entrant. Et demande-toi : est-ce que j'ai vraiment besoin de toute cette place ?
 
 [warmly] Le repère : pour trois courses, prends un panier.
 
@@ -33,6 +36,8 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 
 [mischievously] Mais le mécanisme est simple. Plus tu traînes, plus tu passes devant des produits. Et plus tu en prends.
 
+[curious] Tu as déjà remarqué ? Dans un magasin, il n'y a presque jamais d'horloge. Et rarement une fenêtre. Rien ne te rappelle l'heure qui tourne.
+
 [warmly] Le repère : une liste, et tu marches à ton rythme. Pas à celui de la sono.
 
 ## PIÈGE 3 — L'ÉTAGÈRE
@@ -48,8 +53,25 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 
 [warmly] Le repère : avant de prendre, regarde tout en bas. Puis tout en haut.
 
-## PIÈGE 4 — LE 9,99
-[curious] Quatrième piège : l'étiquette. 9,99 euros.
+## PIÈGE 4 — LE PRIX BARRÉ
+[mischievously] Quatrième piège. Une grosse étiquette jaune. Un prix barré, et juste en dessous, un prix plus bas.
+
+[warmly] 6 euros barrés. 3 euros en dessous. Tu vois une affaire. [softly] Pourtant, tu ne sais toujours pas ce que vaut ce produit.
+
+[curious] En 1974, deux psychologues font tourner une roue de loterie devant des volontaires. Elle est truquée : elle s'arrête sur 10, ou sur 65. Ensuite, ils posent une question sans aucun rapport : quel pourcentage des pays de l'ONU se trouve en Afrique ?
+
+[surprised] Ceux qui ont vu 10 répondent autour de 25 %. Ceux qui ont vu 65, autour de 45.
+
+[dramatically] Un nombre tiré au hasard a déplacé leur réponse. Ça s'appelle l'ancrage : le premier chiffre que tu vois devient ton point de départ.
+
+[warmly] Sur l'étiquette, l'ancre, c'est le prix barré. Tu ne juges plus 3 euros. Tu juges 3 par rapport à 6.
+
+[warmly] En France, depuis 2022, la loi encadre ce chiffre : le prix barré doit être le plus bas pratiqué par le vendeur pendant les 30 jours d'avant.
+
+[mischievously] Le repère : cache le prix barré avec ton pouce. Ce produit, à ce prix-là, tu l'aurais pris ?
+
+## PIÈGE 5 — LE 9,99
+[curious] Cinquième piège : l'étiquette. 9,99 euros.
 
 [mischievously] Un centime d'écart avec 10. Et pourtant, tu le ranges dans « neuf euros et quelques ».
 
@@ -61,8 +83,8 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 
 [warmly] Le repère : arrondis toujours au-dessus. 9,99, c'est 10.
 
-## PIÈGE 5 — LE PAQUET
-[mischievously] Cinquième piège : le paquet qui rétrécit.
+## PIÈGE 6 — LE PAQUET
+[mischievously] Sixième piège : le paquet qui rétrécit.
 
 [curious] Hier : 300 grammes, 2 euros 49. Aujourd'hui : 270 grammes, 2 euros 49. Même boîte, ou presque. Même étiquette.
 
@@ -76,8 +98,8 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 
 [mischievously] Le vrai repère reste sur l'étiquette, en petit : le prix au kilo. Ne lis pas le gros chiffre. Lis le petit.
 
-## PIÈGE 6 — LA CAISSE
-[warmly] Sixième piège. Tu as fini. Tu es dans la file, ta liste est bouclée, tu as bien résisté.
+## PIÈGE 7 — LA CAISSE
+[warmly] Septième piège. Tu as fini. Tu es dans la file, ta liste est bouclée, tu as bien résisté.
 
 [mischievously] À gauche, des chewing-gums. À droite, des barres chocolatées. Pile à hauteur de ta main.
 
@@ -91,8 +113,27 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 
 [warmly] Le repère : dans la file, garde les deux mains sur le chariot.
 
-## PIÈGE 7 — LA CARTE
-[dramatically] Septième piège. Le dernier. Celui que tu ne sens pas passer.
+## PIÈGE 8 — LA CARTE DE FIDÉLITÉ
+[curious] Huitième piège. La caissière te demande : « Vous avez la carte ? »
+
+[warmly] Une carte à tampons. Dix cases. Et bonne nouvelle : deux sont déjà tamponnées, offertes.
+
+[curious] Fais le test. Carte A : huit cases vides. Carte B : dix cases, dont deux offertes. Laquelle tu finirais le plus vite ?
+
+[softly] Compte. Huit achats dans les deux cas. [surprised] Exactement le même effort. La seule différence, c'est l'impression d'avoir déjà commencé.
+
+[curious] En 2006, deux chercheurs testent ça dans une station de lavage auto. Trois cents cartes distribuées, la moitié de chaque sorte. [surprised] La carte déjà tamponnée est terminée plus souvent. Et ses clients reviennent plus vite.
+
+[warmly] Ils appellent ça l'effet de progrès offert. Une tâche entamée, on a envie de la finir.
+
+[curious] La même année, une autre équipe suit des cartes de café. Plus tu approches de la récompense, plus tu reviens vite. Comme un coureur qui accélère en voyant la ligne.
+
+[dramatically] Ces deux tampons ne sont pas un cadeau. C'est un élan qu'on te donne, pour que tu reviennes.
+
+[warmly] Le repère : compte les achats qu'il te reste à faire. Pas les cases déjà remplies.
+
+## PIÈGE 9 — LA CARTE BANCAIRE
+[dramatically] Neuvième piège. Le dernier. Celui que tu ne sens pas passer.
 
 [softly] Tu sors ta carte. Ça bipe. C'est fini.
 
@@ -109,7 +150,7 @@ Titre YouTube proposé : « 7 pièges du supermarché qui te coûtent de l'argen
 [warmly] Le repère : avant le bip, lis le total. Et dis-le dans ta tête.
 
 ## FIN
-[warmly] On récapitule. Le chariot trop grand. La musique lente. L'étagère bien placée. Le 9,99. Le paquet qui rétrécit. Les rayons de la caisse. Et la carte qui ne fait pas mal.
+[warmly] On récapitule. Le chariot trop grand. La musique lente. L'étagère bien placée. Le prix barré. Le 9,99. Le paquet qui rétrécit. Les rayons de la caisse. Les tampons offerts. Et la carte qui ne fait pas mal.
 
 [mischievously] Aucun de ces pièges ne te force la main. Ils comptent sur une seule chose : que tu ne les voies pas.
 

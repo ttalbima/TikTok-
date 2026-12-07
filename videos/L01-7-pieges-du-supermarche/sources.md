@@ -16,3 +16,9 @@ Pièges 1, 4, 5, 6 et 7 : mêmes faits et mêmes sources que les vidéos 005, 00
   https://flora.insead.edu/fichiersti_wp/inseadwp2009/2009-24.pdf
   https://www.semanticscholar.org/paper/Does-In-Store-Marketing-Work-Effects-of-the-Number-Chandon-Hutchinson/5ae6226902671a170a2841cc5606d4d63aa18675
 - Lu seulement par le résumé (texte complet non ouvert) : pays, nombre de clients et produits non vérifiés, donc non cités.
+
+## Ajouts du 07/12/2026 (version à 9 pièges)
+Les deux chapitres ajoutés reprennent les sources déjà vérifiées pour les vidéos courtes :
+- Piège 4, prix barré : voir `videos/004-le-prix-barre/sources.md` (Tversky & Kahneman, Science, 1974 ; règle des 30 jours, article L.112-1-1 du Code de la consommation, depuis le 28 mai 2022).
+- Piège 8, carte de fidélité : voir `videos/012-la-carte-de-fidelite/sources.md` (effet de progrès offert, Journal of Consumer Research, 2006 ; gradient de but, Journal of Marketing Research, 2006).
+- Non vérifié : l'absence d'horloges et de fenêtres dans les magasins (piège 2) est présentée comme une observation (« tu as déjà remarqué ? »), sans chiffre ni étude. À vérifier ou à retirer avant la voix.
