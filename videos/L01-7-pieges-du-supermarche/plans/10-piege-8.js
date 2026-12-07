@@ -188,8 +188,8 @@
     E(1480, 590, portique(680), { a: 'none' }),
     E(320, 720, voiture(460), { a: 'left', d: .0, dist: 700, m: [{ d: .45, dx: 1160, dur: .6, e: 'outExpo', sfx: 'whoosh' }] }),
     P(300, 560, { ...CL2, tient: 'carte', ctient: LIME, x: -700, dir: 1, k: [{ d: .3, x: 0, dur: .75, p: 'leve' }, { d: 1.1, p: 'leve', o: { bc: 1, bo: .5 }, dir: .5 }] }),
-    T(900, 200, 'ILS REVIENNENT', 110, '#FFFFFF', { a: 'down', d: .05, dist: 200 }),
-    T(900, 340, 'PLUS VITE', 150, LIME, { a: 'stamp', w: 1269, sfx: 'stamp' }),
+    T(760, 200, 'ILS REVIENNENT', 110, '#FFFFFF', { a: 'down', d: .05, dist: 200 }),
+    T(760, 340, 'PLUS VITE', 150, LIME, { a: 'stamp', w: 1269, sfx: 'stamp' }),
   ]);
   /* « Ils appellent ça l'effet de progrès offert. » */
   S(1271, SC, 'yellow', [

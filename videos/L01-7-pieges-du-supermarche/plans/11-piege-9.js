@@ -62,7 +62,7 @@
     E(900, 590, place(360), { a: 'pop', w: 1384, rot: 5, sfx: 'pop' }),
     E(1640, 360, ballon(190), { a: 'drop', w: 1387, sfx: 'thud', loop: 'float', amp: 20, per: .64 }),
     T(900, 215, 'À GAGNER', 150, PAL.coral, { a: 'down', d: .05, dist: 200 }),
-    T(800, 780, 'MATCH DE BASKET', 110, PAL.navy, { a: 'up', w: 1387, dist: 200 }),
+    T(850, 780, 'MATCH DE BASKET', 96, PAL.navy, { a: 'up', w: 1387, dist: 200 }),
   ]);
   /* « Une moitié des étudiants devra payer en espèces. » : les quatre étudiants à leur table ; à gauche, on sort les billets */
   S(1390, SC, 'cream', [
