@@ -17,12 +17,14 @@ const CADRE = process.env.CADRE ? (a => ({ nom: a[0], s: +a[1], dx: +a[2], dy: +
 const build = path.join(dir, CADRE ? 'build-' + CADRE.nom : 'build');
 fs.mkdirSync(path.join(build, 'scenes'), { recursive: true });
 const FPS = 30;
+// PAYSAGE=1 : format horizontal 1920×1080 (vidéos longues YouTube)
+const PAY = !!process.env.PAYSAGE, LW = PAY ? 1920 : 1080, LH = PAY ? 1080 : 1920;
 
 async function open() {
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: LW, height: LH }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('ERREUR PAGE', e.message); process.exitCode = 1; });
-  await page.goto('file://' + path.join(__dirname, 'player.html'));
+  await page.goto('file://' + path.join(__dirname, 'player.html') + (PAY ? '?paysage' : ''));
   await page.addScriptTag({ path: path.join(dir, 'plans.js') });
   const data = JSON.parse(fs.readFileSync(path.join(dir, 'mots.json'), 'utf8'));
   const meta = await page.evaluate(async d => { V.grain(); const m = V.setup(d); await document.fonts.ready; renderAt(0); return m; }, data);
@@ -70,7 +72,7 @@ async function sheet() {
   const per = 20, n = Math.ceil(meta.shots.length / per);
   for (let k = 0; k < n; k++) {
     spawnSync('ffmpeg', ['-v', 'error', '-y', '-start_number', String(k * per + 1), '-i', path.join(out, '%02d.jpg'), '-frames:v', '1',
-      '-vf', `scale=432:768,tile=5x4:padding=8:color=white`, '-q:v', '3', path.join(build, `planche-${k + 1}.jpg`)], { stdio: 'inherit' });
+      '-vf', PAY ? `scale=640:360,tile=4x5:padding=8:color=white` : `scale=432:768,tile=5x4:padding=8:color=white`, '-q:v', '3', path.join(build, `planche-${k + 1}.jpg`)], { stdio: 'inherit' });
   }
   console.log(`${meta.shots.length} plans → ${n} planches`);
 }

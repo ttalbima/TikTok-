@@ -21,4 +21,3 @@ Pièges 1, 4, 5, 6 et 7 : mêmes faits et mêmes sources que les vidéos 005, 00
 Les deux chapitres ajoutés reprennent les sources déjà vérifiées pour les vidéos courtes :
 - Piège 4, prix barré : voir `videos/004-le-prix-barre/sources.md` (Tversky & Kahneman, Science, 1974 ; règle des 30 jours, article L.112-1-1 du Code de la consommation, depuis le 28 mai 2022).
 - Piège 8, carte de fidélité : voir `videos/012-la-carte-de-fidelite/sources.md` (effet de progrès offert, Journal of Consumer Research, 2006 ; gradient de but, Journal of Marketing Research, 2006).
-- Non vérifié : l'absence d'horloges et de fenêtres dans les magasins (piège 2) est présentée comme une observation (« tu as déjà remarqué ? »), sans chiffre ni étude. À vérifier ou à retirer avant la voix.

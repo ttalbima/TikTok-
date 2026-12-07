@@ -165,3 +165,5 @@
 - 05/12/2026 : 013 v6 et 008 v6 refaites avec les personnages (plans précédents : `plans-v5.js`), voix inchangée. Dans les fiches, « vidéo similaire » YouTube = la plus proche par le sujet (remarque du propriétaire : varier).
 
 - 07/12/2026 : 015 v6 et 005 v6 refaites avec les personnages (plans précédents : `plans-v5.js`). Rendu final : `bash studio/final.sh <dossier> <version>`. Deux agents en parallèle : leur dire de ranger leurs fichiers temporaires dans leur propre `build/` (ils se sont écrasé des fichiers dans le scratchpad partagé).
+
+- 07/12/2026 : vidéo longue L01 lancée (script à 9 pièges validé par le propriétaire, qui a choisi de dépenser les crédits ElevenLabs pour elle d abord : environ 10 000 sur 13 000 restants jusqu au 21/12). Format horizontal : `PAYSAGE=1 node studio/render.js …` (1920×1080, sous-titres à y = 985).

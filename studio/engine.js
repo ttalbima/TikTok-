@@ -2,7 +2,8 @@
    Une vidéo = une liste de plans (V.shot) calés sur les mots de la voix off.
    window.renderAt(t) dessine l'image exacte de l'instant t (en secondes). */
 (function () {
-  const W = 1080, H = 1920;
+  // format : vertical 1080×1920 par défaut ; horizontal 1920×1080 pour les vidéos longues (player.html?paysage)
+  const PAY = !!window.PAYSAGE, W = PAY ? 1920 : 1080, H = PAY ? 1080 : 1920;
   const PAL = { green: '#0E3B2E', navy: '#14213D', cream: '#F4EBD9', yellow: '#FFC83D', coral: '#FF5A4E' };
   // nuances dérivées de la palette (objets uniquement)
   const TINT = { green2: '#2E8B6A', yellow2: '#E0A419', cream2: '#DFD0B3', coral2: '#D9382D', navy2: '#2B3F6B' };
@@ -124,11 +125,15 @@
       if (S2) {
         // fond vivant : halo de lumière + trois formes qui dérivent lentement (texture, jamais au premier plan)
         const k = s.i, ink = th.ink, a1 = th.a1;
-        const sh = [
+        const sh = (PAY ? [
+          `<div style="left:${-200 + (k * 137) % 700}px;top:${-260 + (k * 211) % 300}px;width:900px;height:900px;border:34px solid ${ink};opacity:.07"></div>`,
+          `<div style="left:${1050 + (k * 97) % 520}px;top:${420 + (k * 173) % 360}px;width:620px;height:620px;background:${a1};opacity:.10"></div>`,
+          `<div style="left:${200 + (k * 59) % 1300}px;top:${760 + (k * 83) % 200}px;width:260px;height:260px;border:18px solid ${a1};opacity:.12"></div>`,
+        ] : [
           `<div style="left:${-260 + (k * 137) % 500}px;top:${120 + (k * 211) % 500}px;width:900px;height:900px;border:34px solid ${ink};opacity:.07"></div>`,
           `<div style="left:${420 + (k * 97) % 420}px;top:${900 + (k * 173) % 500}px;width:620px;height:620px;background:${a1};opacity:.10"></div>`,
           `<div style="left:${(k * 59) % 700}px;top:${1350 + (k * 83) % 300}px;width:260px;height:260px;border:18px solid ${a1};opacity:.12"></div>`,
-        ].join('');
+        ]).join('');
         el.innerHTML = `<div class="glow"></div><div class="amb">${sh}</div><div class="cam">${inner}</div>`;
       } else el.innerHTML = `<div class="cam">${inner}</div>`;
       stage.appendChild(el);
@@ -282,10 +287,10 @@
     }
     if (inTr) {
       const p = ease.outExpo((t - cur.t0) / TR), kind = cur.i % 4;
-      if (kind === 0) { cur.el.style.transform = `translateX(${((1 - p) * 1080).toFixed(1)}px)`; prev.el.style.transform = `translateX(${(-p * 380).toFixed(1)}px)`; }
-      else if (kind === 1) { cur.el.style.transform = `translateY(${((1 - p) * 1920).toFixed(1)}px)`; prev.el.style.transform = `translateY(${(-p * 560).toFixed(1)}px)`; }
+      if (kind === 0) { cur.el.style.transform = `translateX(${((1 - p) * W).toFixed(1)}px)`; prev.el.style.transform = `translateX(${(-p * 380).toFixed(1)}px)`; }
+      else if (kind === 1) { cur.el.style.transform = `translateY(${((1 - p) * H).toFixed(1)}px)`; prev.el.style.transform = `translateY(${(-p * 560).toFixed(1)}px)`; }
       else if (kind === 2) { cur.el.style.clipPath = `circle(${(p * 125).toFixed(2)}% at 50% 42%)`; prev.el.style.transform = `scale(${(1 + .08 * p).toFixed(4)})`; }
-      else { cur.el.style.transform = `translateX(${(-(1 - p) * 1080).toFixed(1)}px)`; prev.el.style.transform = `translateX(${(p * 380).toFixed(1)}px)`; }
+      else { cur.el.style.transform = `translateX(${(-(1 - p) * W).toFixed(1)}px)`; prev.el.style.transform = `translateX(${(p * 380).toFixed(1)}px)`; }
     }
     const camera = cur => {
     const lt = t - cur.t0, len = cur.t1 - cur.t0;

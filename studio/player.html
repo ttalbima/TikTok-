@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>if (location.search.includes('paysage')) { window.PAYSAGE = true; document.documentElement.classList.add('paysage'); }</script>
 <style>
 @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF; }
@@ -42,6 +43,10 @@ svg text { font-family: 'Anton', sans-serif; }
 .s2 .chunk span.act { color: #C8F560; }
 .wm { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em .05em .06em; margin: -.16em -.05em -.06em; }
 .wi { display: inline-block; transform-origin: 0% 100%; }
+.paysage, .paysage body, .paysage #root { width: 1920px; height: 1080px; }
+.paysage #grain { background-size: 1920px 1080px; }
+.paysage .chunk { left: 960px; top: 985px; font-size: 54px; padding: 14px 28px 16px; }
+.paysage .glow { background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.20), rgba(255,255,255,0) 55%); }
 </style>
 </head>
 <body>
