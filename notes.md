@@ -163,3 +163,5 @@
 - 05/12/2026 : deux essais de format en 2D, avec les voix existantes (aucun crédit) : `essais/test-ecran/` (début de la 003, la carte devient un écran de jeu, chrono, main du spectateur qui coche) et `essais/pov/` (passage de la 009 vu par les yeux du spectateur : ses mains tiennent billet, portefeuille, carte). En attente de l avis du propriétaire.
 
 - 05/12/2026 : 013 v6 et 008 v6 refaites avec les personnages (plans précédents : `plans-v5.js`), voix inchangée. Dans les fiches, « vidéo similaire » YouTube = la plus proche par le sujet (remarque du propriétaire : varier).
+
+- 07/12/2026 : 015 v6 et 005 v6 refaites avec les personnages (plans précédents : `plans-v5.js`). Rendu final : `bash studio/final.sh <dossier> <version>`. Deux agents en parallèle : leur dire de ranger leurs fichiers temporaires dans leur propre `build/` (ils se sont écrasé des fichiers dans le scratchpad partagé).
