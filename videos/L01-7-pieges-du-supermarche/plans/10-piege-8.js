@@ -52,7 +52,7 @@
   const bA = (an = {}) => E(XA, 215, badge('CARTE A', VIOLET), { a: 'none', ...an });
   const bB = (an = {}) => E(XB, 215, badge('CARTE B', PAL.coral), { a: 'none', ...an });
   const lA = (col, an = {}) => T(XA, 745, '8 CASES VIDES', 84, col, { a: 'none', ...an });
-  const lB = (col, an = {}) => T(XB, 745, 'DONT 2 OFFERTES', 80, col, { a: 'none', ...an });
+  const lB = (col, an = {}, an2 = an) => T(XB, 722, '10 CASES', 76, col, { a: 'none', ...an }) + T(XB, 800, 'DONT 2 OFFERTES', 66, PAL.coral, { a: 'none', ...an2 });
   const joueur = k => P(960, 600, { ...HERO, k });
 
   carton(1172, SC, 8, 'LA CARTE DE FIDÉLITÉ', 'yellow');
@@ -79,13 +79,13 @@
     P(1640, 600, { ...CAISSIERE, dir: -.5, k: [{ d: 0, p: 'leveG', o: { bc: .9, bo: .5 }, dir: -.5 }, { w: 1191, p: 'montreG', o: { bc: .9 }, dir: -.5 }, { w: 1195, p: 'joie', o: { bo: .5 }, dir: -.3 }] }),
     E(1620, 750, tapis(460), { a: 'none' }),
     P(1190, 600, { ...HERO, dir: -.5, k: [{ d: 0, p: 'regardeG', o: { sl: 8 }, dir: -.5 }, { w: 1191, d: .1, p: 'surpris', act: 'sursaut', dir: -.5 }, { w: 1194, d: .15, p: 'joie', act: 'saut', dir: -.3 }] }),
-    E(600, 500, carteT(10, 0, { w: 780 }), { a: 'none' }),
-    M(10, 0, 600, 500, 780, { w: 1191, d: -.02 }), M(10, 1, 600, 500, 780, { w: 1194, d: -.02 }),
-    E(cell(10, 0, 600, 500, 780)[0], cell(10, 0, 600, 500, 780)[1] - 280, tampon(150), { a: 'down', d: .15, dist: 500, m: [
-      { w: 1191, d: -.14, dy: 176, dur: .12, e: 'lin', sfx: 'stamp', so: .12 }, { w: 1191, d: .16, dy: 0, dur: .22 }, { w: 1192, d: .2, dx: 146, dur: .3 },
-      { w: 1194, d: -.14, dx: 146, dy: 176, dur: .12, e: 'lin', sfx: 'stamp', so: .12 }, { w: 1194, d: .16, dx: 146, dy: 0, dur: .22 }, { w: 1195, dx: 420, dy: -320, o: 0, dur: .4 }] }),
-    T(600, 180, 'BONNE NOUVELLE', 110, PAL.navy, { a: 'down', d: .05, dist: 200 }),
-    T(600, 800, 'OFFERTES', 130, PAL.coral, { a: 'stamp', w: 1195, sfx: 'pop' }),
+    E(600, 500, carteT(10, 0, { w: 720 }), { a: 'none' }),
+    M(10, 0, 600, 500, 720, { w: 1191, d: -.02 }), M(10, 1, 600, 500, 720, { w: 1194, d: -.02 }),
+    E(cell(10, 0, 600, 500, 720)[0], cell(10, 0, 600, 500, 720)[1] - 280, tampon(150), { a: 'down', d: .15, dist: 500, m: [
+      { w: 1191, d: -.14, dy: 176, dur: .12, e: 'lin', sfx: 'stamp', so: .12 }, { w: 1191, d: .16, dy: 0, dur: .22 }, { w: 1192, d: .2, dx: 135, dur: .3 },
+      { w: 1194, d: -.14, dx: 135, dy: 176, dur: .12, e: 'lin', sfx: 'stamp', so: .12 }, { w: 1194, d: .16, dx: 135, dy: 0, dur: .22 }, { w: 1195, dx: 420, dy: -320, o: 0, dur: .4 }] }),
+    T(760, 180, 'BONNE NOUVELLE', 100, PAL.navy, { a: 'down', d: .05, dist: 200 }),
+    T(600, 812, 'OFFERTES', 110, PAL.coral, { a: 'stamp', w: 1195, sfx: 'pop' }),
   ]);
   /* « Fais le test. » */
   S(1196, SC, 'cream', [
@@ -109,17 +109,16 @@
     bB({ a: 'pop', d: .05, sfx: 'pop' }), cB(0, { a: 'right', d: .1, dist: 900, sfx: 'whoosh' }),
     M(10, 0, XB, YC, WC, { w: 1209, sfx: 'stamp' }), M(10, 1, XB, YC, WC, { w: 1209, d: .16, sfx: 'stamp' }),
     joueur([{ d: 0, p: 'regarde', o: { sl: 8 } }, { w: 1206, p: 'montre', o: { gy: -3 } }, { w: 1209, d: .12, p: 'surpris', act: 'sursaut', o: { gx: 8 } }]),
-    T(XB, 745, '10 CASES', 84, PAL.navy, { a: 'up', w: 1206, dist: 160, hw: 1208 }),
-    lB(PAL.coral, { a: 'up', w: 1208, dist: 160 }),
+    lB(PAL.navy, { a: 'up', w: 1206, dist: 160 }, { a: 'up', w: 1208, dist: 160 }),
   ]);
   /* « Laquelle tu finirais le plus vite ? Compte. » : le chrono tourne, il regarde l'une, puis l'autre */
   S(1211, SC, 'cream', [
     H, sol('cream'),
     bA(), cA({ m: [{ d: .55, s: 1.05, dur: .2 }, { w: 1214, s: 1, dur: .2 }] }), lA(PAL.navy),
-    bB(), cB(2, { m: [{ w: 1214, s: 1.05, dur: .2 }, { w: 1216, s: 1, dur: .2 }] }), lB(PAL.coral),
+    bB(), cB(2, { m: [{ w: 1214, s: 1.05, dur: .2 }, { w: 1216, s: 1, dur: .2 }] }), lB(PAL.navy),
     chrono(960, 215, 1211, .15, 1.4, { hw: 1217 }),
     joueur([{ d: 0, p: 'pense', o: { gx: -7 } }, { d: .55, p: 'montreG', o: { sl: 8 } }, { w: 1214, p: 'montre', o: { sl: 8 } }, { w: 1216, p: 'pense', o: { gx: 6, sa: 4 } }, { w: 1217, p: 'hausse', o: { gx: 0 } }]),
-    T(960, 215, 'COMPTE', 150, PAL.coral, { a: 'stamp', w: 1217, sfx: 'stamp' }),
+    T(960, 205, 'COMPTE', 130, PAL.coral, { a: 'stamp', w: 1217, sfx: 'stamp' }),
   ]);
   /* « Huit achats dans les deux cas. » : les achats à faire se numérotent sur les deux cartes, de 1 à 8 */
   S(1218, SC, 'green', [
@@ -140,13 +139,13 @@
     ...[...Array(8)].map((_, i) => M(10, i + 2, XB, YC, WC, { a: 'none' }, i + 1)),
     joueur([{ d: 0, p: 'hausse' }, { w: 1226, p: 'croise', act: 'hoche' }]),
     T(XA, 745, '8 ACHATS', 100, PAL.navy, { a: 'none' }), T(XB, 745, '8 ACHATS', 100, PAL.navy, { a: 'none' }),
-    T(960, 205, 'LE MÊME EFFORT', 120, PAL.coral, { a: 'stamp', d: .1, sfx: 'stamp' }),
+    T(960, 205, 'LE MÊME EFFORT', 106, PAL.coral, { a: 'stamp', d: .1, sfx: 'stamp' }),
   ]);
   /* « La seule différence, c'est l'impression d'avoir déjà commencé. » : gros plan, les deux tampons brillent, il se sent en avance */
   S(1228, SC, 'cream', [
     H,
     P(420, 1100, { ...HERO, k: [{ d: 0, p: 'regarde', o: { gx: 8, gy: 2, sl: 6 } }, { w: 1232, p: 'pense', o: { gx: 7, bc: .5 } }, { w: 1234, p: 'fier', o: { bc: 1, bo: .4, gx: 6 } }] }, 1200),
-    E(...cell(10, 0, 1280, 540, 860).map((v, i) => v + (i ? 0 : 54)), O.burst({ w: 420, col: LIME }), { a: 'spin', w: 1232, cut: false, loop: 'spin', per: 7 }),
+    E(...cell(10, 0, 1280, 540, 860).map((v, i) => v + (i ? 0 : 80)), O.burst({ w: 420, col: LIME }), { a: 'spin', w: 1232, cut: false, loop: 'spin', per: 7 }),
     E(1280, 540, carteT(10, 0, { w: 860, label: 'CARTE B' }), { a: 'none' }),
     M(10, 0, 1280, 540, 860, { a: 'none', loop: 'pulse', amp: .1, per: .8, lw: 1232 }), M(10, 1, 1280, 540, 860, { a: 'none', loop: 'pulse', amp: .1, per: .8, lw: 1232 }),
     T(1280, 185, 'LA SEULE DIFFÉRENCE', 100, PAL.navy, { a: 'down', d: .1, dist: 160, hw: 1232 }),
@@ -182,16 +181,15 @@
     P(960, 560, { ...CL2, k: [{ d: 0, p: 'regarde', o: { sl: 8 } }, { d: .9, p: 'montre', o: { gx: 7, bc: .8 } }, { w: 1262, p: 'joie', act: 'saut' }] }),
     E(1520, 520, O.stamp('TERMINÉE', { w: 520, fs: 150, h: 240, col: PAL.navy }), { a: 'stamp', w: 1262, rot: -8, sfx: 'ding' }),
     T(960, 185, 'LA CARTE DÉJÀ TAMPONNÉE', 90, PAL.navy, { a: 'down', d: .1, dist: 160 }),
-    T(400, 760, 'PAS FINIE', 0, PAL.navy, { a: 'none' }),
   ]);
   /* « Et ses clients reviennent plus vite. » : la voiture file vers le portique, la cliente court derrière, sa carte à la main */
   S(1265, SC, 'green', [
     H, sol('green'),
     E(1480, 590, portique(680), { a: 'none' }),
     E(320, 720, voiture(460), { a: 'left', d: .0, dist: 700, m: [{ d: .45, dx: 1160, dur: .6, e: 'outExpo', sfx: 'whoosh' }] }),
-    P(560, 560, { ...CL2, tient: 'carte', ctient: LIME, x: -900, dir: 1, k: [{ d: .3, x: 0, dur: .75, p: 'leve' }, { d: 1.1, p: 'leve', o: { bc: 1, bo: .5 }, dir: .5 }] }),
-    T(640, 190, 'ILS REVIENNENT', 110, '#FFFFFF', { a: 'down', d: .05, dist: 200 }),
-    T(640, 320, 'PLUS VITE', 150, LIME, { a: 'stamp', w: 1269, sfx: 'stamp' }),
+    P(300, 560, { ...CL2, tient: 'carte', ctient: LIME, x: -700, dir: 1, k: [{ d: .3, x: 0, dur: .75, p: 'leve' }, { d: 1.1, p: 'leve', o: { bc: 1, bo: .5 }, dir: .5 }] }),
+    T(900, 200, 'ILS REVIENNENT', 110, '#FFFFFF', { a: 'down', d: .05, dist: 200 }),
+    T(900, 340, 'PLUS VITE', 150, LIME, { a: 'stamp', w: 1269, sfx: 'stamp' }),
   ]);
   /* « Ils appellent ça l'effet de progrès offert. » */
   S(1271, SC, 'yellow', [
@@ -201,7 +199,6 @@
     T(960, 240, "L'EFFET DE", 110, PAL.navy, { a: 'down', w: 1274, d: -.3, dist: 200 }),
     T(960, 400, 'PROGRÈS OFFERT', 150, PAL.coral, { a: 'stamp', w: 1275, d: .15, sfx: 'stamp' }),
     piste(960, 610, 900), plein(960, 610, 900, .2, LIME, { d: .25, dur: .5, sfx: 'rise' }),
-    E(645, 606, cadeau(110), { a: 'drop', d: .5, cut: false, sfx: 'pop' }),
   ]);
   /* « Une tâche entamée, on a envie de la finir. » : la barre est commencée, il la pousse jusqu'au bout */
   S(1278, SC, 'cream', [
@@ -237,9 +234,9 @@
     H, sol('cream'),
     E(1600, 800, O.rect(40, 100, PAL.coral, 8), { a: 'none', cut: false }),
     E(1620, 620, drapeau(270), { a: 'none', loop: 'swing', amp: 2, per: 1.2 }),
-    P(960, 580, { ...CL1, x: -1150, dir: 1, k: [{ d: 0, x: -420, dur: .95 }, { w: 1312, x: 560, dur: .8 }, { w: 1315, d: .2, p: 'joie', act: 'saut', dir: .5 }] }),
-    T(760, 205, 'COMME UN COUREUR', 110, PAL.navy, { a: 'down', d: .05, dist: 200, hw: 1312 }),
-    T(760, 215, 'IL ACCÉLÈRE', 150, PAL.coral, { a: 'stamp', w: 1312, sfx: 'whoosh' }),
+    P(960, 580, { ...CL1, x: -1150, dir: 1, k: [{ d: 0, x: -420, dur: .95 }, { w: 1312, x: 430, dur: .8 }, { w: 1315, d: .2, p: 'joie', act: 'saut', dir: .5 }] }),
+    T(760, 205, 'COMME UN COUREUR', 110, PAL.navy, { a: 'down', d: .05, dist: 200, hw: 1313 }),
+    T(760, 215, 'IL ACCÉLÈRE', 150, PAL.coral, { a: 'stamp', w: 1313, sfx: 'whoosh' }),
   ]);
   /* « Ces deux tampons ne sont pas un cadeau. » */
   S(1317, SC, 'green', [
@@ -254,9 +251,9 @@
   /* « C'est un élan qu'on te donne, pour que tu reviennes. » : elle le pousse, il part… et il revient vers la carte qu'elle agite */
   S(1325, SC, 'yellow', [
     H, sol('yellow'),
-    E(1150, 470, svg(820, 820, 150, `<path d="M780,130 C600,-20 220,-20 40,130" fill="none" stroke="${PAL.coral}" stroke-width="20" stroke-linecap="round" ${draw({ w: 1332, d: .1, dur: .6 })}/><path d="M96,112 L40,130 L52,72" fill="none" stroke="${PAL.coral}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" ${draw({ w: 1332, d: .6, dur: .2 })}/>`), { a: 'none', cut: false }),
+    E(1270, 410, svg(820, 820, 150, `<path d="M780,130 C600,-20 220,-20 40,130" fill="none" stroke="${PAL.coral}" stroke-width="20" stroke-linecap="round" ${draw({ w: 1332, d: .1, dur: .6 })}/><path d="M96,112 L40,130 L52,72" fill="none" stroke="${PAL.coral}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" ${draw({ w: 1332, d: .45, dur: .2 })}/>`), { a: 'none', cut: false }),
     P(360, 600, { ...CAISSIERE, tient: '-:carte', ctient: LIME, dir: .5, k: [{ d: 0, p: 'debout', dir: .5 }, { w: 1327, d: -.2, p: 'tend', o: { bc: .9, pen: 8 }, dir: .6 }, { w: 1329, p: 'fier', dir: .4 }, { w: 1332, p: 'leveG', o: { bc: 1, bo: .5 }, dir: .3 }] }),
-    P(700, 600, { ...HERO, dir: -.5, k: [{ d: 0, p: 'debout', dir: -.5 }, { w: 1327, x: 760, dur: .75, dir: 1 }, { w: 1331, p: 'regardeG', o: { sl: 9 }, dir: -.5 }, { w: 1333, x: 110, dur: .7, dir: -1 }] }),
+    P(700, 600, { ...HERO, x: -95, dir: -.5, k: [{ d: 0, p: 'debout', dir: -.5 }, { w: 1327, x: 760, dur: .75, dir: 1 }, { w: 1331, p: 'regardeG', o: { sl: 9 }, dir: -.5 }, { w: 1333, x: 60, dur: .7, dir: -1 }] }),
     T(1150, 215, 'UN ÉLAN', 170, PAL.coral, { a: 'stamp', w: 1327, d: -.3, sfx: 'whoosh', hw: 1331 }),
     T(1150, 215, 'POUR QUE TU REVIENNES', 100, PAL.navy, { a: 'down', w: 1331, dist: 200 }),
   ]);

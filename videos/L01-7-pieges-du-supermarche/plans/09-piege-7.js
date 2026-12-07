@@ -142,7 +142,7 @@
     E(960, 610, O.line('M10,10 H1110', { w: 1120, vw: 1120, vh: 20, col: LIME, sw: 10, draw: { d: .2, dur: .5 } }), { a: 'none', cut: false }),
     hero([{ d: 0, p: 'debout', ...HC }, { d: .25, p: 'debout', mainG: GA, main: DR, o: { eo: 1.25, sl: 9, bo: .4 } }]),
     cartF(),
-    T(960, 185, 'À HAUTEUR DE TA MAIN', 110, '#FFFFFF', { a: 'down', d: .05, dist: 200, sfx: 'pop' }),
+    T(960, 176, 'À HAUTEUR DE TA MAIN', 100, '#FFFFFF', { a: 'down', d: .05, dist: 200, sfx: 'pop' }),
   ]);
   /* « 1 euro, 2 euros. » : les deux petits prix tombent, il regarde l'un, puis l'autre, tenté */
   S(1025, SC, 'yellow', [
@@ -178,7 +178,7 @@
     rackE(RG, 'gum', 12, { m: [{ w: 1048, dx: -1000, r: -8, dur: .5, e: 'inOut', sfx: 'whoosh' }] }), rackE(RD, 'barre', 12, { m: [{ w: 1048, d: .08, dx: 1000, r: 8, dur: .5, e: 'inOut' }] }),
     hero([{ d: 0, p: 'pense', o: { gx: -6 } }, { w: 1048, d: .1, p: 'surpris', act: 'sursaut' }, { w: 1050, p: 'hausse', o: { gx: 0 } }]),
     cartF(),
-    T(960, 185, 'ON RETIRE TOUT ÇA ?', 110, PAL.navy, { a: 'down', d: .05, dist: 200, sfx: 'pop' }),
+    T(960, 176, 'ON RETIRE TOUT ÇA ?', 100, PAL.navy, { a: 'down', d: .05, dist: 200, sfx: 'pop' }),
   ]);
   /* « Des supermarchés britanniques ont enlevé bonbons et chips de leurs caisses. » : l'employé vide les deux présentoirs */
   S(1051, SC, 'cream', [
@@ -249,9 +249,9 @@
     hero([{ d: 0, p: 'debout', ...HC, o: { bc: .7 }, act: 'hoche' }, { w: 1104, p: 'regarde', ...HC, o: { sl: 7 } }, { w: 1107, p: 'regarde', mainG: HC.mainG, main: DR, o: { bc: .8 } }, { w: 1108, d: .15, p: 'debout', ...HC, o: { bc: .9 } }, { w: 1113, p: 'regardeG', ...HC, o: { sl: 10, bo: .3 } }]),
     cartF(),
     E(1178, 600, barre(90), { a: 'none', w: 1107, d: .22, m: [{ w: 1108, d: .15, dx: -150, dy: -70, r: -12, dur: .35 }] }),
-    T(960, 185, "L'IDÉE TIENT", 120, PAL.navy, { a: 'stamp', d: .02, sfx: 'stamp', hw: 1104 }),
-    T(960, 185, 'CE QUE TU ACHÈTES', 110, PAL.navy, { a: 'down', w: 1104, dist: 200, hw: 1113 }),
-    T(960, 185, "CE QU'ON Y A POSÉ", 110, PAL.coral, { a: 'up', w: 1113, dist: 200, sfx: 'pop' }),
+    T(960, 176, "L'IDÉE TIENT", 100, PAL.navy, { a: 'stamp', d: .02, sfx: 'stamp', hw: 1104 }),
+    T(960, 176, 'CE QUE TU ACHÈTES', 100, PAL.navy, { a: 'down', w: 1104, dist: 200, hw: 1113 }),
+    T(960, 176, "CE QU'ON Y A POSÉ", 100, PAL.coral, { a: 'up', w: 1113, dist: 200, sfx: 'pop' }),
   ]);
   /* « Et ce n'est pas un hasard si ces produits sont si petits et si peu chers. » : gros plan, il examine le petit paquet au bout de ses doigts */
   S(1118, SC, 'yellow', [
@@ -297,8 +297,8 @@
     rackE(RG, 'gum', 12), rackE(RD, 'barre', 12),
     hero([{ d: 0, p: 'debout', mainG: GA, main: DR, o: { sl: 8, eo: 1.2 } }, { w: 1165, p: 'debout', ...HC, o: { bc: .4, sa: -3 } }, { w: 1168, p: 'debout', ...HC, o: { bc: 1, bo: .4 }, act: 'hoche' }]),
     cartF({ m: [{ w: 1165, d: .12, s: 1.07, dur: .14, sfx: 'click' }, { w: 1165, d: .26, s: 1, dur: .22 }] }),
-    T(960, 185, 'LE REPÈRE', 120, LIME, { a: 'stamp', d: .02, sfx: 'stamp', hw: 1163 }),
-    T(960, 185, 'DANS LA FILE', 120, '#FFFFFF', { a: 'down', w: 1163, dist: 200 }),
+    T(960, 176, 'LE REPÈRE', 100, LIME, { a: 'stamp', d: .02, sfx: 'stamp', hw: 1163 }),
+    T(960, 176, 'DANS LA FILE', 100, '#FFFFFF', { a: 'down', w: 1163, dist: 200 }),
     repere('LES DEUX MAINS SUR LE CHARIOT', { w: 1165 }),
   ]);
 }

@@ -65,8 +65,8 @@
   // chariot seul : son origine « personnage » est posée à l'écran en (X0, sol), à l'échelle k
   const chariotSeul = (k, c = {}) => { const W = c.W || 330; return `<svg width="${(W + 100) * k}" height="${318 * k}" viewBox="84 -316 ${W + 100} 318" style="overflow:visible">${chariot(c)}</svg>`; };
   const cartE = (X0, k, c = {}, an = {}, sl = SOL) => E(X0 + (84 + ((c.W || 330) + 100) / 2) * k, sl - 157 * k, chariotSeul(k, c), { a: 'none', ...an });
-  // panier à main (repère) : anse en haut, à l'échelle k ; le haut de l'anse est en y = 6, le fond en y = 150
-  const panierSvg = k => `<svg width="${180 * k}" height="${170 * k}" viewBox="-90 -10 180 170" style="overflow:visible"><path d="M-62 46 Q0 -34 62 46" fill="none" stroke="${NUIT}" stroke-width="10" stroke-linecap="round"/><path d="M-80 40 H80 L64 150 H-64 Z" fill="${VIOLET}"/><path d="M-80 40 H80" stroke="${NUIT}" stroke-width="12" stroke-linecap="round"/><path d="M-40 62 V132 M0 62 V132 M40 62 V132" stroke="#FFFFFF" stroke-width="7" opacity=".45" stroke-linecap="round"/></svg>`;
+  // panier à main (repère) : anse en haut, à l'échelle k ; le haut de l'anse est en y = 3, le fond en y = 124
+  const panierSvg = k => `<svg width="${220 * k}" height="${140 * k}" viewBox="-110 -10 220 140" style="overflow:visible"><path d="M-70 46 Q0 -40 70 46" fill="none" stroke="${NUIT}" stroke-width="11" stroke-linecap="round"/><path d="M-100 40 H100 L82 124 H-82 Z" fill="${VIOLET}"/><path d="M-102 40 H102" stroke="${NUIT}" stroke-width="14" stroke-linecap="round"/><path d="M-74 66 H74 M-70 88 H70 M-66 108 H66" stroke="#FFFFFF" stroke-width="7" opacity=".45" stroke-linecap="round"/></svg>`;
 
   /* ----- décors ----- */
   const table = w => svg(w, w, 220, `<rect width="${w}" height="220" rx="18" fill="${VIO}"/><rect width="${w}" height="38" rx="16" fill="${LILAS}"/>`);
@@ -359,16 +359,16 @@
   /* 20 — « Le repère : pour trois courses, prends un panier. » : il va à la pile de paniers, en prend un par l'anse et le soulève */
   S(229, sc, 'yellow', (() => {
     const [X, H, K, PX] = [560, 560, 1.1, 1240], s = H / 700, XL = 640;
-    const top = FS - 68 - 144 * K;                 // le haut de l'anse du panier du dessus
+    const top = FS - 60 - 121 * K;                 // le haut de l'anse du panier du dessus
     return [
       hud(1), sol('yellow', FS),
-      E(PX, FS - 75 * K, panierSvg(K), { a: 'none' }), E(PX, FS - 34 - 75 * K, panierSvg(K), { a: 'none' }),
+      E(PX, FS - 64 * K, panierSvg(K), { a: 'none' }), E(PX, FS - 30 - 64 * K, panierSvg(K), { a: 'none' }),
       P(X, H, { ...HERO, x: -300, dir: 1, k: [
         { d: 0, x: 0, dur: .6, o: { bc: .7 } }, { d: .65, p: 'montre', o: { bc: .9, gy: 2 }, dir: .6 },
         { w: 232, d: 0, x: XL, dur: .65, dir: 1, p: 'debout', o: { bc: .9 } },
         { w: 234, d: -.12, main: vers(X, H, PX, top + 6, XL, FS), o: { gx: 8, gy: 6, bc: .9, pen: 4 }, dir: .6 },
         { w: 235, d: .1, main: vers(X, H, PX - 50, top - 64, XL, FS), o: { gx: 4, gy: 2, bc: 1, bo: .6, eo: 1.1, pen: 0 }, dir: .4, act: 'hoche' }] }, FS),
-      E(PX, FS - 68 - 75 * K, panierSvg(K), { a: 'none', m: [{ w: 235, d: .1, dx: -50, dy: -70, dur: .3, sfx: 'pop' }] }),
+      E(PX, FS - 60 - 64 * K, panierSvg(K), { a: 'none', m: [{ w: 235, d: .1, dx: -50, dy: -70, dur: .3, sfx: 'pop' }] }),
       repere('POUR 3 COURSES, PRENDS UN PANIER', { w: 231 }),
     ];
   })());
