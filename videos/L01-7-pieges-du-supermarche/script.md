@@ -1,4 +1,4 @@
-# L01 — 9 pièges du supermarché (vidéo longue YouTube, script proposé le 01/12/2026, allongé le 07/12/2026 pour viser 10 à 12 min, en attente de validation)
+# L01 — 9 pièges du supermarché (vidéo longue YouTube, script proposé le 01/12/2026, allongé le 07/12/2026 pour viser 10 à 12 min, validé par le propriétaire le 07/12/2026 : « fais les modifications que tu estimes nécessaires, sinon valide le travail et continue »)
 
 Format horizontal 16:9 · structure « parcours », de l'entrée à la caisse · 9 chapitres · fin : récapitulatif.
 Les mots entre crochets sont des indications d'émotion pour la voix : ils ne sont pas prononcés.
@@ -36,8 +36,6 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [mischievously] Mais le mécanisme est simple. Plus tu traînes, plus tu passes devant des produits. Et plus tu en prends.
 
-[curious] Tu as déjà remarqué ? Dans un magasin, il n'y a presque jamais d'horloge. Et rarement une fenêtre. Rien ne te rappelle l'heure qui tourne.
-
 [warmly] Le repère : une liste, et tu marches à ton rythme. Pas à celui de la sono.
 
 ## PIÈGE 3 — L'ÉTAGÈRE
@@ -54,7 +52,7 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 [warmly] Le repère : avant de prendre, regarde tout en bas. Puis tout en haut.
 
 ## PIÈGE 4 — LE PRIX BARRÉ
-[mischievously] Quatrième piège. Une grosse étiquette jaune. Un prix barré, et juste en dessous, un prix plus bas.
+[mischievously] Quatrième piège. Une grosse étiquette de promo. Un prix barré, et juste en dessous, un prix plus bas.
 
 [warmly] 6 euros barrés. 3 euros en dessous. Tu vois une affaire. [softly] Pourtant, tu ne sais toujours pas ce que vaut ce produit.
 
