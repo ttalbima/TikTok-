@@ -1,6 +1,6 @@
 # Sources — vidéo longue L01
 
-Pièges 1, 4, 5, 6 et 7 : mêmes faits et mêmes sources que les vidéos 005, 001, 014, 010 et 009 (voir leur `sources.md`).
+Pièges 1, 4, 5, 6, 7, 8 et 9 (chariot, prix barré, 9,99, paquet, caisse, carte de fidélité, carte bancaire) : mêmes faits et mêmes sources que les vidéos 005, 004, 001, 014, 010, 012 et 009 (voir leur `sources.md`). Script contrôlé le 07/12/2026 : voir `controle.md` ; les corrections demandées ont été appliquées.
 
 ## Piège 2 — la musique lente (nouveau)
 - Milliman, « Using Background Music to Affect the Behavior of Supermarket Shoppers », Journal of Marketing, vol. 46, n° 3, 1982, p. 86-91. Un seul supermarché, neuf semaines ; musique lente : clients plus lents, ventes plus élevées.

@@ -6,7 +6,7 @@ Titre YouTube proposé : « 9 pièges du supermarché qui te coûtent de l'argen
 L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 ## ACCROCHE
-[curious] Tu entres pour trois courses. [surprised] Tu ressors avec un ticket long comme le bras. [mischievously] Ce n'est pas toi qui manques de volonté. Entre la porte et la caisse, neuf pièges t'attendent. Tous légaux. Tous mesurés par des chercheurs. [dramatically] Et le dernier, tu ne le sens même pas passer. [warmly] On fait le tour du magasin ensemble. Un piège à chaque étape. Et pour chacun, un repère tout simple pour ne plus tomber dedans. [curious] Attrape ta liste. On entre.
+[curious] Tu entres pour trois courses. [surprised] Tu ressors avec un ticket long comme le bras. [mischievously] Ce n'est pas toi qui manques de volonté. Entre la porte et la caisse, neuf pièges t'attendent. Tous légaux. Tous étudiés par des chercheurs. [dramatically] Et le dernier, tu ne le sens même pas passer. [warmly] On fait le tour du magasin ensemble. Un piège à chaque étape. Et pour chacun, un repère tout simple pour ne plus tomber dedans. [curious] Attrape ta liste. On entre.
 
 ## PIÈGE 1 — LE CHARIOT
 [warmly] Premier piège : il est à l'entrée, et tu le prends toi-même. Le chariot.
@@ -30,7 +30,7 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [curious] En 1982, un chercheur fait une expérience dans un supermarché, pendant neuf semaines. Certains jours, musique lente. D'autres jours, musique rapide.
 
-[surprised] Avec la musique lente, les clients marchent moins vite. Ils restent plus longtemps dans les allées. Et les ventes grimpent : près de 38 % de plus que les jours de musique rapide.
+[surprised] Avec la musique lente, les clients marchent moins vite. Ils restent plus longtemps dans les allées. Et les ventes grimpent : environ 38 % de plus que les jours de musique rapide.
 
 [softly] Un seul magasin, une étude ancienne : ce chiffre ne vaut pas partout.
 
@@ -41,15 +41,15 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 ## PIÈGE 3 — L'ÉTAGÈRE
 [curious] Troisième piège. Tu es devant le rayon, et tu crois tout regarder. [mischievously] En vrai, tes yeux ne vont pas partout.
 
-[curious] En 2009, des chercheurs suivent le regard de clients devant des rayons. Résultat : les étagères du haut et du milieu attirent plus le regard que celles du bas.
+[curious] En 2009, des chercheurs suivent le regard de clients devant des photos de rayons, grandeur nature. Résultat : les étagères du haut et du milieu attirent plus le regard que celles du bas.
 
 [surprised] Autre résultat : un produit qui occupe plus de place sur l'étagère est plus regardé. Et du coup, mieux jugé.
 
-[dramatically] Autrement dit : ce que tu vois en premier n'est pas forcément le meilleur prix. C'est ce qui a la meilleure place.
+[dramatically] Autrement dit : ce que tu vois en premier n'est pas forcément le meilleur prix. C'est souvent ce qui a la meilleure place.
 
 [softly] Les mêmes chercheurs le précisent : attirer l'œil ne suffit pas toujours à faire vendre.
 
-[warmly] Le repère : avant de prendre, regarde tout en bas. Puis tout en haut.
+[warmly] Le repère : avant de prendre, baisse les yeux. Regarde l'étagère du bas.
 
 ## PIÈGE 4 — LE PRIX BARRÉ
 [mischievously] Quatrième piège. Une grosse étiquette de promo. Un prix barré, et juste en dessous, un prix plus bas.
@@ -64,7 +64,7 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [warmly] Sur l'étiquette, l'ancre, c'est le prix barré. Tu ne juges plus 3 euros. Tu juges 3 par rapport à 6.
 
-[warmly] En France, depuis 2022, la loi encadre ce chiffre : le prix barré doit être le plus bas pratiqué par le vendeur pendant les 30 jours d'avant.
+[warmly] En France, depuis 2022, la loi encadre ce chiffre : sauf exceptions, le prix barré doit être le plus bas pratiqué par le vendeur pendant les 30 jours d'avant.
 
 [mischievously] Le repère : cache le prix barré avec ton pouce. Ce produit, à ce prix-là, tu l'aurais pris ?
 
@@ -97,7 +97,7 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [warmly] Depuis juillet 2024, en France, les grandes surfaces doivent le signaler en rayon. [softly] Mais seulement pendant deux mois.
 
-[curious] Fais le test sur ton prochain paquet de biscuits. Cherche le poids. Puis cherche le prix au kilo, écrit tout petit sous le prix. [surprised] Compare deux marques : c'est souvent là que la bonne affaire change de camp.
+[curious] Fais le test sur ton prochain paquet de biscuits. Cherche le poids. Puis cherche le prix au kilo, écrit tout petit sous le prix. [surprised] Compare deux marques : c'est parfois là que la bonne affaire change de camp.
 
 [mischievously] Le vrai repère reste sur l'étiquette, en petit : le prix au kilo. Ne lis pas le gros chiffre. Lis le petit.
 
@@ -114,7 +114,7 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [softly] C'est une étude d'observation : un lien, pas une preuve absolue. [dramatically] Mais l'idée tient : ce que tu achètes à la caisse dépend de ce qu'on y a posé.
 
-[curious] Et ce n'est pas un hasard si ces produits sont si petits et si peu chers. Un petit achat ne déclenche pas de vraie décision. Tu ne te demandes pas si tu en as besoin. Tu tends la main.
+[curious] Et ce n'est pas un hasard si ces produits sont si petits et si peu chers. Une explication avancée : un petit achat, tu ne le pèses pas vraiment. Tu ne te demandes pas si tu en as besoin. Tu tends la main.
 
 [warmly] Le repère : dans la file, garde les deux mains sur le chariot.
 
@@ -148,7 +148,7 @@ L'ancienne version à 7 pièges est gardée dans `script-propose-7-pieges.md`.
 
 [warmly] Ce qui manque avec la carte a un nom : la douleur de payer. Avec un billet, tu vois l'argent partir. Avec une carte, rien ne quitte ta main.
 
-[softly] Attention : l'écart n'est pas toujours aussi énorme. En 2024, une analyse de 71 études conclut que l'effet est réel, mais petit.
+[softly] Attention : l'écart n'est pas toujours aussi énorme. En 2024, une analyse de 71 articles de recherche conclut que l'effet est réel, mais petit.
 
 [dramatically] Petit. Mais répété à chaque passage en caisse.
 
